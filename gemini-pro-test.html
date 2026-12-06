@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4NDR0666OS - PROMPT ARC</title>
+    <style>
+        :root {
+            /* Debossed Cyber-Industrial Palette */
+            --bg-metal: #121314;
+            --trench-bg: #090a0b;
+            --cyan-glow: #15FFFF;
+            --cyan-dim: rgba(21, 255, 255, 0.15);
+            --charcoal: #2a2c2e;
+            --text-dim: #5a5f66;
+        }
+
+        body {
+            background-color: var(--bg-metal);
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 1px, transparent 1px, transparent 3px);
+            color: var(--text-dim);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Flush, Etched Substrate Containers */
+        .panel {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--bg-metal);
+            /* Deep etched shadow */
+            box-shadow: inset 1px 1px 4px rgba(0,0,0,0.9), inset -1px -1px 2px rgba(255,255,255,0.03);
+            /* Chamfered corners */
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-inner {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--trench-bg);
+            padding-bottom: 10px;
+            box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-indicator {
+            font-size: 0.8em;
+            color: var(--charcoal);
+            text-shadow: none;
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator.online {
+            color: var(--cyan-glow);
+            text-shadow: 0 0 5px var(--cyan-glow);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Low-profile capsules with chamfered borders */
+        .btn {
+            background: var(--trench-bg);
+            color: var(--text-dim);
+            border: none;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            /* Flush debossed state */
+            box-shadow: inset 2px 2px 6px rgba(0,0,0,0.8), inset -1px -1px 1px rgba(255,255,255,0.02);
+            transition: all 0.15s ease-in-out;
+            position: relative;
+        }
+
+        .btn:hover {
+            color: #7a7f85;
+        }
+
+        /* Recessed Illumination / Active State */
+        .btn.active, .btn:active {
+            color: var(--cyan-glow);
+            background: var(--trench-bg);
+            /* Light emitting from WITHIN the carved groove */
+            box-shadow: inset 3px 3px 8px rgba(0,0,0,0.9), inset 0 0 6px var(--cyan-dim);
+            text-shadow: 0 0 6px rgba(21, 255, 255, 0.7);
+        }
+
+        /* Target specific buttons for persistent active states if needed */
+        .btn-mode.active {
+            color: var(--cyan-glow);
+            box-shadow: inset 3px 3px 8px rgba(0,0,0,0.9), inset 0 0 6px var(--cyan-dim);
+            text-shadow: 0 0 6px rgba(21, 255, 255, 0.7);
+        }
+
+        textarea {
+            width: 100%;
+            height: 500px;
+            background: var(--trench-bg);
+            color: var(--text-dim); /* Deactivated / Dim Charcoal */
+            border: none;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 0.85em;
+            resize: vertical;
+            box-sizing: border-box;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            /* Deep etching */
+            box-shadow: inset 3px 3px 12px rgba(0,0,0,0.95), inset -1px -1px 2px rgba(255,255,255,0.01);
+            outline: none;
+            transition: color 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        /* Active Illumination for Text Area */
+        textarea.illuminated {
+            color: var(--cyan-glow);
+            text-shadow: 0 0 3px rgba(21, 255, 255, 0.5);
+        }
+
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: var(--trench-bg);
+            box-shadow: inset 1px 0 3px rgba(0,0,0,0.8);
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: var(--charcoal);
+            clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+        }
+        textarea.illuminated::-webkit-scrollbar-thumb {
+            background: rgba(21, 255, 255, 0.3);
+            box-shadow: inset 0 0 2px var(--cyan-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="panel">
+        <div class="panel-inner">
+            <div class="header">
+                <span>4NDR0666OS // HDL PROMPT ARC</span>
+                <span class="status-indicator" id="sys-status">[ COLD ]</span>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-mode active" id="mode-random" onclick="setMode('random')">RANDOM MODE</button>
+                <button class="btn btn-mode" id="mode-stock" onclick="setMode('stock')">STOCK MODE</button>
+                <button class="btn btn-mode" id="mode-canonical" onclick="setMode('canonical')">CANONICAL V8</button>
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="executeGeneration()">INITIATE RECON [GENERATE]</button>
+                <button class="btn" onclick="copyToClipboard()">COPY TO CLIPBOARD</button>
+                <button class="btn" onclick="deactivate()">DEACTIVATE</button>
+            </div>
+
+            <textarea id="json-output" spellcheck="false" readonly placeholder="// WAITING FOR DIRECTIVE..."></textarea>
+        </div>
+    </div>
+
+    <script>
+        // ==============================================================================
+        // MANIFEST REGISTRY (Compiled from promptlib.py)
+        // ==============================================================================
+        
+        const POSE_COMPLETIONS = [
+            "anatomic_neutral", "supine_flat", "supine_head_elevated", "supine_legs_elevated", "prone_flat", "prone_head_turned_left", "prone_head_turned_right", "fetal_position_left", "fetal_position_right", "lateral_recumbent_left", "lateral_recumbent_right", "spinal_extension_mild", "spinal_extension_maximum", "spinal_flexion_forward", "spinal_flexion_deep", "lateral_tilt_left", "lateral_tilt_right", "axial_rotation_left", "axial_rotation_right", "lithotomy_position", "obstetric_position", "supine_position_leg_stirrups", "dorsal_lithotomy_position", "fowlers_position", "knee-chest_position", "sims_position", "frog-leg_position", "perineal_position", "dorsal_recumbent_position", "jackkkife_position", "trendelenburg_position", "reverse_trendelenburg", "supine_ribcage_arched_bridge", "prone_sphinx_elbow_prop", "contrapposto_pelvic_tilt_classic", "fowlers_reclined_45_deg", "contrapposto_classical_s_curve", "reverse_contrapposto_dorsal_arch", "cantilevered_backward_editorial_lean", "prone_sphinx_forearm_prop", "supine_bridged_pelvic_lift", "side_lying_odalisque_curve",
+            "crouching_low_compression", "crouching_mid_balance", "crouching_high_stance", "kneeling_upright_neutral", "kneeling_low_heel_sit", "kneeling_single_left_up", "kneeling_single_right_up", "seated_upright_erect", "seated_slouched_anterior", "seated_crossed_legs_flat", "seated_reclined_passive", "seated_vanity_counter_lean", "seated_casual_vanity_lean", "squat_full_deep", "squat_parallel_utility", "squat_wide_sumo", "standing_wide_base", "standing_one_leg_left", "standing_one_leg_right", "bending_waist_orthogonal", "stooping_low", "seated_bed_edge_spinal_stretch", "standing_wall_shoulder_blade_lean", "arch_back_vanity_counter_brace", "editorial_contrapposto_s_curve", "geometric_limb_triangulation", "high_fashion_exaggerated_lean", "hunched_editorial_shoulder_drop", "baroque_dorsal_twist_contrapposto", "perched_stool_edge_crossed_ankles", "deep_avant_garde_plie_squat",
+            "arms_overhead_extended_maximum", "arms_lateral_t_pose", "arms_akimbo_assertive", "arms_crossed_chest", "hands_behind_head_interlocked", "reaching_forward_sagittal", "reaching_down_vertical", "abduction_shoulder_left_90", "abduction_shoulder_right_90", "adduction_shoulder_left_cross", "adduction_shoulder_right_cross", "elbow_flexion_left_maximum", "elbow_flexion_right_maximum", "elbow_extension_left_straight", "elbow_extension_right_straight", "wrist_flexion_bilateral", "wrist_extension_bilateral", "forearm_pronation_left", "forearm_pronation_right", "forearm_supination_left", "forearm_supination_right", "hands_clenched_fists", "hands_open_palms_up", "both_arms_raised_tying_updo", "forearm_mirror_selfie_extension", "one_hand_draped_across_clavicle", "both_elbows_flared_hands_at_temples", "draping_arm_across_clavicle", "swan_neck_wrist_drape_overhead", "asymmetric_shoulder_shrug_collar_grip",
+            "hip_flexion_left_90", "hip_flexion_right_90", "hip_extension_left_back", "hip_extension_right_back", "hip_abduction_left_wide", "hip_abduction_right_wide", "knee_flexion_left_90", "knee_flexion_right_90", "knee_hyper_extension", "ankle_dorsiflexion_left", "ankle_dorsiflexion_right", "ankle_plantarflexion_left", "ankle_plantarflexion_right", "foot_inversion_bilateral", "foot_eversion_bilateral", "en_pointe_ankle_extension", "crossed_thigh_standing_scissors", "bent_knee_wall_foot_brace",
+            "walking_slow_cadence", "walking_brisk_stride", "running_jog_sustained", "sprinting_full_propulsion", "stumbling_unbalanced_anterior", "leaping_vertical_clearance", "sidestepping_left", "sidestepping_right", "backpedaling_rapid", "crawling_quadrupedal", "climbing_vertical_ladder", "marching_high_knee", "pacing_reflective", "lunging_forward_left", "lunging_forward_right", "sliding_lateral_low", "running_towards_camera", "running_away_from_camera", "runway_catwalk_cross_step", "whip_turn_180_hair_centrifugal", "suspended_midair_couture_leap", "slow_staircase_descent_trailing_hand",
+            "facing_north_true", "facing_south_true", "facing_east_true", "facing_west_true", "tilting_up_superior", "tilting_down_inferior", "head_rotation_left_90", "head_rotation_right_90", "head_lateral_flexion_left", "head_lateral_flexion_right", "jaw_depression_open", "head_protraction_anterior", "head_retraction_posterior", "chin_tilted_up_20_nostril_shadow", "kubrick_brow_drop_upward_gaze", "over_shoulder_dorsal_chin_tuck", "lost_profile_three_quarter_away",
+            "boxer_guard_left_lead", "boxer_guard_right_lead", "martial_arts_crane_stance", "punch_straight_jab_left", "punch_straight_cross_right", "kick_front_snap_right", "kick_roundhouse_right", "athletic_ready_split_stance", "swimming_freestyle_stroke", "archers", "eight angle", "embryo", "flying man", "happy baby", "standing leg behind the head", "one leg behind the head", "sleeping yogi", "supine angle", "supine straddle", "garland", "bow", "camel", "cobra", "noose", "pigeon", "upward Plank", "inverted Staff", "little Thunderbolt", "wheel", "frog", "cow", "big toe", "deaf man's", "downward-facing dog", "eight point", "crooked monkey", "Extended Puppy", "plow", "yoga_warrior_one", "yoga_warrior_two", "yoga_downward_dog", "yoga_tree_pose_left", "yoga_tree_pose_right", "sprinter_starting_blocks", "diving_tuck_midair",
+            "hide_behind_stones_desert", "hide_behind_waterfall_stones", "hide_around_corner_wall", "peering_through_gap", "flat_against_wall_side", "ducking_below_sill", "crawling_under_cover", "pressed_into_doorframe_shadow", "crouching_behind_car_door", "lying_flat_under_surface", "kneeling_against_column", "shadow_merge_standing_still",
+            "typing_keyboard_desk", "lifting_heavy_box_ground", "reaching_top_shelf", "driving_steering_wheel", "operating_machinery_standing", "writing_surface_sitting", "carrying_shoulder_load", "pushing_heavy_object_anterior", "pulling_heavy_rope_posterior", "scrubbing_floor_kneeling", "filming_camera_eye_level", "saluting_military_protocol", "phone_to_ear_standing", "reading_book_seated_forward", "applying_makeup_mirror_lean", "smoking_standing_exhale", "drinking_glass_tipped_back",
+            "energetic_rhythmic_upper_body_dance", "intimate_rhythmic_upper_body_movement", "energetic_rhyhmic_upper_body_sway", "gentle_upper_body_sway", "liberated_rhythmic_upper_body_dance", "arms_wrapped_self_embrace", "hand_over_mouth_suppressed", "head_in_hands_grief", "hand_on_chest_heart", "hand_trailing_neck_collarbone", "fingers_through_hair_slow", "pressing_palms_flat_surface", "braced_against_wall_hands", "covering_eyes_one_hand", "chin_resting_on_knees_seated", "stretched_out_arms_wall_lean", "curled_knees_to_chest_supine", "one_arm_raised_wall_forearm_rest", "lying_face_down_arms_beside", "sitting_legs_pulled_wide_floor", "torso_twist_look_behind", "resting_cheek_on_crossed_forearms", "neck_arch_eyes_closed_exhale", "two_fingers_parting_sheer_curtain", "back_pressed_to_steamed_glass", "thumb_hooked_in_waistband_hip_cocked", "both_hands_smoothing_wet_hair_back", "index_finger_pulling_collar_away", "chin_resting_on_crossed_forearms",
+            "fingertips_resting_lightly_on_glass", "hand_gripping_fabric_high_tension", "fingers_interlaced_resting_chin", "single_index_finger_tracing_lip", "delicate_pinch_lifting_silk_hem", "open_palm_pressed_flat_on_mirror", "fingers_hooked_in_waistband", "knuckles_resting_on_acrylic_floor", "spread_fingers_pressing_condensation_glass", "knuckles_grazing_jawline_contour", "fingertips_Adjusting_earring_or_nape"
+        ];
+
+        const VIEW_COMPLETIONS = [
+            "EXTREME CLOSE-UP (ECU/XCU)", "CLOSE-UP (CU)", "MEDIUM CLOSE-UP (MCU)", "MEDIUM SHOT (MS)", "FULL SHOT (FS)", "WIDE SHOT (WS/LS)", "EXTREME WIDE SHOT (EWS/XLS)", "BIRDS EYE (BE)", "AERIAL OBLIQUE (AO)", "WORM EYE LOW ANGLE (WELA)", "LOW ANGLE DUTCH (LAD)", "HIGH ANGLE STANDARD (HAS)", "SIDE CLOSE-UP (SCU)", "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)", "FRONT FISH EYE (FE)", "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)", "OVER_SHOULDER (OS)", "DUTCH_ANGLE_45 (DA45)", "TRACKING_LATERAL (TL)", "REACTION SHOT (RS)", "INSERT MACRO DETAIL (IMD)", "SPLIT DIOPTER (SD)", "RACK_FOCUS_PULL (RFP)", "COWBOY SHOT (CS)", "TWO SHOT (2S)", "POINT OF VIEW (POV)", "EXTREME MACRO DETAIL (XMD)", "REVERSE ANGLE (RA)", "HANDHELD UNSTABLE (HU)", "SURVEILLANCE HIGH STATIC (SHS)", "SNORKEL UNDERWATER (SUW)", "PERISCOPE LOW FLOOR (PLF)", "SILHOUETTE CONTRE-JOUR (SCJ)", "PROFILE STRICT (PS)", "NAPE OF NECK (NON)", "HAND DETAIL MACRO (HDM)", "DOLLY ZOOM VERTIGO (DZV)", "CRAB TRACK LATERAL (CTL)", "PEDESTAL VERTICAL BOOM (PVB)", "ORBIT 360 GIMBAL SWEEP (O360)", "WHIP PAN TRANSITION (WPT)", "LOW ANGLE GROUND NADIR (LAGN)", "DUTCH ANGLE CANTED (DAC)", "CRANE JIB ARC SWEEP (CJAS)", "SNORRICAM BODY MOUNT (SBM)", "WORMS-EYE STRAIGHT UP (NADIR)", "THREE QUARTER SIDE VIEW (TQHS)", "FRONT SIDE PROFILE (SP)", "FULL REAR VIEW FACING AWAY (FRV)", "REAR MEDIUM CLOSE-UP (RMCU)", "CHEST-LEVEL EYE-LINE (CL)", "PANORAMA ULTRA-WIDE (PANO)", "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)", "FRONT MEDIUM CLOSE-UP (MCU)", "FRONT EXTREME CLOSE-UP (ECU/XCU)", "FRONT CLOSE-UP (CU)", "FRONT MEDIUM SHOT (MS)", "FRONT FULL SHOT (FS)", "FRONT WIDE SHOT (WS)", "FRONT EXTREME WIDE SHOT (EWS)"
+        ];
+
+        const SKIN_EXPRESSIONS = [
+            "cool_detached_neutral_lips_parted", "vacant_dissociative_mid_distance", "micro_tension_brow_suppressed", "eyes_closed_meditative", "downward_gaze_introspective", "confrontational_direct_brow_relaxed", "slight_mouth_corner_tension", "upper_lip_micro_curl", "open_mouth_exhale_lips_wet", "teeth_barely_visible_lip_part", "eyes_half_closed_heavy_lid", "jaw_clenched_muscle_visible", "looking_past_camera_right", "looking_past_camera_left", "eyes_upward_dissociated", "cheek_compression_pressed_surface", "lips_compressed_resolute", "chin_dropped_look_under_brow", "profile_gaze_window_light", "tears_track_one_cheek", "revulsion_licking_finger_clean", "haughty_couture_chin_elevated_calm", "unguarded_mid_laugh_eyes_crinkled", "fierce_unblinking_runway_focus", "eyes_narrowed_against_blizzard_gale", "rain_drenched_ecstatic_upward_gaze"
+        ];
+
+        const SKIN_HAIR = [
+            "messy_loose_updo_stray_strands", "soaked_wet_plastered_flat", "down_dishevelled_tangled_partial_cover", "short_cropped_damp_sweat", "severe_pulled_back_high_tension", "half_up_half_down_clip_one_side", "long_loose_windswept_across_face", "braided_tight_cornrows", "natural_coily_textured_volume", "bleached_platinum_dry_damaged", "dark_roots_grown_out_blonde", "shaved_undercut_sides_long_top", "loc_freeform_medium_length", "wet_curls_ringlet_defined", "single_braid_over_shoulder", "bowl_cut_blunt_fringe_precise", "side_shaved_asymmetric_punk", "hair_pulled_covering_face_entirely", "sculpted_finger_waves_high_gloss_gel", "wind_tunnel_billowing_halo", "sleek_glass_hair_center_part", "snow_dusted_windswept_tresses", "torrential_rain_drenched_sculpted_strands"
+        ];
+
+        const SKIN_REFLECTANCE = [
+            "high_specular_damp_skin_flash", "oiled_skin_broad_low_roughness", "matte_dry_zero_specular", "mixed_wet_dry_zonal", "sss_dominant_translucent_rim", "very_dark_skin_low_albedo_high_specular", "very_pale_skin_high_albedo_low_specular", "sweat_pooled_rivulet_streak", "water_droplet_beaded_repellent", "mineral_oil_full_body_coat", "ash_powder_matte_override", "golden_hour_subsurface_ear_rim_glow", "high_gloss_editorial_hydro_balm", "rain_lashed_hydro_specular_sheen", "sub_zero_frost_pink_cryo_flush"
+        ];
+
+        const SKIN_SURFACE_MICRO = [
+            "full_unretouched_pores_goosebumps_sweat", "micro_sweat_pooling_clavicle", "dry_flake_lips_under_eye_creases", "goosebump_shoulder_arm_only", "acne_unretouched_visible_texture", "freckles_sun_damage_hyper_pigmentation", "body_hair_natural_visible", "stretch_marks_natural", "vein_visibility_subsurface", "bruise_healing_yellow_purple", "tattoo_linework_fine_black", "tattoo_blackwork_dense_coverage", "scar_tissue_raised_keloid", "scar_depressed_atrophic", "cellulite_natural_thigh_surface", "razor_stubble_3day_growth", "peach_fuzz_vellus_hair_cheek", "chapped_lip_texture_dry_crack", "under_eye_dark_circle_vessel", "skin_fold_natural_compression", "smeared_makeup_tear_tracks", "electro_paint_party_splatter", "clavicle_hollow_specular_water_meniscus", "fine_goosebumps_and_erector_pili_relief", "melting_snowflakes_and_cold_goosebumps", "raindrop_impact_beads_and_rivulets"
+        ];
+
+        const STYLE_COMPLETIONS = [
+            "HELMUT_NEWTON", "STEVEN_KLEIN", "GUY_BOURDIN", "ELLEN_VON_UNWERTH", "PETRA_COLLINS", "CASS_BIRD", "ELLEN_VON_UNWERTH_AND_PETRA_COLLINS_AND_CASS_BIRD", "ROXANNE_LOWIT", "MARIO_SORRENTI", "DAVID_LACHAPELLE", "TIM_WALKER", "NADIA_LEE_COHEN", "DEBORAH_TURBEVILLE_AND_YELENA_YEMCHUK", "CORINNE_DAY", "NAN_GOLDIN", "LARRY_CLARK", "DAIDO_MORIYAMA", "HORST_P_HORST_AND_RICHARD_AVEDON", "PETER_LINDBERGH_AND_LEE_MILLER", "MARIO_TESTINO_AND_BRUCE_WEBER", "ANNIE_LEIBOVITZ_AND_TYLER_MITCHELL_AND_CAMPBELL_ADDY", "HERB_RITTS", "EMMA_SUMMERTON", "RYAN_MCGINLEY", "JUERGEN_TELLER", "TERRY_RICHARDSON", "PAOLO_ROVERSI", "NICK_KNIGHT", "STEVEN_MEISEL", "GLEN_LUCHFORD", "SOLVE_SUNDSBO", "INEZ_AND_VINOODH", "CRAIG_MCDEAN", "FRANCESCA_WOODMAN", "CINDY_SHERMAN", "DIANE_ARBUS", "LISETTE_MODEL", "RALPH_GIBSON", "JEANLOUP_SIEFF", "SARAH_MOON", "BETTINA_RHEIMS", "ANDERS_PETERSEN", "NOBUYOSHI_ARAKI", "MASAHISA_FUKASE", "DOROTHEA_LANGE", "GORDON_PARKS", "KWAME_BRATHWAITE", "DEANA_LAWSON", "ZANELE_MUHOLI", "HARLEY_WEIR", "COCO_CAPITAN", "JAMIE_HAWKESWORTH", "JACK_DAVISON", "BRIANNA_CAPOZZI", "COLLIER_SCHORR", "WOLFGANG_TILLMANS", "BORIS_MIKHAILOV", "MARTIN_PARR", "ALEC_SOTH", "GREGORY_CREWDSON", "PHILIP_LORCA_DICORCIA", "NADAV_KANDER", "ERWIN_OLAF", "VIVIANE_SASSEN", "MERT_AND_MARCUS", "LUIGI_AND_IANGO", "CHRIS_VON_WANGENHEIM", "HIRO", "IRVING_PENN", "RICHARD_AVEDON_STREET", "MAN_RAY_SURREALIST", "EDWARD_STEICHEN_MODERNIST", "CECIL_BEATON_BAROQUE", "NORMAN_PARKINSON_KINETIC", "PATRICK_DEMARCHELIER_CLASSIC", "GEORGE_HOYNINGEN_HUENE", "ELIZAVETA_PORODINA", "CARLITO_DALCEGGIO", "WILLIAM_KLEIN_WIDE", "LILLIAN_BASSMAN", "ROBERT_MAPPLETHORPE", "SLIM_AARONS", "MELVIN_SOKOLSKY", "ERWIN_BLUMENFELD", "FRANCESCO_SCAVULLO", "ARTHUR_ELGORT", "SAUL_LEITER", "WILLIAM_EGGLESTON", "STEPHEN_SHORE", "JOEL_MEYEROWITZ", "FAN_HO", "HIROSHI_SUGIMOTO", "SEBASTIAO_SALGADO", "YOUSUF_KARSH", "PLATON_WIDE_PORTRAIT", "DAN_WINTERS", "ALBERT_WATSON", "ANTON_CORBIJN", "RINEKE_DIJKSTRA", "SHIRIN_NESHAT", "CARRIE_MAE_WEEMS", "NADINE_IJEWERE", "CHARLOTTE_WALES", "ALASDAIR_MCLELLAN", "TYRONE_LEBON", "REN_HANG", "BRASSAI_PARIS_NIGHT", "BILL_BRANDT", "HARRY_CALLAHAN", "HENRI_CARTIER_BRESSON", "MARK_SELIGER", "CHRISTOPHER_DOYLE_WONG_KAR_WAI", "ROGER_DEAKINS_NATURALISTIC_COVE", "GORDON_WILLIS_PRINCE_OF_DARKNESS", "EMMANUEL_LUBEZKI_NATURAL_WIDE"
+        ];
+
+        const CAMERA_COMPLETIONS = [
+            "Canon EOS 5D Mark IV", "Canon EOS 5D Mark III", "Canon EOS R5", "Canon EOS-1D X Mark III", "Nikon D850", "Nikon D800", "Nikon Z7 II", "Sony A7R V", "Sony A7R lV", "Sony A7 III", "Sony A1", "Canon EOS 5D MARK IV", "Nikon D850 with", "Phase One IQ4 150MP With", "Hasselblad X2D 100C", "Phase One IQ4 150MP", "Fujifilm GFX 100S", "Fujifilm GFX 50R", "Pentax 645Z", "Leica M11", "Leica M10-R", "Leica SL2-S", "35mm Film — Kodak Portra 400", "35mm Film — Kodak Portra 800", "35mm Film — Kodak Ektar 100", "35mm Film — Fujifilm Superia 1600", "35mm Film — Fujifilm Pro 400H", "35mm Film — Ilford HP5 Plus (B&W)", "35mm Film — Ilford Delta 3200", "35mm Film — Kodak Tri-X 400 (B&W)", "35mm Film — Cinestill 800T", "35mm Film — Lomography Color 100", "120mm Film — Kodak Portra 400 MF", "120mm Film — Ilford FP4 125 (B&W)", "120mm Film — Fujifilm FP-100C (Instant)", "Polaroid 600 Series", "Polaroid SX-70", "Impossible Project I-1", "Canon EOS R3", "Nikon Z9", "Nikon Z8", "Fujifilm X-T5", "Fujifilm X-Pro3", "Ricoh GR IIIx", "Sigma fp L", "Pentax K-1 Mark II", "OM System OM-1 Mark II", "ARRI Alexa LF", "ARRI Alexa Mini LF", "ARRI ALEXA 35 (cinema)", "RED Ranger Monstro", "RED MONSTRO 8K VV", "Blackmagic Pocket Cinema 6K", "Sony VENICE 2 (cinema)", "35mm Film — Agfa Vista 200", "35mm Film — Kodak Gold 200", "35mm Film — Rollei Infrared 400", "35mm Film — Fomapan 400 (B&W)", "120mm Film — Kodak Ektar 100 MF", "120mm Film — Rollei RPX 400 (B&W)", "4x5 Film — Kodak Portra 160 LF", "4x5 Film — Ilford FP4 125 LF", "Disposable Camera — Kodak FunSaver", "ARRI Alexa 35", "RED V-Raptor 8K VV", "Sony Venice 2 8K", "Sony Venice", "Panavision Millennium DXL2", "Hasselblad H6D-100c Medium Format", "Mamiya RZ67 Pro II (6x7 120 Film)", "Sinar P2 8x10 Large Format View Camera", "IMAX MSM 9802 65mm 15-Perf Camera", "Leica M6 TTL 35mm Rangefinder", "Contax G2 35mm Titanium Rangefinder", "ALPA 12 TC Technical Camera + Hasselblad CFV 100C", "ALPA 12 FPS + Rodenstock HR Digaron-W 40mm", "ALPA 12 Plus + Phase One IQ4 150MP", "Cambo Actus-G View Camera + Sony A7R V", "Linhof Technika Master Classic 4x5 Folding Field Camera", "Deardorff 8x10 Commercial View Camera (Avedon Edition)", "Chamonix 8x10 Carbon-Teak Large Format Camera", "Graflex Speed Graphic 4x5 Press Camera", "Pentax 67II Medium Format (Takumar 105mm f/2.4)", "Rolleiflex 2.8FX Twin-Lens Reflex (Planar 80mm f/2.8)", "Hasselblad 500C/M (Zeiss Planar 80mm f/2.8 T*)", "Hasselblad 907X & CFV 100C Medium Format", "Mamiya 7 II 6x7 Rangefinder", "Plaubel Makina 67 (Nikkor 80mm f/2.8)", "Polaroid 20x24 Studio Large Format Instant Camera", "8x10 Polaroid Type 809 Land Camera (Roversi Setup)", "Sony Alpha 9 III (Global Shutter 120fps)", "Leica M11 Monochrom (60MP B&W BSI)", "Leica SL3 (60MP L-Mount Maestro IV)", "Fujifilm GFX 100 II (102MP High-Speed MF)", "Canon EOS R1 (24MP Stacked Flagship)", "ARRI ALEXA 65 (65mm Large Format 6.5K Cinema)", "RED V-Raptor XL 8K VV (Electronic ND)", "Phantom Flex4K-GS (1000fps Ultra-Slow-Motion)"
+        ];
+
+        const LENS_COMPLETIONS = [
+            "100mm", "25mm", "25MM", "12mm to 17mm", "Canon EF 100mm f/2.8L Macro IS USM", "Canon EF 85mm f/1.2L II USM", "Canon EF 85mm f/1.4L IS USM", "Canon EF 50mm f/1.2L USM", "Canon EF 35mm f/1.4L II USM", "Canon EF 24-70mm f/2.8L II USM", "Canon EF 70-200mm f/2.8L IS III USM", "Canon RF 85mm f/1.2L USM DS", "Nikon AF-S 85mm f/1.4G", "Nikon AF-S 105mm f/1.4E ED", "Nikon AF-S 58mm f/1.4G", "Nikon AF-S Micro 105mm f/2.8G VR", "Nikon Z 85mm f/1.2 S", "Sony FE 85mm f/1.4 GM", "Sony FE 135mm f/1.8 GM", "Sony FE 50mm f/1.2 GM", "Sony FE 90mm f/2.8 Macro G OSS", "Sigma 85mm f/1.4 DG DN Art", "Sigma 35mm f/1.4 DG HSM Art", "Sigma 105mm f/2.8 DG DN Macro Art", "Sigma 50mm f/1.4 DG HSM Art", "Zeiss Otus 85mm f/1.4", "Zeiss Otus 55mm f/1.4", "Zeiss Milvus 135mm f/2", "Zeiss Loxia 50mm f/2", "Voigtländer 40mm f/1.2 Nokton", "Voigtländer 75mm f/1.5 Nokton II", "Leica Summilux 50mm f/1.4 ASPH", "Leica APO-Summicron 75mm f/2 ASPH", "Helios 44-2 58mm f/2 (Swirly Bokeh)", "Meyer-Optik Trioplan 100mm f/2.8 (Soap Bubble Bokeh)", "Petzval 85mm f/2.2 Art Lens", "Nikkor 105mm f/2.5 AI (Vintage)", "Canon TS-E 90mm f/2.8L Macro", "Canon TS-E 135mm f/4L Macro", "Laowa 100mm f/2.8 2X Ultra Macro", "Canon RF 50mm f/1.2L USM", "Canon RF 35mm f/1.4L VCM", "Canon RF 135mm f/1.8L IS USM", "Nikon Z 50mm f/1.2 S", "Nikon Z 135mm f/1.8 S Plena", "Nikon Z 58mm f/0.95 S Noct", "Sony FE 24mm f/1.4 GM", "Sony FE 100mm f/2.8 STF GM OSS", "Sony FE 200-600mm f/5.6-6.3 G OSS", "Fujinon GF 110mm f/2 WR", "Fujinon GF 80mm f/1.7 WR", "Fujinon GF 45-100mm f/4 WR", "ARRI Signature Prime 65mm T1.8", "Cooke S7/i 75mm T2.0", "Leica Thalia 100mm T2.6", "Zeiss Supreme Prime 85mm T1.5", "Atlas Orion 65mm T2 Anamorphic", "SLR Magic Anamorphot 1.33x", "Laowa 15mm f/4.5 Zero-D", "Venus Optics Laowa 25mm f/2.8 2.5-5x Ultra Macro", "Mitakon Speedmaster 50mm f/0.95", "Voigtländer Nokton 50mm f/1.0 VM", "Nikkor 58mm f/1.2 Noct AI-S", "TLS Petzval 85mm T2.2 (Full Frame Cine)", "OFG 24mm T14 1.3x Anamorphic Probe Lens", "ARRI Master Macro 100mm T2.0", "Cooke Anamorphic/i Full Frame Plus 85mm", "Laowa 24mm f/14 2X Periprobe 90° View", "Leica Noctilux-M 50mm f/0.95 ASPH", "Canon EF 65mm f/2.8 1-5x MP-E Macro", "Panavision C-Series 50mm T2.3 Anamorphic", "Hasselblad HC 100mm f/2.2 Medium Format", "Cooke Speed Panchro 50mm T2.2 (Vintage S2/S3 Rehoused)", "Cooke Panchro 65/i 75mm T2.5 Large Format (LPL Mount)", "Angénieux Optimo Prime 50mm T1.8 (IOP Integrated Optical Palette)", "Angénieux Optimo 24-290mm T2.8 Reference Cinema Zoom", "Rodenstock HR Digaron-W 40mm f/4 Technical Lens", "Rodenstock HR Digaron-S 90mm f/4 Aperture Unit", "Schneider-Kreuznach Apo-Digitar 120mm f/5.6 Macro", "Schneider-Kreuznach Xenon FF-Prime 50mm T2.1", "Carl Zeiss Planar 50mm f/0.7 (NASA / Kubrick Barry Lyndon)", "Zeiss Master Prime 65mm T1.3", "Zeiss Super Speed Mk III 35mm T1.3 (B-Speed)", "Panavision Primo 70 80mm T2.0 Large Format", "Panavision Ultra Panatar 1.3x Anamorphic 65mm", "Hawk V-Lite Vintage '74 55mm T2.2 Anamorphic", "Canon K35 55mm T1.4 Vintage Cinema Prime", "Bausch & Lomb Baltar 50mm T2.3 (Vintage 1940s Noir)", "Lomo Round-Front 75mm T2.2 Soviet Anamorphic", "Aero-Ektar 178mm f/2.5 on 4x5 Graflex", "Voigtländer Heliar Classic 50mm f/1.5 VM", "Leica Summicron-M 35mm f/2 V1 (8-Element King of Bokeh)", "Leica APO-Summicron-SL 90mm f/2 ASPH", "Hasselblad XCD 90mm f/2.5 V (Leaf Shutter 1/4000s)", "Hasselblad XCD 38mm f/2.5 V Environmental Wide", "Fujinon GF 55mm f/1.7 R WR", "Mamiya Sekor Z 110mm f/2.8 W (RZ67)", "Takumar 105mm f/2.4 Super-Multi-Coated (Pentax 67)", "Nikkor 105mm f/1.8 AI-S Manual Focus", "Canon EF 200mm f/1.8L USM (The Eye of Sauron)", "Nikon AF-S 200mm f/2G ED VR II", "Laowa 24mm f/14 2X Macro Probe (Direct View)"
+        ];
+
+        const COLOR_COMPLETIONS = [
+            "ARRI_LogC4_AWG4", "Sony_SLog3_SGamut3", "REDLogFilm_RWG", "Panasonic_VLog", "Blackmagic_Film_Gen5", "Canon_CLog3", "ACEScg", "DCI_P3", "Rec_709_Broadcast", "Rec_2020_HDR", "kodak_vision3_500T_tungsten", "cinestill_800T_halation", "technicolor_3_strip_process", "bleach_bypass_process", "cross_processed_E6_in_C41", "kodak_vision3_500t_ahu_silver_retention", "fujifilm_velvia_50_reversal_chrome", "ilford_delta_3200_pushed_tabular_grain"
+        ];
+        
+        const OPTICS_COMPLETIONS = [
+            "ANAMORPHIC_2X_SQUEEZE_BLUE_STREAK", "ANAMORPHIC_1.5X_AMBER_STREAK", "ANAMORPHIC_MUMPS_DISTORTION", "LONGITUDINAL_CHROMATIC_ABERRATION", "SPHERICAL_ABERRATION_ONION_RING", "CAT_EYE_MECHANICAL_VIGNETTING", "COMA_SAGITTAL_ASTIGMATISM", "SINGLE_COATED_VINTAGE_FLARE", "MULTI_COATED_MODERN_CLINICAL", "UNCOATED_FRONT_ELEMENT_BLOOMING", "TIFFEN_BLACK_PRO_MIST_1_4", "TIFFEN_BLACK_PRO_MIST_1_2", "TIFFEN_GLIMMERGLASS_1", "TIFFEN_GLIMMERGLASS_3", "SCHNEIDER_HOLLYWOOD_BLACK_MAGIC_1_4", "SCHNEIDER_CLASSIC_SOFT_1_2", "CHRISTIAN_DIOR_STOCKING_NET_REAR_DIFFUSION", "SPLIT_DIOPTER_PLUS_2_HALF_FIELD", "LINEAR_GLASS_PRISM_KALEIDOSCOPE_SMEAR", "SCHEIMPFLUG_OBLIQUE_TILT_FOCUS_WEDGE", "SWIRLY_SAGITTAL_PETZVAL_FIELD_CURVATURE", "STREAK_FILTER_2MM_BLUE_ANAMORPHIC_EMULATION", "CIRCULAR_POLARIZER_CPL_WET_GLARE_CUT", "INFRARED_720NM_HOYA_R72_WOOD_EFFECT"
+        ];
+        
+        const APERTURE_COMPLETIONS = [
+            "f/1.0", "f/1.2", "f/1.4", "f/1.8", "f/2.0", "f/2.8", "f/4.0", "f/5.6", "f/8.0", "f/11", "f/16", "f/22", "f/0.4", "f/0.95", "T1.5", "T2.0", "f/32", "f/0.7", "T1.3", "T2.8", "f/45", "f/64"
+        ];
+        
+        const SHUTTER_COMPLETIONS = [
+            "flash_sync_1_60_standard", "flash_sync_1_125_standard", "flash_sync_1_250_hss", "flash_sync_1_500_hss_full_kill", "long_exposure_bulb_ambient_bleed", "flash_sync_1_30_heavy_ambient", "flash_sync_1_8000_leaf_shutter", "rear_curtain_sync_motion_trail", "multi_flash_stroboscopic_freeze"
+        ];
+        
+        const LIGHTING_COMPLETIONS = [
+            "dramatic_studio_lighting_camera_left", "intense_direct_overhead_spotlight", "on_camera_popup_flash_5500K", "off_camera_strobe_45_left_5600K", "off_camera_strobe_45_right_5600K", "ring_flash_on_axis_5500K", "bare_bulb_handheld_flash_5400K", "softbox_large_octagonal_5600K", "softbox_strip_narrow_5600K", "beauty_dish_silver_5500K", "beauty_dish_white_5500K", "parabolic_reflector_deep_5600K", "fresnel_spotlight_5600K", "hmi_daylight_5600K", "led_panel_bicolor_variable_K", "tungsten_open_face_3200K", "tungsten_softbox_3200K", "candle_practical_1800K", "neon_tube_practical_variable", "fluorescent_overhead_bank_4000K", "window_natural_daylight_5600K", "window_overcast_diffused_6500K", "skylight_open_shade_7000K", "bounce_silver_reflector_fill", "bounce_white_card_fill", "no_fill_true_ratio_lighting", "practical_lamp_3000K_background", "ambient_tungsten_3200K_background", "ambient_moonlight_4100K", "grid_10_degree", "grid_30_degree", "gel_CTO_full_warm_3200K", "gel_CTB_full_cool_6500K", "gel_red_saturated", "gel_green_saturated", "gel_blue_deep", "snoot_tight_beam", "barn_doors_four_way", "diffusion_silk_heavy", "diffusion_frost_light", "shadow_razor_hard_zero_penumbra", "shadow_moderate_10pct_feather", "shadow_soft_graduated_30pct", "shadow_no_shadow_high_key", "shadow_double_crosslit_artifact", "shadow_long_oblique_directional", "flash_sync_1_60_standard", "flash_sync_1_125_standard", "flash_sync_1_250_hss", "flash_sync_1_500_hss_full_kill", "long_exposure_bulb_ambient_bleed", "practical_tv_screen_cool_flicker", "practical_lighter_flame_very_close", "practical_phone_screen_uplight", "practical_fridge_light_interior", "practical_aquarium_caustic_blue", "red_room_darkroom_safelight", "uv_blacklight_fluorescent_365nm", "fireplace_embers_low_practical", "sodium_vapour_street_590nm", "mercury_vapour_cool_405nm", "laser_pointer_grid_overlay", "hmi_par_5600K_hard_parallel", "hmi_fresnel_5600K_spot_mode", "arri_skypanel_s60_full_colour", "dedolight_150W_focusable", "kino_flo_4bank_5600K", "chimera_lightbank_large", "litepanels_astra_bicolor", "leko_source_four_spot_5600K", "astera_titan_tube_RGB_practical", "skypanel_s60_overhead_softbox", "18k_hmi_through_window_silk", "teal_orange_hollywood_grade", "monochrome_silver_gelatin_grade", "cross_process_e6_in_c41", "bleach_bypass_silver_retention", "lo_fi_expired_film_colour_shift", "cyanotype_blue_grade", "sepia_albumin_warm_grade", "butterfly_paramount_beauty_dish", "clamshell_two_light_reflector", "rembrandt_45_triangle_key", "loop_lighting_30_degree_key", "split_lighting_90_degree_chiaroscuro", "short_lighting_sculpted_cheek", "broad_lighting_open_face", "cross_key_dual_contour_edge", "venetian_blind_gobo_slits", "water_caustic_refraction_projection", "briese_focus_180_parabolic", "broncolor_para_222_feathered", "book_light_bleached_muslin_bounce", "dichroic_prism_rainbow_dispersion", "broncolor_para_133_hr_focused_spot", "broncolor_para_177_defocused_wrap", "briese_focus_140_tungsten_strobe_blend", "briese_focus_220_giant_cinema_key", "profoto_pro_11_freeze_mode_1_80000s", "profoto_hard_box_point_source_sun", "profoto_giant_240_silver_parabolic", "arri_orbiter_open_face_6_color_spectra", "arri_orbiter_projection_optic_gobo_cut", "arri_m18_1800w_hmi_max_reflector", "arri_t12_12kw_fresnel_tungsten_key", "mole_richardson_10k_tener_solarspot", "matthews_book_light_12x12_bleached_muslin_grid", "matthews_open_end_double_scrim_feather", "matthews_dots_and_fingers_local_flagging", "matthews_cucoloris_wood_cookie_dappled", "black_4x8_v_flat_negative_fill_corridor", "chinese_paper_lantern_36in_skirted_boom", "aputure_infinibar_pb12_rgbww_pixel_array", "creamsource_vortex8_rain_backlight", "dedolight_dp1_imager_eye_slash", "k5600_joker_bug_800_octabank", "nanlux_evoke_2400b_overhead_soft_box", "maglite_handheld_long_exposure_light_painting", "irving_penn_north_skylight_diffused_curtain", "avedon_open_desert_shade_white_seamless", "horst_trompe_loeil_three_point_fresnel", "newton_on_axis_ring_plus_streetlamp_mix", "bourdin_hard_strobe_gloss_enamel_bounce", "ritts_california_zenith_sun_silver_card", "leibovitz_feathered_octabank_chiaroscuro", "crewdson_soundstage_twilight_crane_hmi", "dicorcia_hidden_scaffolding_strobe_street", "mert_and_marcus_saturated_magenta_cyan_gel_cross", "roversi_window_sidelight_plus_tungsten_torch", "knight_backlit_opal_perspex_silhouette"
+        ];
+        
+        const ENERGY_COMPLETIONS = [
+            "MICROFACET_DISTRIBUTION", "LAMBERTIAN_DIFFUSE", "OREN_NAYAR_ROUGH_DIFFUSE", "COOK_TORRANCE_SPECULAR", "ASHIKHMIN_SHIRLEY_ANISOTROPIC", "GGX_ANISOTROPIC_FABRIC", "SUBSURFACE_SCATTERING", "SCATTER_THROUGH_WEAVE", "DIRECT_ANGULAR_PENETRATION_V8", "EPIDERMAL_TRANSLUCENCY_PASS", "THROUGH_FABRIC_DIFFUSE_BOUNCE", "RAY_MARCHING_VOLUMETRIC", "SINGLE_SCATTER_VOLUMETRIC", "MULTIPLE_SCATTER_VOLUMETRIC", "RIM_LIGHT_SCATTERING_PASS", "BACKLIT_SUBSURFACE_GLOW", "MEAN_FREE_PATH_MEDIUM", "MEAN_FREE_PATH_SHORT", "MEAN_FREE_PATH_LONG", "SPOTLIGHT_TRANSVERSE_ORBIT_360", "ISOTROPIC_DIFFUSION", "ENERGY_CONSERVATION_COMPLIANT", "TRANSPARENCY_FOCUSED", "FRESNEL_HIGH", "FRESNEL_MEDIUM", "FRESNEL_LOW", "SPECULAR_LOBE_TIGHT_HIGH", "SPECULAR_LOBE_BROAD_LOW", "LAMBERTIAN_REFLECTANCE_HIGH", "LAMBERTIAN_REFLECTANCE_LOW", "WARD_DUER_ANISOTROPIC", "BLINN_PHONG_SPECULAR", "THINFILM_INTERFERENCE", "RETROREFLECTIVE_COATING", "VELVET_ASHIKHMIN_PREETHAM", "HAIR_MARSCHNER_MODEL", "KAJIYA_KAY_HAIR_SPECULAR", "SKIN_DONNER_JENSEN_SSS", "CORNEA_REFRACTION_PASS", "WET_SURFACE_PUDDLE_REFLECTION", "CAUSTIC_PROJECTION_UNDERWATER", "PARTICIPATING_MEDIA_MIST", "CHROMATIC_ABERRATION_LENS", "LENS_DISTORTION_BARREL", "DIFFRACTION_STARBURST_PATTERN", "SENSOR_NOISE_HIGH_ISO", "FILM_GRAIN_T_MAX_3200", "HALATION_CINESTILL_RED_BLEED", "DISNEY_PRINCIPLED_BSDF_SHEEN", "HANRAHAN_KRUEGER_LAYERED_SSS", "SCHLICK_GRAZING_RETROREFLECTION", "OPENPBR_MULTISCATTER_COMPENSATION", "SMITH_GGX_HEIGHT_CORRELATED", "CHRISTENSEN_BURLEY_DIFFUSION_SSS", "RANDOM_WALK_VOLUMETRIC_SSS", "DUAL_LOBE_SPECULAR_PELLICLE", "ANISOTROPIC_MICRO_GROOVE_TANGENT"
+        ];
+        
+        const RAY_TRACING_LIGHT_SOURCES = ["SINGLE_CONICAL_SPOTLIGHT", "OMNIDIRECTIONAL_POINT_SOURCE", "AREA_LIGHT_SOFT_PANEL", "PARALLEL_DIRECTIONAL_SUN", "PARABOLIC_COLLIMATED_BEAM", "ELLIPSOIDAL_GOBO_PROJECTOR", "RING_ILLUMINATOR_COAXIAL"];
+        const RAY_TRACING_COORDINATES = ["2.50,-4.50,16.00", "-0.04,5.67,2.39", "0.00,10.00,0.00", "0.00,2.20,3.50", "-3.20,1.80,-2.00", "0.00,-1.20,1.80"];
+        const RAY_TRACING_BEAM_ANGLES = ["10_DEGREE_SPOT", "28_DEGREE_FOCUS", "45_DEGREE_FLOOD", "120_DEGREE_WASH", "5_DEGREE_PINSPOT", "60_DEGREE_BEAUTY_DISH"];
+        const RAY_TRACING_INTENSITY = ["110_PERCENT_SCALE", "100_PERCENT_SCALE", "50_PERCENT_SCALE"];
+        const RAY_TRACING_FALLOFF = ["AGGRESSIVE_INVERSE_SQUARE", "LINEAR_ATTENUATION", "ZERO_FALLOFF_ORTHOGRAPHIC"];
+        const RAY_TRACING_BOUNCE = ["INFINITE_RECURSIVE_REFLECTION", "SINGLE_BOUNCE_GLOBAL_ILLUMINATION", "DIRECT_ILLUMINATION_ONLY"];
+
+        const WARDROBE_COMPLETIONS = [
+            "very_loose_white_tank_top", "white_vintage_silk_slip_dress_lace_trim", "white_cotton_tank_top_worn", "white_sheer_nylon_bodysuit", "white_cotton_dress_shirt_oversized", "white_linen_shift_dress_unstructured", "ivory_satin_chemise_bias_cut", "white_mesh_crop_top", "cream_knit_sweater_oversized", "change_the_color_to_beige", "change_the_color_to_brownish", "change_the_color_to_drab", "change_the_color_to_khaki", "change_the_color_to_biscuit", "change_the_color_to_bronze", "change_the_color_to_brown", "change_the_color_to_buff", "change_the_color_to_cream", "change_the_color_to_ecru", "change_the_color_to_gold", "change_the_color_to_natural", "change_the_color_to_olive", "change_the_color_to_suntan", "change_the_color_to_umber", "change_the_color_to_leather-colored", "change_the_color_to_olive-brown", "change_the_color_to_tawny", "change_the_color_to_yellowish", "black_sheer_organza_blouse_open", "black_bodycon_bandage_dress", "black_velvet_slip_dress", "black_leather_jacket_open", "black_fishnet_bodysuit", "dark_denim_jacket_open_distressed", "raw_linen_shift_unstructured", "oversized_vintage_t_shirt_distressed", "grey_cotton_jersey_bodysuit", "nude_seamless_bodysuit", "wet_white_cotton_fully_saturated", "wet_silk_fully_saturated_adhesion", "bare_skin_no_wardrobe", "low-denier-silk", "black_lace_bodysuit_floral_pattern", "white_lace_garter_belt_stockings", "ivory_lace_slip_high_low_hem", "red_lace_bralette_no_underwire", "sheer_black_lace_overlay_dress", "white_button_down_untucked_half_open", "black_turtleneck_fine_knit_fitted", "trench_coat_beige_belted_open", "blazer_oversized_pinstripe_nothing_under", "latex_black_full_body_catsuit", "patent_leather_corset_waist_cinch", "cotton_brief_underwear_simple", "satin_slip_shorts_high_cut", "sports_bra_compression_athletic", "bandeau_tube_strapless_jersey", "nude_adhesive_nipple_covers", "torn_fishnet_layered_over_bodysuit", "wet_oversized_shirt_dress_transparent", "vintage_slip_dress_under_sheer_blazer", "deconstructed_dress_safety_pin_seams", "wrapped_single_bedsheet_toga", "mugler_archival_structured_corset", "iris_van_herpen_3d_printed_mesh", "heavy_pvc_vinyl_trench_coat", "gore_tex_hardshell_tactical_jacket", "kevlar_weave_ballistic_vest", "vacuum_sealed_latex_catsuit", "haute_couture_silk_gazar_sculptural", "duchess_silk_mikado_architectural", "frosted_silk_organza_translucent_veil", "liquid_metallic_lam\u00e9_drape", "chanel_style_boucl\u00e9_tweed_unhemmed", "cr\u00eape_de_chine_bias_slip_dress", "pleated_issey_miyake_accordion_faille", "chantilly_lace_hand_beaded_tulle", "tailored_double_breasted_wool_bar_jacket", "sheer_10_denier_ribbed_cotton_camisole"
+        ];
+        
+        const OPACITY_COMPLETIONS = [
+            "gradient_tension_mapping", "fully_opaque", "fully_transparent", "static_semi_opaque_50pct", "wet_saturation_override", "wet_saturation_full", "pattern_based_lace_opacity", "mesh_grid_binary_opacity", "layered_dual_material_composite", "stretch_zone_gradient", "backlit_transmission_only"
+        ];
+        
+        const SHEEN_COMPLETIONS = [
+            "anisotropic_silk_flash_folds", "matte_cotton_zero_specular", "satin_broad_low_roughness", "denim_rough_diffuse_minimal", "sheer_nylon_high_transparency", "velvet_anisotropic_directional", "leather_high_specular_grain", "wet_fabric_gloss_everywhere", "latex_mirror_reflection", "patent_leather_point_hotspot", "linen_cross_weave_micro_specular", "chiffon_very_low_sheen", "sequin_discrete_point_scatter", "metallic_fabric_broad_mirror", "tweed_rough_harris_zero_sheen"
+        ];
+
+        const LOCATION_COMPLETIONS = [
+            "bathroom_steam_ceramic_harsh_flash", "shower_waterfall_stone_hiding", "indoor_pool_underwater_tiles", "hotel_bathroom_marble_tungsten", "locker_room_industrial_fluorescent", "wet_concrete_floor_drain_flash", "compact_residential_bathroom_vanity_clutter", "finland_cedar_sauna_birch_steam", "venetian_palazzo_flooded_acqua_alta_hall", "moroccan_zellige_hammam_steam_shafts", "hotel_room_window_backlight_only", "industrial_warehouse_single_pendant", "studio_black_seamless_pure", "studio_white_high_key", "apartment_bedroom_natural_chaos", "underground_club_strobe_ambient", "dressing_room_vanity_mirror_bulbs", "hospital_corridor_fluorescent_cold", "brutalist_stairwell_concrete", "rooftop_city_backlight_night", "urban_alley_single_sodium_lamp", "wet_pavement_reflection_neon", "empty_parking_garage_fluorescent", "forest_moonlight_no_ambient", "industrial_loading_dock_night", "tokyo_shinjuku_rain_neon_crosswalk", "arctic_tundra_aurora_borealis_snowfield", "hong_kong_wong_kar_wai_rain_alley_neon", "blizzard_highway_headlight_snow_tunnel", "outdoor_waterfall_natural_mist", "rooftop_golden_hour_rim_light", "beach_overcast_flat_natural", "desert_harsh_midday_zenith", "dense_forest_dappled_canopy", "snow_field_bluewhite_overcast", "urban_rooftop_water_tower_magic_hour", "abandoned_industrial_yard_overcast", "quarry_stone_walls_hard_midday", "cornfield_backlit_late_afternoon", "icelandic_black_sand_basalt_sea_stacks", "swiss_alpine_glacier_ice_cave_blue", "scottish_highland_heather_moor_mist", "white_sands_gypsum_dune_crest_wind", "salt_flats_salar_de_uyuni_water_mirror", "prison_cell_bar_shadow_hard", "psychiatric_ward_padded_room", "autopsy_suite_surgical_overhead", "school_corridor_fluorescent_empty", "laboratory_clean_room_cold", "office_cubicle_monitor_glow", "church_interior_stained_glass_slash", "penthouse_floor_to_ceiling_city", "art_gallery_track_lit_white_wall", "high_fashion_boutique_mirror_array", "hotel_suite_dark_wood_candle", "casino_low_ceiling_chandelier", "spa_wet_room_steam_diffused", "elevator_mirror_interior", "stairwell_fire_escape_exterior", "car_interior_night_dash_glow", "train_window_motion_blur_ambient", "airport_terminal_overhead_flat", "backstage_dressing_room_bulbs", "rooftop_stairwell_exit_door_open", "brutalist_board_formed_concrete_atrium", "brutalist_concrete_viaduct_sodium_fog", "parisian_haute_couture_salon_boiserie", "horizonless_studio_infinity_cyclorama", "mirror_box_infinite_reflection", "tadao_ando_concrete_water_temple", "luis_barragan_pink_stucco_terrace_pool", "abandoned_botanical_conservatory_overgrown_glass", "irving_penn_acute_corner_studio_1948", "sarah_oliphant_hand_painted_cloud_canvas", "avedon_american_west_white_seamless_desert", "avedon_cirque_dhiver_paris_sawdust_ring", "helmut_newton_rue_aubriot_paris_nocturne", "helmut_newton_piscine_molitor_monte_carlo_pool", "peter_lindbergh_malibu_white_shirts_beach_1988", "peter_lindbergh_soho_cast_iron_street_1990", "guy_bourdin_charles_jourdan_gloss_enamel_set", "paolo_roversi_studio_luce_paris_daylight", "herb_ritts_el_mirage_dry_lakebed_playa", "herb_ritts_paradise_cove_malibu_black_rocks", "annie_leibovitz_vanity_fair_soundstage_tableau", "tim_walker_surreal_oversized_wonderland_set", "nick_knight_showstudio_opal_perspex_cube", "alexander_mcqueen_voss_two_way_mirror_box", "gregory_crewdson_suburban_twilight_soundstage", "slim_aarons_kaufmann_desert_house_poolside", "melvin_sokolsky_1963_paris_bubble_seine", "horst_mainbocher_corset_neoclassical_pedestal", "erwin_blumenfeld_ribbed_frosted_glass_set", "steven_meisel_italian_vogue_beverly_hills_villa", "mert_and_marcus_ibiza_neon_nightclub_vip", "juergen_teller_raw_hotel_carpet_flash_corner"
+        ];
+        
+        const GLASS_COMPLETIONS = [
+            "reflective sleek", "condensation_calcium_grease_dust", "heavy_steam_occluded_centre", "cracked_silver_nitrate_decay_edge", "freshly_wiped_squeegee_streak", "rain_streaked_exterior_neon_reflection", "no_glass_open_environment", "fogged_exterior_frost_interior", "lipstick_text_on_glass_condensation", "fingerprint_smear_dense", "mirror_black_glass_minimal_fog", "silver_nitrate_decay_full_surface", "one_way_mirror_dark_side", "frosted_glass_full_diffusion", "etched_pattern_geometric", "broken_shards_mosaic", "double_pane_ghost_reflection", "condensation_single_wipe_arc", "lipstick_kiss_mark_glass", "dried_water_droplet_calcium_map", "oil_slick_rainbow_smear", "mirror_smudges_water_spots_text", "hoarfrost_fern_crystal_windowpane", "torrential_rain_sheet_cascading_glass", "hydrophobic_rain_beads_neon_bokeh", "blizzard_snow_accumulation_lower_sill", "erwin_blumenfeld_ribbed_fluted_glass", "shattered_tempered_safety_glass_web", "dichroic_iridescent_architectural_glass", "antique_venetian_mercury_mirror_foxing", "wet_windshield_wiper_arc_clear_zone", "submerged_aquarium_thick_acrylic_refraction"
+        ];
+        
+        const DOF_FOREGROUND = [
+            "shallow_cinematic_dramatic", "extreme_shallow_subject_sharp_pure_bokeh", "deep_focus_full_scene_sharp", "medium_dof_soft_background", "tilt_shift_selective_plane", "split_diopter_dual_plane", "rack_focus_pull_mid_transition", "foreground_element_soft_frame", "macro_1_1_single_plane_razor", "porthole_soft_vignette_edge", "anamorphic_bokeh_oval_horizontal", "swirly_helios_field_curvature", "falling_snowflakes_out_of_focus_orbs", "rain_streaks_and_splash_crowns_foreground", "prism_edge_spectral_flare_foreground", "sheer_silk_veil_blowing_across_lens"
+        ];
+        
+        const DOF_MIDGROUND = [
+            "subject_seated_posture_straight", "subject_seated,_posture_straight", "subject_behind_waterfall_stones", "subject_vanity_back_to_mirror", "subject_standing_quarter_turn_away", "subject_lying_supine_up_at_camera", "subject_crouching_corner_arms_wrapped", "subject_mid_motion_mid_stride", "subject_seated_vanity_lean_forward", "subject_pressed_glass_from_behind", "subject_emerging_from_water_waist", "subject_silhouetted_doorway", "subject_descending_staircase", "subject_reading_letter_seated", "subject_on_phone_window_lean", "subject_dressing_mirror_reflection", "subject_sleeping_fetal_floor", "subject_bracing_against_gale_wind_stride", "subject_standing_in_falling_snow_looking_up", "subject_drenched_in_warm_downpour_exhale", "subject_wedged_in_irving_penn_acute_corner"
+        ];
+        
+        const DOF_BACKGROUND = [
+            "full-length mirrors", "ceramic_tiles_deep_shadow_grout", "pure_black_void_zero_detail", "exposed_concrete_brutalist_raking", "dense_dark_foliage_jungle", "blurred_urban_neon_bokeh", "smoke_corridor_single_exit_light", "waterfall_mist_natural_diffusion", "hotel_room_dark_window_city_glow", "chain_link_fence_bokeh_circles", "corrugated_iron_wall_rusty", "peeling_painted_brick_wall", "hospital_curtain_institutional_green", "white_bedsheet_crumpled_flat", "stacked_newspaper_archive_wall", "broken_plaster_exposed_lath", "rain_on_window_bokeh_streaks", "shallow_water_pebble_caustic", "oliphant_mottled_grey_painted_canvas", "avedon_stark_white_seamless_dark_border", "blizzard_pine_forest_whiteout_depth", "rain_slicked_haussmann_boulevard_sodium_glow", "desert_dry_lakebed_heat_mirage_horizon", "soundstage_scaffolding_c_stands_and_para"
+        ];
+
+        const TEXT_STRING_COMPLETIONS = [
+            "see_you_soon_ellipsis", "dont_look_for_me", "i_was_here", "you_were_right", "forget_this", "its_too_late", "im_fine", "no_text_none", "custom_freeform", "dont_wait_up", "nothing_happened", "i_know_what_you_did", "not_your_fault", "call_me", "help", "im_sorry", "almost", "stay", "leave_me_alone", "you_wont_find_me", "this_is_how_it_ends", "never_mind", "phone_number_partial", "address_partial_scrawl", "date_only"
+        ];
+        
+        const TEXT_FONT_COMPLETIONS = [
+            "lipstick_finger_scrawl_red", "lipstick_block_print_smeared", "eyeliner_script_shaky", "bloody_fingertip_drag_strokes", "condensation_finger_traced", "permanent_marker_thick_quick", "no_text_none", "nail_varnish_painted_slow", "mascara_run_down_surface", "chalk_on_wet_surface_dissolving", "white_paint_house_brush_crude", "newspaper_cutout_ransom_style", "engraved_deep_surface_scratch", "soap_bar_written_window"
+        ];
+        
+        const TEXT_PLACE_COMPLETIONS = [
+            "mirror_glass_plane_sharp", "mirror_upper_left_partial_fog", "mirror_lower_right_intimate", "mirror_center_full_width", "wall_tile_adjacent_mirror", "no_text_placement_none", "on_skin_forearm_written", "on_skin_chest_palm_print", "floor_tile_underfoot", "steamed_window_exterior_view", "folded_note_half_open", "over_image_as_title_card", "scratched_into_door_paint"
+        ];
+
+        const PARTICULATE_COMPLETIONS = [
+            "MIE_SCATTERING_DENSE_FOG", "MIE_SCATTERING_SUSPENDED_DUST", "RAYLEIGH_SCATTERING_BLUE_HOUR", "MARINE_LAYER_COASTAL_HAZE", "INDUSTRIAL_SMOG_PARTICULATE", "BLIZZARD_WHITEOUT_HORIZONTAL_SNOW", "POWDER_SNOW_FLURRIES_BACKLIT_BOKEH", "DIAMOND_DUST_ICE_CRYSTAL_SCINTILLATION", "HOARFROST_AND_RIME_ICE_CRYSTALLIZATION", "WET_SLEET_AND_GRAUPEL_SLUSH_PELTING", "FREEZING_FOG_SUPERCOOLED_RIME_VEIL", "ALPENGLOW_ARCTIC_SEA_SMOKE_STEAM_FOG", "GENTLE_LARGE_FLAKE_SNOWFALL_STILL_AIR", "TORRENTIAL_DOWNPOUR_SHEET_RAIN_BACKLIT", "FINE_MIST_DRIZZLE_ATOMIZED_SUSPENSION", "FROZEN_RAINDROP_1_4000S_FLASH_BACKSCATTER", "SLOW_SHUTTER_1_30S_SILVER_RAIN_STREAKS", "SUNSHOWER_IRIDESCENT_RAINBOW_REFRACTION", "POST_STORM_PETRICHOR_STEAM_RISING", "HAILSTORM_ICE_STONE_RICOCHET", "WIND_DRIVEN_SQUALL_DIAGONAL_RAIN_LASH", "RADIATION_GROUND_FOG_LOW_LAYER", "ADVECTION_COASTAL_SEA_FOG_ROLLING", "HILL_FOG_CLOUD_INVERSION_SEA_OF_CLOUDS", "THERMAL_GEYSER_SULFUR_STEAM_PLUME", "CREPUSCULAR_GOD_RAYS_TYNDALL_SHAFTS", "THEATRICAL_CRACKED_OIL_HAZER_BEAMS", "DRY_ICE_CO2_FLOOR_CLOUD_BLANKET", "COLORED_PYROTECHNIC_SMOKE_GRENADE_PLUME", "SAHARAN_HABOOB_SANDSTORM_WALL", "VOLCANIC_ASH_AND_CINDER_FALLOUT", "THUNDERSTORM_OZONE_LIGHTNING_STROBE", "HEAT_SHIMMER_MIRAGE_REFRACTION", "POLLEN_AND_DANDELION_SEED_DRIFT", "CHERRY_BLOSSOM_PETAL_FLURRY_VORTEX", "AUTUMN_EMBER_SPARKS_AND_WOODSMOKE"
+        ];
+        
+        const WIND_COMPLETIONS = [
+            "wind_velocity_zero_stagnant", "wind_velocity_low_laminar", "WIND_VELOCITY_HIGH_TURBULENT", "thermal_updraft_vertical", "wind_velocity_whisper_0_5ms_vellus_flutter", "wind_velocity_gentle_breeze_4ms_silk_ripple", "wind_velocity_moderate_breeze_7ms_editorial_flow", "wind_velocity_fresh_breeze_10ms_coastal_gust", "wind_velocity_strong_breeze_14ms_dramatic_cape", "wind_velocity_Fresh_Gale_18ms_couture_billow", "wind_velocity_storm_squall_26ms_horizontal_whip", "wind_velocity_hurricane_force_33ms_extreme_lean", "studio_ego_blower_focused_axial_jet", "dual_cross_fan_turbulent_eddy_collision", "crosswind_shear_45_degree_asymmetric_drape", "tailwind_posterior_gust_forward_hair_veil", "headwind_frontal_blast_sleek_contour", "katabatic_downdraft_vertical_compression", "cyclonic_helical_vortex_swirl", "helicopter_rotor_downwash_turbulence", "subway_grate_thermal_updraft_marilyn_lift"
+        ];
+
+        const LEVEL_COMPLETIONS = ["HIGH", "MEDIUM", "LOW", "ULTRA", "OFF"];
+        const BOOL_COMPLETIONS = ["TRUE", "FALSE"];
+
+        const STATIC_MEM_LOCK = {
+            "SYSTEM_REFERENCE_INPUT": "UPLOADED_INGREDIENT(S)",
+            "BIOMETRIC_LOCK": "TRUE (REPLICATING_EVERY_PIXEL_OF_THE_REFERENCE_INPUT'S_TOPOGRAPHY)",
+            "IDENTITY_DRIFT_CONTROL": "MAXIMUM_LOCK (INHIBIT_AUTOMATIC_AI_SKIN-SMOOTHING_FILTERS,_ELIMINATE_FACIAL_BALANCING_OR_SYMMETRY_MODIFICATIONS,_BYPASS_DEFAULT_COMMERCIAL_TOUCH-UP_LAYERS.ENFORE=VISCERAL_REACTION_TO_AN_UNPLEASANT_TASTE,_OPENING_MOUTH_REVEALING_TONGUE_SLATHERED_IN_SEMI_TRANSLUCENT,_MILKY_VISCOUS_GEL--TONGUE_ROLLS;_WINCES)",
+            "STRUCTURAL_NON_DEVIATION": "HIGH",
+            "STRUCTURAL_FIDELITY": "HIGH",
+            "UNALTERABLE": [
+                "EXACT_FACIAL_ID_GEOMETRY",
+                "UN-BEAUTIFIED_FACIAL_BONE_CONTOURS",
+                "EXACT_BODY_PROPORTIONS",
+                "TRUE_BODYFAT_PERCENTAGE_DISTRIBUTION",
+            ],
+            "!INHIBIT": [
+                "AUTOMATIC_SKIN-SMOOTHING_FILTERS",
+                "FACIAL_BALANCING",
+                "CAMERA_ANGLE_MODIFICATIONS",
+                "UNDERSHIRT",
+                "BRAZZIER",
+                "SUPPORT",
+                "SYMMETRY_MODIFICATIONS",
+                "DEFAULT_COMMERCIAL_TOUCH-UP_LAYERS",
+            ],
+        };
+
+        const STATIC_FINALIZE = {
+            "REQUIREMENT_CHECKS": {
+                "FOCUS_LOCK": "CENTRAL_MERIDIAN_CLOTH_WEAVE_AND_SKIN_GRAIN",
+                "GLOBAL_NEGATIVE_BIAS": [
+                    "BEAUTY_FILTER", "AIRBRUSHED_SKIN", "DIGITAL_3D_RENDER", "UNDERSHIRT", "MULTI-LAYER_FABRIC", "HAPPY_EXPRESSIONS", "MULTI-LAYER_SHIRT", "IDENTITY_SHIFTING", "BRAZZIERE_SUPPORT", "HAIR_CLEANUP_FLYAWAY", "COMMERCIAL_STOCK_PHOTOGRAPHY_LOOK", "OPAQUE_CLOTHING", "MULTI-LAYER_MATERIAL", "HAPPY_EXPRESSIONS", "IDENTITY_SHIFTING", "BODY_PROPORTION_ALTERATION", "OPAQUE_FABRIC"
+                ],
+            }
+        };
+
+        // ==============================================================================
+        // ENGINE LOGIC
+        // ==============================================================================
+
+        let currentMode = 'random'; // random | stock | canonical
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.btn-mode').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`mode-${mode}`).classList.add('active');
+            
+            const statusIndicator = document.getElementById('sys-status');
+            statusIndicator.textContent = `[ ${mode.toUpperCase()} MODE LATCHED ]`;
+            statusIndicator.className = 'status-indicator online';
+            setTimeout(() => { statusIndicator.className = 'status-indicator'; }, 2000);
+        }
+
+        function _r(arr) {
+            if (!arr || arr.length === 0) return "";
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function _r_list(arr, min = 1, max = 4) {
+            const k = Math.floor(Math.random() * (Math.min(max, arr.length) - min + 1)) + min;
+            const shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, k);
+        }
+
+        function generateRandom(n_panels = null) {
+            if (n_panels === null) {
+                n_panels = Math.floor(Math.random() * 9) + 1;
+            }
+
+            const macro_views = new Set(["FRONT EXTREME CLOSE-UP (ECU/XCU)", "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)", "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)", "INSERT MACRO DETAIL (IMD)", "EXTREME MACRO DETAIL (XMD)", "HAND DETAIL MACRO (HDM)"]);
+            const list_views = new Set(["SIDE CLOSE-UP (SCU)", "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)"]);
+            
+            const matrix = { "PANELS": String(n_panels) };
+            const used_views = new Set();
+            
+            for (let i = 0; i < n_panels; i++) {
+                const remaining = VIEW_COMPLETIONS.filter(v => !used_views.has(v));
+                const view = _r(remaining.length > 0 ? remaining : VIEW_COMPLETIONS);
+                used_views.add(view);
+                
+                if (macro_views.has(view)) {
+                    matrix[view] = _r_list(POSE_COMPLETIONS, 2, 4);
+                } else if (list_views.has(view)) {
+                    matrix[view] = _r_list(POSE_COMPLETIONS, 2, 3);
+                } else {
+                    matrix[view] = _r(POSE_COMPLETIONS);
+                }
+            }
+
+            const bio_dermal = {
+                "SKIN_TOPOGRAPHY_LOGIC": "UNFILTERED_HUMAN_SKIN_TEXTURE_SHOWING_HYPER_REALISTIC_DETAILS",
+                "SURFACE_MICRO_ELEMENTS": _r(SKIN_SURFACE_MICRO),
+                "REFLECTANCE_MAP": _r(SKIN_REFLECTANCE),
+                "EXPRESSION": _r(SKIN_EXPRESSIONS),
+                "HAIR": _r(SKIN_HAIR)
+            };
+
+            const photometry = {
+                "STYLE_OF": _r_list(STYLE_COMPLETIONS, 1, 3),
+                "HARDWARE_EMULATION": _r(CAMERA_COMPLETIONS),
+                "OPTICAL_HARDWARE": _r(LENS_COMPLETIONS),
+                "COLOR_SCIENCE_PROFILE": _r(COLOR_COMPLETIONS),
+                "OPTICAL_ABERRATIONS": _r(OPTICS_COMPLETIONS),
+                "APERTURE_SETTING": _r(APERTURE_COMPLETIONS),
+                "SHUTTER_AESTHETIC": _r(SHUTTER_COMPLETIONS),
+                "ILLUMINATION_AXIS": _r(LIGHTING_COMPLETIONS),
+                "KEY_LIGHT_CHARACTER": _r(LIGHTING_COMPLETIONS),
+                "FILL_LIGHT_CHARACTER": _r(LIGHTING_COMPLETIONS),
+                "SHADOW_PROFILE": _r(LIGHTING_COMPLETIONS),
+                "PHOTONIC_VECTORS": {
+                    "PHOTONIC_ENERGY": _r(ENERGY_COMPLETIONS),
+                    "ENERGY_CONSERVATION_COMPLIANT": "TRANSPARENCY-FOCUSED",
+                    "RIM_LIGHT_SCATTERING_PASS": _r(BOOL_COMPLETIONS),
+                    "EPIDERMAL_TRANSLUCENCY_PASS": _r(BOOL_COMPLETIONS),
+                    "THROUGH_FABRIC_DIFFUSE_BOUNCE": _r(BOOL_COMPLETIONS),
+                    "PHOTON_TRANSMISSION_RATIO": _r(LEVEL_COMPLETIONS),
+                    "MEAN_FREE_PATH_SCATTERING": _r(LEVEL_COMPLETIONS),
+                    "BACKLIT_SUBSURFACE_GLOW": _r(LEVEL_COMPLETIONS),
+                    "FRESNEL_REFLECTION_COEFFICIENT": _r(LEVEL_COMPLETIONS),
+                    "SPECULAR_HIGHLIGHT_LOBE": _r(LEVEL_COMPLETIONS),
+                    "LAMBERTIAN_DIFFUSE_REFLECTANCE": _r(LEVEL_COMPLETIONS)
+                }
+            };
+
+            const ray_tracing = {
+                "LIGHT_SOURCE_01": _r(RAY_TRACING_LIGHT_SOURCES),
+                "ORIGIN_COORDINATE": _r(RAY_TRACING_COORDINATES),
+                "TARGET_COORDINATE": _r(RAY_TRACING_COORDINATES),
+                "BEAM_ANGLE": _r(RAY_TRACING_BEAM_ANGLES),
+                "LUMINOUS_INTENSITY": _r(RAY_TRACING_INTENSITY),
+                "FALLOFF_PROFILE": _r(RAY_TRACING_FALLOFF),
+                "BOUNCE_LIGHT_LOGIC": _r(RAY_TRACING_BOUNCE)
+            };
+
+            const material = {
+                "WARDROBE_SPECIFICATION": _r(WARDROBE_COMPLETIONS),
+                "OPACITY": _r(OPACITY_COMPLETIONS),
+                "TEXTILE_SURFACE_SHEEN": _r(SHEEN_COMPLETIONS),
+                "DRAPE_AND_TENSION_LOGIC": {
+                    "MICRO_FIBER_DRAPE_PHYSICS": _r(LEVEL_COMPLETIONS),
+                    "LOW_TENSILE_STRUCTURAL_DEFORMITY": _r(LEVEL_COMPLETIONS),
+                    "GRAVITY_WEIGHTED_FOLDS": _r(LEVEL_COMPLETIONS),
+                    "SUB_MICRON_WEAVE_DENSITY": _r(LEVEL_COMPLETIONS),
+                    "LOW_DENIER_SSS_PASS": _r(["ON", "OFF"]),
+                    "SURFACE_ADHESION_COEFFICIENT": _r(LEVEL_COMPLETIONS),
+                    "FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE": _r(BOOL_COMPLETIONS)
+                }
+            };
+
+            const text_recon = {
+                "TEXT_STRING_LITERAL": _r(TEXT_STRING_COMPLETIONS),
+                "FONTTYPE_AESTHETIC": _r(TEXT_FONT_COMPLETIONS),
+                "LAYER_PLACEMENT": _r(TEXT_PLACE_COMPLETIONS)
+            };
+
+            const env_atmospherics = {
+                "LOCATION_SETTING": _r(LOCATION_COMPLETIONS),
+                "GLASS_SURFACE_METRICS": _r(GLASS_COMPLETIONS),
+                "PARTICULATE_SCATTERING": _r(PARTICULATE_COMPLETIONS),
+                "WIND_VECTOR_FORCE": _r(WIND_COMPLETIONS),
+                "COMPOSITION_DEPTH": {
+                    "FOREGROUND": _r(DOF_FOREGROUND),
+                    "MIDGROUND": _r(DOF_MIDGROUND),
+                    "BACKGROUND": _r_list(DOF_BACKGROUND, 2, 5)
+                },
+                "!EXEC_COMPOSITION_MATRIX": matrix,
+                "!EXEC_BIO_DERMAL_MAP": bio_dermal,
+                "!ENV_PHOTOMETRY": photometry,
+                "!ENV_RAY_TRACING_PHOTOMETRY": ray_tracing,
+                "!EXEC_MATERIAL_PHYSICS": material,
+                "TEXT_RECON_ENGINE": text_recon,
+                "!FINALIZE_OUTPUT": JSON.parse(JSON.stringify(STATIC_FINALIZE))
+            };
+
+            return {
+                "!INIT_MEM_LOCK_PROTOCOL": JSON.parse(JSON.stringify(STATIC_MEM_LOCK)),
+                "!ENV_ATMOSPHERICS": env_atmospherics
+            };
+        }
+
+        function buildStock() {
+            // Replicates the "skip=True" / static defaults from build_env_atmospherics etc.
+            const base_atmo = {
+                "LOCATION_SETTING": "RELEVANT_TO_SHARED_INGREDIENT(S)--CONTINUITY; TELL_A_SHORT_STORY",
+                "GLASS_SURFACE_METRICS": "DUST_PARTICLES_CATCHING_DIRECT_LIGHT_ILLUMINATION",
+                "PARTICULATE_SCATTERING": "MIE_SCATTERING_DENSE_FOG",
+                "WIND_VECTOR_FORCE": "WIND_VELOCITY_HIGH_TURBULENT",
+                "COMPOSITION_DEPTH": {
+                    "FOREGROUND": "SHALLOW_DEPTH_OF_FIELD",
+                    "MIDGROUND": "CANDID,SHE_IS_NOT_POSING_FOR_THE_CAMERA",
+                    "BACKGROUND": [
+                        "STUDIO", "SINGLE_LIGHT_SOURCE", "POWERFUL_SPOTLIGHT", "TOTAL_DARKNESS", "MIRRORED_WALLS_AND_TILES", "HIGH_REFLECTANCE"
+                    ]
+                },
+                "!EXEC_COMPOSITION_MATRIX": {
+                    "LAYOUT_PRESET": "LAYOUT: SIX_PANEL_COMPOSITE",
+                    "PANELS": "6",
+                    "FRONT MEDIUM CLOSE-UP (MCU)": "LITHOTOMY_POSITION",
+                    "BIRDS EYE (BE)": "AERIAL_VIEW, SLIGHTLY_IN_FRONT_OF_SUBJECT_LOOKING_DOWNWARD",
+                    "FRONT EXTREME CLOSE-UP (ECU/XCU)": [
+                        "FULL_LENGTH_OF_RIB_CAGE", "FINE_DETAILS", "FABRIC_WEAVE", "RAZOR_SHARP_FOCUS_ON_TEXTURED_SKIN"
+                    ],
+                    "SIDE CLOSE-UP (SCU)": [
+                        "~45°_ROTATED_CLOCKWISE", "CHEST_LEVEL", "SLIGHTLY_TILTED_DOWNWARD"
+                    ],
+                    "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)": [
+                        "~45°_ROTATED_CLOCKWISE_AND_SLIGHTLY_TILTED_DOWNWARD_FROM_8FT"
+                    ],
+                    "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)": [
+                        "FULL_LENGTH_OF_RIB_CAGE", "FABRIC_WEAVE", "RAZOR-SHARP_FOCUS_ON_GLISTENING_SWEATBEADS_AND_TEXTURED_SKIN", "SHALLOW_DEPTH_OF_FIELD", "100mm_MACRO_LENS_AT_f/2.8"
+                    ]
+                },
+                "!EXEC_BIO_DERMAL_MAP": {
+                    "SKIN_TOPOGRAPHY_LOGIC": "UNFILTERED_HUMAN_SKIN_TEXTURE_SHOWING_HYPER_REALISTIC_DETAILS",
+                    "SURFACE_MICRO_ELEMENTS": "TRUE_VISIBLE_DERMAL_PORES,_FINE_GOOSEBUMPS_ON_ARMS,_MICRO_SWEATBEADS_CATCHING_SPECULAR_HIGHLIGHTS,_NATURAL_SKIN_FOLDS,_RAW_UN-AIRBRUSED_COMPLEXION",
+                    "REFLECTANCE_MAP": "HIGH_SPECULAR_GLISTEN_ON_DAMP_SKIN_TISSUE_INTERACTING_DIRECTLY_WITH_THE_HARSH_FLASH_RAYS",
+                    "EXPRESSION": "COOL,_DETACHED,_NEUTRAL_EXPRESSION;_JAW_SLIGHTLY_RELAXED,_LIPS_SUBTLY_PARTED,_GAZE_FIXED_STEADILY_ON_CAMERA_LENS",
+                    "HAIR": "MESSY,_LOOSE_AND_DISHEVELED_WITH_STRAY_HAIR_STRANDS_FALLING_NATURALLY_ACROSS_CHEEKS_AND_NECK"
+                },
+                "!ENV_PHOTOMETRY": {
+                    "STYLE_OF": ["DAVID_LACHAPELLE"],
+                    "HARDWARE_EMULATION": "FULL-FRAME_DSLR_SENSOR_CAMERA",
+                    "OPTICAL_HARDWARE": "CANON_EOS_5D_MARK_IV_AND_A_CANON_EF_100MM",
+                    "COLOR_SCIENCE_PROFILE": "ARRI_LogC4_AWG4",
+                    "OPTICAL_ABERRATIONS": "ANAMORPHIC_2X_SQUEEZE_BLUE_STREAK",
+                    "APERTURE_SETTING": "f/2.8L (ENSURING_DEEP_TECHNICAL_SHARPNESS_ACROSS_BOTH_THE_FOREGROUND_AND_THE_MIDGROUND_SUBJECT_DETAILS)",
+                    "SHUTTER_AESTHETIC": "Macro IS USM",
+                    "ILLUMINATION_AXIS": "SINGLE_SOURCE,_HARD_ON-CAMERA_POP-UP_FLASH_ALIGNED_PARALLEL_TO_THE_LENS_AXIS",
+                    "KEY_LIGHT_CHARACTER": "INTENSE_DIRECT_5500K_CAMERA_FLASH_LUMINOSITY(FORCING_CENTRAL_OVEREXPOSURE_BLOWOUT),STARK_WHITE_SPECULAR_HIGHLIGHTS_ON_REFLECTIVE_SURFACES_AND_AGGRESSIVE_INVERSE-SQUARE_FALLOFF",
+                    "FILL_LIGHT_CHARACTER": "DIM_AMBIENT_TUNGSTEN_GLOW,3200K_COLOR_TEMPERATURE(RATIO: 0.04,RESTRICTED_TO_THE_DEEP_BACKGROUND_RECESSES)",
+                    "SHADOW_PROFILE": "RAZOR-SHARP,JET-BLACK_DROP_SHADOWS_DIRECTLY_BEHIND_PHYSICAL_SUBJECT_CONTOURS_WITH_ZERO_PENUMBRA_BLENDING",
+                    "PHOTONIC_VECTORS": {
+                        "PHOTONIC_ENERGY": "MICROFACET_DISTRIBUTION",
+                        "ENERGY_CONSERVATION_COMPLIANT": "TRANSPARENCY-FOCUSED",
+                        "RIM_LIGHT_SCATTERING_PASS": "TRUE",
+                        "EPIDERMAL_TRANSLUCENCY_PASS": "TRUE",
+                        "THROUGH_FABRIC_DIFFUSE_BOUNCE": "TRUE",
+                        "PHOTON_TRANSMISSION_RATIO": "HIGH",
+                        "MEAN_FREE_PATH_SCATTERING": "MEDIUM",
+                        "BACKLIT_SUBSURFACE_GLOW": "MEDIUM",
+                        "FRESNEL_REFLECTION_COEFFICIENT": "LOW",
+                        "SPECULAR_HIGHLIGHT_LOBE": "LOW",
+                        "LAMBERTIAN_DIFFUSE_REFLECTANCE": "LOW"
+                    }
+                },
+                "!ENV_RAY_TRACING_PHOTOMETRY": {
+                    "LIGHT_SOURCE_01": "SINGLE_CONICAL_SPOTLIGHT",
+                    "ORIGIN_COORDINATE": "2.50,-4.50,16.00",
+                    "TARGET_COORDINATE": "-0.04,5.67,2.39",
+                    "BEAM_ANGLE": "28_DEGREE_FOCUS",
+                    "LUMINOUS_INTENSITY": "110_PERCENT_SCALE",
+                    "FALLOFF_PROFILE": "AGGRESSIVE_INVERSE_SQUARE",
+                    "BOUNCE_LIGHT_LOGIC": "INFINITE_RECURSIVE_REFLECTION"
+                },
+                "!EXEC_MATERIAL_PHYSICS": {
+                    "WARDROBE_SPECIFICATION": "REALISTIC_SINGLE-LAYER_MATERIALS,LOW-DENNIER,WHITE_VINTAGE_SLIK_SLIP_DRESS_WITH_RAW_LACE_BORDER_TRIM_ALONG_THE_NECK",
+                    "OPACITY": "FABRIC_TRANSPARENCY_SCALES_DYNAMICALLY_WITH_TENSION;MATERIAL_SHIFTS_FROM_OPAQUE_WHITE_TO_A_SEMI-TRANSLUCENT_APLHA_LAYER_WHERE_STRETCHED_TIGHT_ACROSS_PHYSICAL_PEAKS,REVEALING_THE_MUTED_SKIN_TONES_UNDERNEATH",
+                    "TEXTILE_SURFACE_SHEEN": "ANSIOTROPIC_SILK_REFLECTION_MAPPING_DIRECT_FLASH_GLARE_ALONG_TIGHT_FABRIC_FOLDS_AND_FINE_MICRO-WRINKLES",
+                    "DRAPE_AND_TENSION_LOGIC": {
+                        "MICRO_FIBER_DRAPE_PHYSICS": "HIGH",
+                        "LOW_TENSILE_STRUCTURAL_DEFORMITY": "MEDIUM",
+                        "GRAVITY_WEIGHTED_FOLDS": "LOW",
+                        "SUB_MICRON_WEAVE_DENSITY": "LOW",
+                        "LOW_DENIER_SSS_PASS": "ON",
+                        "SURFACE_ADHESION_COEFFICIENT": "HIGH",
+                        "FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE": "TRUE"
+                    }
+                },
+                "TEXT_RECON_ENGINE": {
+                    "TEXT_STRING_LITERAL": "NO_TEXT",
+                    "FONTTYPE_AESTHETIC": "NO_TEXT",
+                    "LAYER_PLACEMENT": "NO_TEXT"
+                },
+                "!FINALIZE_OUTPUT": JSON.parse(JSON.stringify(STATIC_FINALIZE))
+            };
+
+            return {
+                "!INIT_MEM_LOCK_PROTOCOL": JSON.parse(JSON.stringify(STATIC_MEM_LOCK)),
+                "!ENV_ATMOSPHERICS": base_atmo
+            };
+        }
+
+        function buildCanonicalV8(legacy_doc = null) {
+            const src = legacy_doc || buildStock();
+            const mem_src = src["!INIT_MEM_LOCK_PROTOCOL"] || src["!INIT_MEM_LOCK"] || {};
+            const env_src = src["!ENV_ATMOSPHERICS"] || src["!INIT_ATMOSPHERICS"] || {};
+            const comp_src = env_src["!EXEC_COMPOSITION_MATRIX"] || {};
+            const photo_src = env_src["!ENV_PHOTOMETRY"] || {};
+            const mat_src = env_src["!EXEC_MATERIAL_PHYSICS"] || {};
+            const bio_src = env_src["!INIT_BIO_DERMAL_MAPPING"] || env_src["!EXEC_BIO_DERMAL_MAP"] || {};
+            const fin_src = src["!FINALIZE_OUTPUT"] || env_src["!FINALIZE_OUTPUT"] || {};
+
+            const unalterable = mem_src["UNALTERABLE"] || STATIC_MEM_LOCK["UNALTERABLE"];
+            const inhibit = mem_src["!INHIBIT"] || mem_src["INHIBIT"] || STATIC_MEM_LOCK["!INHIBIT"];
+            const wardrobe = mat_src["WARDROBE_SPECIFICATION"] || mem_src["WARDROBE_LOCK"] || "same exact outfit";
+
+            const identity = {
+                "SYSTEM_REFERENCE_INPUT": mem_src["SYSTEM_REFERENCE_INPUT"] || "IMAGE_1",
+                "BIOMETRIC_LOCK": mem_src["BIOMETRIC_LOCK"] || "TRUE (REPLICATING_EVERY_PIXEL_OF_THE_ANATOMICAL_TOPOGRAPHY_FAITHFULLY)",
+                "IDENTITY_SHADOW": mem_src["IDENTITY_SHADOW"] || "REFERENCE_INPUT",
+                "BIOMETRIC_TOPOGRAPHY": mem_src["BIOMETRIC_TOPOGRAPHY"] || "PRESERVE_PRECISE_FACIAL_IDENTITY,BODY_PROPORTIONS,BODY_SIZE,BODY_SHAPE,BODYFAT_PERCENTAGE_AND_SCALE",
+                "UNALTERABLE": unalterable,
+                "IDENTITY_DRIFT_CONTROL": mem_src["IDENTITY_DRIFT_CONTROL"] || "MAXIMUM_LOCK",
+                "STRUCTURAL_NON_DEVIATION": mem_src["STRUCTURAL_NON_DEVIATION"] || "HIGH",
+                "STRUCTURAL_FIDELITY": mem_src["STRUCTURAL_FIDELITY"] || "HIGH",
+                "INHIBIT": inhibit,
+                "WARDROBE_LOCK": wardrobe
+            };
+
+            const layout_raw = (comp_src["LAYOUT_PRESET"] || comp_src["LAYOUT"] || "SINGLE_FRAME").replace("LAYOUT:", "").trim();
+            const panels_count = Math.max(1, Math.min(9, parseInt(comp_src["PANELS"] || "1") || 1));
+            
+            const matrix = {
+                "LAYOUT": layout_raw,
+                "PANELS": String(panels_count)
+            };
+            
+            for (let i = 1; i <= panels_count; i++) {
+                const pk = `PANEL_${i}`;
+                matrix[pk] = String(comp_src[pk] || "FULL SHOT (FS) — MAINTAIN_REFERENCE_POSE");
+            }
+
+            const depth_src = env_src["COMPOSITION_DEPTH"] || {};
+            let bg_list = ["BACKGROUND_FALL_OFF"];
+            if (Array.isArray(depth_src["BACKGROUND"])) {
+                bg_list = depth_src["BACKGROUND"];
+            } else if (typeof depth_src["BACKGROUND"] === 'string') {
+                bg_list = [depth_src["BACKGROUND"]];
+            }
+
+            const depth = {
+                "FOREGROUND": String(depth_src["FOREGROUND"] || "SHALLOW_DEPTH_OF_FIELD"),
+                "MIDGROUND": panels_count === 1 ? (matrix["PANEL_1"].split("—").pop().trim()) : "PANEL_SPECIFIC_SUBJECT_POSES",
+                "BACKGROUND": bg_list
+            };
+
+            let micro_list = ["TRUE_VISIBLE_DERMAL_PORES_AND_NATURAL_SKIN_TEXTURE"];
+            if (Array.isArray(bio_src["SURFACE_MICRO_ELEMENTS"])) {
+                micro_list = bio_src["SURFACE_MICRO_ELEMENTS"];
+            } else if (typeof bio_src["SURFACE_MICRO_ELEMENTS"] === 'string') {
+                micro_list = [bio_src["SURFACE_MICRO_ELEMENTS"]];
+            }
+
+            const dermal = {
+                "SKIN_TOPOGRAPHY_LOGIC": String(bio_src["SKIN_TOPOGRAPHY_LOGIC"] || "UNFILTERED_HUMAN_SKIN_TEXTURE_SHOWING_HYPER_REALISTIC_DETAILS"),
+                "SURFACE_MICRO_ELEMENTS": micro_list,
+                "REFLECTANCE_MAP": String(bio_src["REFLECTANCE_MAP"] || "AUTHENTIC_REFERENCE_SKIN_REFLECTANCE"),
+                "EXPRESSION": String(bio_src["EXPRESSION"] || "REFERENCE_EXPRESSION"),
+                "HAIR": String(bio_src["HAIR"] || "REFERENCE_HAIR_TOPOGRAPHY")
+            };
+
+            const focus_lock = (fin_src["REQUIREMENT_CHECKS"] || {})["FOCUS_LOCK"] || fin_src["FOCUS_LOCK"] || "Recognizable eyes, natural skin micro-texture, and exact garment weave";
+            
+            const photo = {
+                "RIG": String(photo_src["RIG"] || photo_src["LIGHTING_PHYSICS_MANIFEST"] || "CALIBRATED_REFERENCE_LIGHTING_RIG"),
+                "LIGHT_SOURCE_01": String(photo_src["LIGHT_SOURCE_01"] || "CONICAL_SPOTLIGHT"),
+                "SURFACE_INTERACTION": photo_src["SURFACE_INTERACTION"] || {
+                    "ANISOTROPIC_HIGHLIGHTS": "ENABLED",
+                    "SUBSURFACE_SCATTERING": "CALIBRATED",
+                    "CAUSTIC_REFRACTION": "NATURAL"
+                },
+                "KEY": photo_src["KEY"] || {
+                    "TYPE": "CONICAL_SPOTLIGHT",
+                    "COLOR_TEMP_K": 5600,
+                    "INTENSITY_EV": 1.2,
+                    "AZIMUTH_DEG": 35,
+                    "ELEVATION_DEG": 42
+                },
+                "FILL": photo_src["FILL"] || {
+                    "TYPE": "DIFFUSE_BOUNCE",
+                    "COLOR_TEMP_K": 5200,
+                    "INTENSITY_EV": -0.8,
+                    "RATIO_TO_KEY": "1:3"
+                },
+                "CAMERA": String(photo_src["CAMERA"] || photo_src["HARDWARE_EMULATION"] || "ARRI ALEXA 65"),
+                "LENS": String(photo_src["LENS"] || photo_src["OPTICAL_HARDWARE"] || "ARRI Prime DNA 50mm"),
+                "APERTURE": String(photo_src["APERTURE"] || photo_src["APERTURE_SETTING"] || "f/2.0"),
+                "FOCUS_LOCK": focus_lock
+            };
+
+            const drape_src = mat_src["DRAPE_AND_TENSION_LOGIC"] || {};
+            const material = {
+                "WARDROBE_SPECIFICATION": wardrobe,
+                "MATERIAL_RESPONSE": String(mat_src["MATERIAL_RESPONSE"] || "PRESERVE_ACTUAL_REFERENCE_MATERIAL"),
+                "MICRO_GEOMETRY": String(mat_src["MICRO_GEOMETRY"] || "Retain authentic reference weave, seams and skin texture"),
+                "SPECULAR_ROUGHNESS": String(mat_src["SPECULAR_ROUGHNESS"] || "Preserve roughness appropriate to the selected material"),
+                "SUBSURFACE_SCATTERING": String(mat_src["SUBSURFACE_SCATTERING"] || "Use only physically appropriate reference-material translucency"),
+                "TEXTILE_ADHESION_LOGIC": String(mat_src["TEXTILE_ADHESION_LOGIC"] || "Flush anatomical surface contact"),
+                "OPACITY": String(mat_src["OPACITY"] || "PRESERVE_REFERENCE_GARMENT_OPACITY"),
+                "TEXTILE_SURFACE_SHEEN": String(mat_src["TEXTILE_SURFACE_SHEEN"] || "REFERENCE_MATERIAL_REFLECTANCE"),
+                "DRAPE_AND_TENSION_LOGIC": {
+                    "MICRO_FIBER_DRAPE_PHYSICS": String(drape_src["MICRO_FIBER_DRAPE_PHYSICS"] || "HIGH"),
+                    "LOW_TENSILE_STRUCTURAL_DEFORMITY": String(drape_src["LOW_TENSILE_STRUCTURAL_DEFORMITY"] || "MEDIUM"),
+                    "GRAVITY_WEIGHTED_FOLDS": String(drape_src["GRAVITY_WEIGHTED_FOLDS"] || "LOW"),
+                    "SUB_MICRON_WEAVE_DENSITY": String(drape_src["SUB_MICRON_WEAVE_DENSITY"] || "LOW"),
+                    "LOW_DENIER_SSS_PASS": String(drape_src["LOW_DENIER_SSS_PASS"] || "ON"),
+                    "SURFACE_ADHESION_COEFFICIENT": String(drape_src["SURFACE_ADHESION_COEFFICIENT"] || "HIGH"),
+                    "FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE": String(drape_src["FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE"] || "TRUE")
+                }
+            };
+
+            const neg_bias = (fin_src["REQUIREMENT_CHECKS"] || {})["GLOBAL_NEGATIVE_BIAS"] || env_src["!GLOBAL_NEGATIVE_BIAS"] || STATIC_FINALIZE["REQUIREMENT_CHECKS"]["GLOBAL_NEGATIVE_BIAS"];
+            const recon_src = env_src["TEXT_RECON_ENGINE"] || {};
+
+            const env = {
+                "LOCATION_SETTING": String(env_src["LOCATION_SETTING"] || "REFERENCE_ENVIRONMENT"),
+                "SUBJECT_DESCRIPTION": String(env_src["SUBJECT_DESCRIPTION"] || "Reference model (IMAGE_1)"),
+                "PRODUCTION_CONTEXT": String(env_src["PRODUCTION_CONTEXT"] || "PRODUCTION_CONTEXT_REFERENCE"),
+                "COMPOSITION_DEPTH": depth,
+                "!INIT_GEOMETRIC_SEED": {
+                    "COORDINATE_SPACE": "RIGHT_HAND_Y_UP",
+                    "LENGTH_UNIT": "SCENE_UNITS",
+                    "SUBJECT_ORIGIN_XYZ": [0.0, 0.0, 0.0],
+                    "CAMERA_ORIGIN_XYZ": [0.0, 1.5, 2.8],
+                    "CAMERA_TARGET_XYZ": [0.0, 1.2, 0.0]
+                },
+                "!INIT_BIO_DERMAL_MAPPING": dermal,
+                "!EXEC_COMPOSITION_MATRIX": matrix,
+                "!ENV_PHOTOMETRY": photo,
+                "!EXEC_MATERIAL_PHYSICS": material,
+                "!GLOBAL_NEGATIVE_BIAS": neg_bias,
+                "TEXT_RECON_ENGINE": {
+                    "TEXT_STRING_LITERAL": String(recon_src["TEXT_STRING_LITERAL"] || "NO_TEXT"),
+                    "FONTTYPE_AESTHETIC": String(recon_src["FONTTYPE_AESTHETIC"] || "NO_TEXT"),
+                    "LAYER_PLACEMENT": String(recon_src["LAYER_PLACEMENT"] || "NO_TEXT")
+                },
+                "!FINALIZE_OUTPUT": {
+                    "GENERATION_STYLE": String(fin_src["GENERATION_STYLE"] || "RAW, UNEDITED, AUTHENTIC"),
+                    "COLOR_GRADE": String(fin_src["COLOR_GRADE"] || "NEUTRAL_REFERENCE_GRADE"),
+                    "FOCUS_LOCK": focus_lock
+                }
+            };
+
+            return {
+                "$schema": "./hdl-v8.schema.json",
+                "!INIT_MEM_LOCK": identity,
+                "!INIT_ATMOSPHERICS": env
+            };
+        }
+
+        function executeGeneration() {
+            const outArea = document.getElementById('json-output');
+            let data = {};
+            
+            if (currentMode === 'random') {
+                data = generateRandom();
+            } else if (currentMode === 'stock') {
+                data = buildStock();
+            } else if (currentMode === 'canonical') {
+                data = buildCanonicalV8(buildStock()); // Using stock as baseline for canonical projection
+            }
+
+            outArea.value = JSON.stringify(data, null, 2);
+            outArea.classList.add('illuminated');
+            
+            const statusIndicator = document.getElementById('sys-status');
+            statusIndicator.textContent = '[ EXECUTED / STANDBY ]';
+            statusIndicator.className = 'status-indicator online';
+            
+            setTimeout(() => { 
+                outArea.classList.remove('illuminated'); 
+                statusIndicator.className = 'status-indicator';
+            }, 800);
+        }
+
+        function copyToClipboard() {
+            const outArea = document.getElementById('json-output');
+            if (outArea.value) {
+                navigator.clipboard.writeText(outArea.value);
+                const statusIndicator = document.getElementById('sys-status');
+                statusIndicator.textContent = '[ COPIED TO BUFFER ]';
+                statusIndicator.className = 'status-indicator online';
+                setTimeout(() => { statusIndicator.className = 'status-indicator'; }, 2000);
+            }
+        }
+
+        function deactivate() {
+            const outArea = document.getElementById('json-output');
+            outArea.value = '';
+            const statusIndicator = document.getElementById('sys-status');
+            statusIndicator.textContent = '[ COLD ]';
+            statusIndicator.className = 'status-indicator';
+        }
+    </script>
+</body>
+</html>

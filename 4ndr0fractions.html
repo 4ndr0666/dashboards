@@ -1,0 +1,608 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFRACT Prompt Framework</title><style>
+:root{color-scheme:dark;--bg:#0c1018;--panel:#161c29;--panel2:#20283a;--line:#343e53;--txt:#f4f3f9;--muted:#abb5c8;--accent:#bca8ff;--ok:#91dfc4;--warn:#ffd08a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25213b,transparent 48%),var(--bg);font:14px/1.55 system-ui,sans-serif;color:var(--txt)}header{padding:25px max(20px,calc((100vw - 1460px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:25px;letter-spacing:.14em;margin:0}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:18px 0 8px}p{margin:8px 0;color:var(--muted)}small,.sub{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:700}.layout{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:265px minmax(350px,1fr) minmax(340px,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.nav{position:sticky;top:15px;align-self:start}.nav button{width:100%;text-align:left;margin:4px 0}.tab{display:none}.tab.active{display:block}.field{margin:0 0 14px}label{display:block;font-size:12px;color:#d5d9e7;font-weight:650;margin-bottom:5px}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;background:#101624;border:1px solid #414b60;border-radius:8px;padding:9px 10px;color:var(--txt)}textarea{min-height:100px;resize:vertical}input[type=range]{width:100%;accent-color:var(--accent)}button{background:var(--panel2);border:1px solid #49536a;border-radius:8px;padding:9px 11px;color:var(--txt);cursor:pointer}button:hover{border-color:var(--accent)}button.primary,.activeNav{background:#463b73;border-color:#8e79db}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:11px;border:1px solid #465168;border-radius:30px;padding:4px 9px;color:#d9d5ed}.output{background:#0c121d;border:1px solid #3d475b;border-radius:10px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:250px;max-height:58vh;overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.muted{color:var(--muted)}.status{font-size:12px;min-height:20px;color:var(--ok)}.callout{border-left:3px solid var(--accent);padding:10px 12px;background:#211f34;color:#dcd8ee;border-radius:5px;margin:12px 0}.warn{border-left-color:var(--warn)}.shot{border:1px solid var(--line);padding:13px;border-radius:10px;margin-bottom:10px;background:#111725}.shot strong{color:var(--accent)}.mini{font-size:11px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toggle{display:flex;gap:8px;align-items:center;margin:9px 0;color:#e4e5ef}.toggle label{margin:0}.scroll{max-height:50vh;overflow:auto}.pill{border:1px solid var(--line);border-radius:9px;padding:8px;margin:8px 0}.pill button{float:right}.footer{max-width:1450px;margin:0 auto;padding:15px 22px 35px;color:var(--muted);font-size:12px}@media(max-width:1150px){.layout{grid-template-columns:220px 1fr}.right{grid-column:2}}@media(max-width:700px){header{padding:20px}.layout{display:block;padding:12px}.panel{margin-bottom:12px}.nav{position:static}.nav .navBtns{display:grid;grid-template-columns:1fr 1fr;gap:4px}.right{grid-column:auto}.split{grid-template-columns:1fr}}@media print{body{background:white;color:black}.nav,button,.actions{display:none!important}.layout{display:block}.panel{break-inside:avoid;background:white;color:black}.output{max-height:none;color:black}}
+[hidden]{display:none!important}h1{letter-spacing:.09em}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.52;cursor:default}fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:7px 12px 12px}legend{color:var(--muted);padding:0 6px}.pin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.pin-grid label{display:flex;align-items:center;gap:7px;margin:0;min-height:28px}.pin-grid input{accent-color:var(--accent)}.actions{margin:10px 0}.take,.shot{margin-top:10px}.shot textarea{min-height:65px}.shot p{overflow-wrap:anywhere}.shot ul{margin:6px 0 10px;padding-left:20px}.contact-grid{display:grid;gap:5px;margin:12px 0 18px;max-width:410px}.contact-grid span{display:grid;place-items:center;background:linear-gradient(130deg,#352b56,#161c29);border:1px solid var(--line);border-radius:6px;min-height:30px}.tab>.eyebrow,.right>.eyebrow{margin-bottom:6px}.output{margin:8px 0 0}.status{min-height:24px}.split>*{min-width:0}.nav button[aria-current="true"]{background:#463b73;border-color:#8e79db}.queue-preview{white-space:pre-wrap;overflow-wrap:anywhere}.row input{min-width:0}@media(max-width:395px){.pin-grid,.nav .navBtns{grid-template-columns:1fr}.chips{display:none}.panel{padding:13px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}.framework-active .right{display:none}
+.layout.framework-active{grid-template-columns:235px minmax(0,1fr)}
+.framework-active .nav{max-height:calc(100vh - 30px);overflow:auto}
+.framework-hero{padding:clamp(18px,3.5vw,44px);border:1px solid #514a6d;border-radius:13px;background:radial-gradient(ellipse at 98% 0%,#3e2b4e,transparent 70%),#1c2232}
+.framework-hero h2{font-family:Georgia,serif;font-size:clamp(29px,4.7vw,62px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:12px 0}
+.framework-hero p{font-size:clamp(14px,1.6vw,17px);color:#ddd8e8;max-width:65ch}
+.framework-steps{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}
+.framework-steps span{font-size:11px;padding:4px 8px;border:1px solid #665a7e;border-radius:20px;background:#23243a}
+.framework-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0 20px}
+.framework-card{min-width:0;background:#111725;border:1px solid var(--line);border-radius:10px;padding:15px;overflow-wrap:anywhere}
+.framework-card h3{margin:5px 0 7px;font-size:17px}
+.framework-card pre{min-height:0;max-height:320px;margin:8px 0}
+.framework-card summary{cursor:pointer;color:#e7dbff}
+.framework-card button{min-height:36px}
+.framework-card .eyebrow{color:#cfbaff}
+.framework-list{padding-left:22px;color:var(--muted)}
+.framework-list li{margin:6px 0}
+.framework-list strong{color:var(--txt);margin-right:4px}
+.framework-table{overflow:auto;margin:8px 0 14px}
+.framework-table table{width:100%;border-collapse:collapse;text-align:left}
+.framework-table th,.framework-table td{padding:9px;vertical-align:top;border-bottom:1px solid var(--line)}
+.framework-table thead{background:#262b40}
+.framework-table td{color:var(--muted)}
+#recipeFilter{max-width:300px}
+#nav h3{margin:13px 0 3px;letter-spacing:.12em;color:var(--muted);font-size:10px;text-transform:uppercase}
+#nav h3:first-child{margin-top:0}
+.private-drawer summary{cursor:pointer;color:var(--muted);font-size:12px;margin:8px 0 12px}
+.global-status{position:fixed;right:14px;bottom:12px;max-width:min(440px,calc(100vw - 28px));padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#20283a;z-index:4}
+.global-status:empty{display:none}
+@media(max-width:900px){.framework-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.layout.framework-active{display:block}.framework-active .nav{max-height:none}.framework-hero h2 br{display:none}#nav h3{grid-column:1/-1}.framework-table th,.framework-table td{padding:6px;font-size:12px}}
+#workbenchNav{margin-top:9px}
+#workbenchNav>summary{color:var(--muted);font-size:12px;cursor:pointer;padding:5px 0}
+#workbenchNav[open]>summary{margin-bottom:3px}
+@media(max-width:700px){
+  .nav #nav{display:block}
+  .nav-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px}
+  .nav-group button{margin:0;padding:6px 8px}
+  .nav .private-drawer summary{margin:4px 0}
+  .layout.framework-active .framework-hero h2{margin:8px 0}
+}
+</style></head><body><header><div><div class="eyebrow">LOCAL-FIRST CREATIVE OPERATIONS</div><h1>REFRACT <span style="color:var(--accent)">STUDIO</span></h1><div class="sub">Field guide and workbench for image and video prompts</div></div><div class="chips"><span class="chip">Single HTML</span><span class="chip">No network</span><span class="chip">Adult subjects only</span></div></header>
+<div class="layout framework-active" id="studioLayout"><aside class="panel nav"><div class="eyebrow">FIELD GUIDE + WORKBENCH</div><h2>Explore REFRACT</h2><div class="navBtns" id="nav"></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><details class="private-drawer"><summary>Local session details</summary><div class="field"><label>Project title</label><input id="project" value="Untitled session" data-save></div><div class="field"><label>Private session code</label><input id="client" placeholder="SESSION-001" data-save></div><div class="field"><label>Production profile</label><select id="profile" data-save><option>Private boudoir</option><option>Fashion editorial</option><option>Fine-art portrait</option><option>Movement study</option></select></div><div class="callout mini">Project title and session code stay on this device and out of prompts and portable backups. This file does not accept image uploads.</div><button id="reset" style="width:100%">Reset workspace</button></details></aside>
+<main class="panel"><section id="t-guide" class="tab active">
+  <div class="framework-hero">
+    <div class="eyebrow">REFRACT FIELD GUIDE · 01</div>
+    <h2>Modular Image &amp; Video<br>Generation Framework</h2>
+    <p>Start with the picture or movement you want. Choose one visual direction, add a concrete performance cue, and build a portable prompt for an image, a clip, or a reference edit.</p>
+    <div class="framework-steps"><span>01 · Choose a master</span><span>02 · Pick a look</span><span>03 · Add a shot or movement</span></div>
+    <div class="row actions"><button type="button" id="guidePresets" class="primary">Browse ready-to-use prompts</button><button type="button" id="guideBuild">Open the builder</button><button type="button" id="guideAtlas">Browse looks</button><button type="button" id="guideMoves">Find a movement cue</button></div>
+  </div>
+  <h3>Universal master prompts</h3>
+  <p>Copy a master and replace the bracketed fields, or use the builder to fill the structure for you.</p>
+  <div id="masterCards" class="framework-grid"></div>
+  <h3>Build in this order</h3>
+  <ol class="framework-list">
+    <li><strong>Reference and subject</strong> <span>Describe what must carry through. Treat likeness and clothing fidelity as instructions, not guarantees.</span></li>
+    <li><strong>Wardrobe, action and setting</strong> <span>State what the subject wears, what happens and where the camera sees it.</span></li>
+    <li><strong>Look, framing and light</strong> <span>Use one primary aesthetic. Add one secondary accent only when it contributes something distinct.</span></li>
+    <li><strong>Texture and finish</strong> <span>Describe visible skin and cloth detail, perspective and shadow behavior. Name only the exclusions that matter.</span></li>
+    <li><strong>For video</strong> <span>Specify the start, action and end, one camera path, and continuity. Make a loop only if the ending can return naturally to the opening.</span></li>
+  </ol>
+  <h3>What travels between generators</h3>
+  <div class="framework-table"><table>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Still image or edit</th><th scope="col">Video</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Reference</th><td>Attach in the generator and name the features to preserve.</td><td>Attach a supported reference or first frame and describe continuity.</td></tr>
+    <tr><th scope="row">Performance</th><td>One expression, gesture or instant in motion.</td><td>Start, visible action and end. Include foot contact and fabric response when relevant.</td></tr>
+    <tr><th scope="row">Camera</th><td>Shot size, angle and perspective. For edits, say which parts of the source stay fixed.</td><td>One camera path, stable framing and a supported duration.</td></tr>
+    <tr><th scope="row">Controls</th><td>Use the generator’s own aspect ratio and reference controls when available.</td><td>Set duration, resolution or loop controls in the generator when supported.</td></tr>
+    <tr><th scope="row">Exclusions</th><td>Target unwanted retouching, distorted anatomy or material artifacts.</td><td>Target drift, flicker, warping or unwanted camera jumps.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mini">Use plain language for portable prompts. Structured export is for your workflow, not a generator-specific API. This guide is for consenting-adult, non-explicit editorial, boudoir and dance work. Describe the scene directly and revise visible problems one at a time.</p>
+</section>
+<section id="t-atlas" class="tab">
+  <div class="eyebrow">VISUAL LANGUAGE · 02</div><h2>Aesthetic atlas</h2>
+  <p>Six primary looks organized by what you can see in the image. Copy a visual description, or apply the look to the current builder. Add a secondary accent in the builder when it serves a separate purpose.</p>
+  <div id="atlasCards" class="framework-grid"></div>
+</section>
+<section id="t-moves" class="tab">
+  <div class="eyebrow">PERFORMANCE · 03</div><h2>Movement library</h2>
+  <p>Choose a readable action and frame enough of the body to see what drives it. These recipes describe choreography, fabric response and timing in ordinary language.</p>
+  <div class="framework-table"><table>
+    <thead><tr><th scope="col">Creative objective</th><th scope="col">Direction to give</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Confident silhouette</th><td>Ground the stance. Settle the weight onto one foot and leave clear space around the outline.</td></tr>
+    <tr><th scope="row">Upper-body expression</th><td>Roll a shoulder, turn the torso and lead with a relaxed hand. Frame the face and arms together.</td></tr>
+    <tr><th scope="row">Hip-led dance</th><td>Use lateral steps, clear weight transfers and rhythmic hip isolations. Include the feet in frame.</td></tr>
+    <tr><th scope="row">Playful energy</th><td>Catch a glance, a spontaneous laugh or a quick reaction while the rest of the pose remains readable.</td></tr>
+    <tr><th scope="row">Intimate portraiture</th><td>Use a steady gaze, a relaxed jaw and a slight posture change. Let proximity and light carry the mood.</td></tr>
+    <tr><th scope="row">Fabric dynamics</th><td>Give cloth time to trail a turn and settle after the subject stops.</td></tr>
+    <tr><th scope="row">Sculptural posing</th><td>Lengthen the silhouette, keep balance plausible and use deliberate negative space.</td></tr>
+    </tbody>
+  </table></div>
+  <div id="movementCards" class="framework-grid"></div>
+</section>
+<section id="t-recipes" class="tab">
+  <div class="eyebrow">COPY-READY LIBRARY · 04</div><h2>Ready-to-use prompts</h2>
+  <p>Copy a complete prompt as written or adapt it in the builder. Adapting uses the recipe’s medium and unpinned creative choices while retaining your reference settings, wardrobe, ratio and saved shots.</p>
+  <div class="field"><label for="recipeFilter">Show recipes</label><select id="recipeFilter"><option value="all">Images and video</option><option value="image">Still images</option><option value="video">Video clips</option></select></div>
+  <div id="recipeCards" class="framework-grid"></div>
+</section>
+<section id="t-compose" class="tab"><div class="eyebrow">01 / CREATIVE ENGINE</div><h2>Prompt builder</h2><p class="mini">Start from a look or build from scratch. Starter looks leave pinned choices alone.</p><div id="starterLooks" class="row actions" aria-label="Starter looks"></div><div class="split"><div class="field"><label>Medium</label><select id="medium" data-save><option value="image">Still image</option><option value="video">Video sequence</option></select></div><div class="field"><label>Editorial archetype</label><select id="archetype" data-save></select></div></div><div class="field"><label for="accent">Secondary visual accent (optional)</label><select id="accent" data-save></select></div><div class="field"><label>Creative direction</label><textarea id="intent" data-save placeholder="Describe the story, mood, expression, and intended client experience">Confident, intimate, self-directed portraiture with understated warmth and natural movement.</textarea></div><div class="split"><div class="field"><label>Composition emphasis</label><select id="focus" data-save><option>Full-body silhouette</option><option>Face and expression</option><option>Hands and gesture</option><option>Shoulders and posture</option><option>Waist and garment silhouette</option><option>Legs and stance</option><option>Fabric and texture</option><option>Environmental portrait</option></select></div><div class="field"><label>Environment</label><select id="scene" data-save><option>Window-lit loft studio</option><option>Private bedroom suite</option><option>Mirrored dressing room</option><option>Minimal seamless studio</option><option>Surreal theatrical set</option><option>Warm backstage dressing area</option><option>Outdoor golden-hour terrace</option><option>Rain-lit neo-noir lounge</option></select></div></div><div class="split"><div class="field"><label>Expression</label><select id="expression" data-save><option>Calm and self-assured</option><option>Playful candid laughter</option><option>Thoughtful and introspective</option><option>Direct editorial gaze</option><option>Soft romantic expression</option><option>Dynamic mid-movement expression</option></select></div><div class="field"><label>Wardrobe</label><select id="wardrobe" data-save><option>Preserve reference outfit exactly (if supplied)</option><option>Tailored fashion ensemble</option><option>Opaque silk robe</option><option>Elegant bodysuit</option><option>Coordinated lingerie styling</option><option>Fully clothed editorial styling</option></select></div></div><div class="field"><label>Custom scene notes</label><textarea id="notes" data-save placeholder="Set dressing, fabrics, jewelry, practical lights, approved props..."></textarea></div><div class="split"><div class="field"><label for="ratio">Canvas ratio</label><select id="ratio" data-save><option>4:5</option><option>16:9</option><option>3:2</option><option>2:3</option><option>1:1</option><option>9:16</option></select></div><div class="field"><label for="shotScale">Shot size</label><select id="shotScale" data-save><option>Medium portrait</option><option>Wide environmental</option><option>Full figure</option><option>Close portrait</option><option>Detail close-up</option></select></div></div><div id="activeBeat" class="callout" hidden></div><div class="toggle"><input type="checkbox" id="refLock" checked data-save><label for="refLock">Preserve reference subject identity, proportions and distinguishing features</label></div><div class="toggle"><input type="checkbox" id="poseLock" data-save><label for="poseLock">Preserve original pose and framing (image edit)</label></div><div class="toggle"><input type="checkbox" id="texture" checked data-save><label for="texture">Preserve natural skin and fabric texture; avoid retouching artifacts</label></div></section>
+<section id="t-light" class="tab"><div class="eyebrow">02 / PHOTOMETRY</div><h2>Lighting + optical profiles</h2><div class="field"><label>Lighting setup</label><select id="lighting" data-save><option>Window ambient + soft key + subtle rim</option><option>5500K key + 4100K warm fill</option><option>High-contrast sculptural spotlight</option><option>Diffused overcast daylight</option><option>Golden-hour side light</option><option>Neon practicals + controlled flash</option><option>Softbox beauty light + negative fill</option><option>Warm direct flash + ambient fill</option><option>Pastel diffusion + gentle edge light</option></select></div><div class="split"><div class="field"><label>Lens / framing</label><select id="lens" data-save><option>50mm natural perspective</option><option>85mm portrait compression</option><option>35mm environmental editorial</option><option>100mm detail compression</option></select></div><div class="field"><label>Depth of field</label><select id="aperture" data-save><option>f/2.2 selective focus</option><option>f/1.8 shallow focus</option><option>f/4 balanced separation</option><option>f/8 deep editorial detail</option></select></div></div><div class="split"><div class="field"><label>White balance</label><select id="wb" data-save><option>6000K warm-neutral</option><option>5500K daylight</option><option>4100K mixed practical</option><option>Auto neutral</option></select></div><div class="field"><label>Color treatment</label><select id="grade" data-save><option>Neutral skin / platinum shadows</option><option>Warm cinematic amber</option><option>Soft pastel editorial</option><option>Monochrome silver gelatin</option><option>Vivid theatrical saturation</option><option>Muted film-stock grain</option></select></div></div><div class="field"><label>Lighting contrast <span id="contrastValue">45</span>%</label><input id="contrast" type="range" min="0" max="100" value="45" data-save></div><div class="field"><label>Ambient retention <span id="ambientValue">75</span>%</label><input id="ambient" type="range" min="0" max="100" value="75" data-save></div><div class="field"><label for="shutter">Exposure character</label><select id="shutter" data-save><option>Natural motion with soft highlights</option><option>Crisp flash with ambient detail</option><option>Flash-frozen subject with a slight ambient trail</option></select></div><div class="callout">Technical values are descriptive targets for generative systems, not guaranteed physical-camera simulation.</div></section>
+<section id="t-motion" class="tab"><div class="eyebrow">03 / TEMPORAL ENGINE</div><h2>Movement + video direction</h2><div class="field"><label for="choreography">Choreography recipe</label><select id="choreography" data-save></select><p class="mini">Selecting a recipe uses its start, action and finish in place of base movement.</p></div><div class="field"><label>Movement vocabulary</label><select id="movement" data-save><option>Subtle breathing and natural posture shifts</option><option>Graceful walking and fabric movement</option><option>Playful dance and rhythmic hip movement</option><option>Gentle upper-body sway and shoulder turns</option><option>Slow seated-to-standing transition</option><option>Expressive hand gestures and head turns</option><option>Stillness with environmental motion</option></select></div><div class="split"><div class="field"><label>Camera path</label><select id="camera" data-save><option>Locked-off tripod</option><option>Slow lateral dolly</option><option>Gentle orbit</option><option>Slow push-in</option><option>Subtle handheld drift</option><option>Measured tilt</option><option>Smooth tracking shot</option></select></div><div class="field"><label>Duration</label><select id="duration" data-save><option>4 seconds</option><option selected>6 seconds</option><option>8 seconds</option><option>12 seconds</option></select></div></div><div class="field"><label>Motion intensity <span id="motionValue">35</span>%</label><input type="range" id="motion" min="0" max="100" value="35" data-save></div><div class="toggle"><input id="loop" type="checkbox" checked data-save><label for="loop">Seamless loop preferred</label></div><div class="toggle"><input id="temporal" type="checkbox" checked data-save><label for="temporal">Temporal identity, wardrobe and anatomy consistency</label></div><div class="callout">Video directions describe ordinary dance and editorial movement, without sexual-act instructions or covert-exposure objectives.</div></section>
+<section id="t-variations" class="tab">
+<div class="eyebrow">CREATIVE EXPLORATION</div><h2>Variation Board</h2><p>Pin the choices you want to keep. Preview up to four alternatives before applying one.</p>
+<div class="split"><div class="field"><label for="seed">Variation seed</label><input id="seed" data-save maxlength="80" value="first-light"><small>Same setup, pins and seed produce the same previews.</small></div><div class="field"><label for="variationMode">How much to change</label><select id="variationMode" data-save><option value="near">Small adjustment · one choice</option><option value="wide">Fresh take · up to three choices</option></select></div></div>
+<fieldset><legend>Pin creative choices</legend><div id="pins" class="pin-grid"></div></fieldset>
+<p class="mini">Variations never change your reference instructions, wardrobe, aspect ratio, subject notes, layout or queued shots.</p>
+<div class="row actions"><button id="makeVariations" class="primary">Preview variations</button><button id="newSeed">New seed</button><button id="undoVariation" disabled>Undo last take</button></div>
+<p id="variationNote" role="status"></p><div id="variations"></div>
+</section>
+<section id="t-story" class="tab"><div class="eyebrow">SEQUENCE PLANNER</div><h2>Storyboard and shot queue</h2><p>Plan separate images or clips. Open any beat in the editor to make it your current shot.</p>
+<div class="split"><div class="field"><label for="arc">Narrative arc</label><select id="arc" data-save><option value="confidence">Quiet arrival → confidence</option><option value="mirror">Mirror → movement → exit</option><option value="campaign">Four-shot editorial campaign</option></select></div><div class="field"><label for="continuity">Continuity across shots</label><textarea id="continuity" data-save>Keep the same adult subject, recognizable features, proportions, hair, wardrobe and accessories across the sequence.</textarea></div></div>
+<div class="row actions"><button id="loadArc">Load arc into storyboard</button><button id="storyCopy">Copy planned sequence</button><button id="storyTxt">Download planned sequence</button></div><div id="storyCards"></div>
+<h3>Frozen shot queue <span id="queueCount"></span></h3><p class="mini">Queueing captures the current prompt. Future edits and variations won’t rewrite it.</p>
+<div class="row actions"><button id="freezeShot" class="primary">Freeze current shot</button><button id="queueTxt">Download frozen sequence</button></div><div id="queueCards"></div></section>
+<section id="t-layout" class="tab"><div class="eyebrow">SINGLE IMAGE / MULTIPLE PANELS</div><h2>Composite layout</h2><p>A composite is one image. Use the storyboard for separate shots.</p><div class="field"><label for="layout">Layout</label><select id="layout" data-save><option value="single">Single frame</option><option value="diptych">Side-by-side diptych</option><option value="triptych">Narrative triptych</option><option value="quad">Four panels · 2 × 2</option><option value="six">Six panels · 3 columns × 2 rows</option><option value="nine">Nine panels · 3 × 3</option></select></div><div id="layoutPreview"></div><div id="panelCards"></div></section>
+<section id="t-safety" class="tab"><div class="eyebrow">05 / PRODUCTION GOVERNANCE</div><h2>Consent + content review</h2><p>Session-only self-check. Review answers and these notes are cleared on reload and are never included in a prompt or backup.</p><div class="field"><label for="privateNotes">Private planning notes</label><textarea id="privateNotes" placeholder="Comfort preferences, on-set boundaries or approval reminders"></textarea></div><div class="field"><label>Depiction class</label><select id="depiction" data-save><option value="fashion">Fashion / fully clothed</option><option value="boudoir">Non-explicit boudoir / lingerie</option><option value="artnude">Non-sexual fine-art nudity</option><option value="explicit">Sexually explicit activity or explicit genital focus</option></select></div><div class="field"><label>Intended distribution</label><select id="distribution" data-save><option>Private client delivery</option><option>Private proofing gallery</option><option>Portfolio with specific authorization</option><option>Public marketing with specific authorization</option></select></div><div class="toggle"><input id="adult" type="checkbox" data-save><label for="adult">All depicted people are verified adults (18+)</label></div><div class="toggle"><input id="consent" type="checkbox" data-save><label for="consent">Informed consent to the session and intended depiction is documented</label></div><div class="toggle"><input id="release" type="checkbox" data-save><label for="release">Any external sharing is covered by an appropriate, specific authorization</label></div><div class="toggle"><input id="secure" type="checkbox" data-save><label for="secure">Secure storage, access restrictions and retention plan are in place</label></div><div class="toggle"><input id="rights" type="checkbox" data-save><label for="rights">Reference image rights and editing permission are confirmed</label></div><button id="review" class="primary">Run preflight review</button><div id="reviewResult" class="callout">Select the relevant checks and run the review.</div><h3>What this review covers</h3><p>Separate consent to the session from permission to share or upload the reference. This tool does not store identity documents or make legal or platform determinations.</p></section>
+<section id="t-library" class="tab"><div class="eyebrow">06 / ASSET MANAGEMENT</div><h2>Preset library + workspace I/O</h2><div class="row"><input id="presetName" placeholder="Preset name"><button id="savePreset" class="primary">Save preset</button></div><div id="presetList" class="scroll"></div><h3>Portable workspace</h3><div class="row"><button id="exportJson">Export JSON</button><button id="importJson">Import JSON</button><button id="applyImport" hidden>Apply loaded backup</button><input id="importFile" class="hidden" type="file" accept="application/json,.json"></div><p>Presets are stored in this browser. A backup includes creative settings, pins, storyboard and frozen prompts, but no session code or review answers. Keep client details out of creative fields that you intend to copy or share.</p><h3>Design audit</h3><div class="pill">Deduplicated repeated master prompts into six reusable visual archetypes.</div><div class="pill">Separated subject, environment, optics, motion, narrative and consent into independent controls.</div><div class="pill">Replaced coded moderation-evasion instructions with direct, descriptive editorial language.</div><div class="pill">Added privacy-first metadata defaults and a non-authoritative compliance checklist.</div></section></main>
+<aside class="panel right"><div class="eyebrow">LIVE OUTPUT</div><h2>Compiled production prompt</h2><div class="split"><div class="field"><label>Export target</label><select id="target"><option value="universal">Universal descriptive</option><option value="image">Image generation</option><option value="video">Video generation</option><option value="edit">Reference image edit</option><option value="json">Structured JSON</option></select></div><div class="field"><label>Detail</label><select id="detail"><option value="full">Full production</option><option value="short">Concise</option></select></div></div><div class="row actions" style="margin-bottom:12px"><button id="compile" class="primary">Compile</button><button id="copy">Copy</button><button id="download">Download prompt</button></div><div id="outputMode" class="mini muted"></div><pre id="out" class="output" aria-label="Compiled production prompt" tabindex="0"></pre><h3>Negative / avoid list</h3><div class="field"><textarea id="negative" data-save>Identity drift, altered anatomy, over-smoothed skin, beauty filters, artificial HDR, implausible reflections, malformed hands, wardrobe inconsistency, exaggerated motion, distorted facial geometry, unwanted text or watermarks.</textarea></div><div class="callout mini">No generated image/video is produced by this file. It prepares production-ready instructions for compatible generation or editing tools.</div></aside></div><div class="status global-status" id="status" role="status"></div><div class="footer">REFRACT Prompt Framework · Self-contained HTML / CSS / JavaScript · No external libraries, analytics, uploads, or network access. Prompts describe visual intent. Exact camera simulation and acceptance by individual generators are not implied.</div>
+<script>
+'use strict';
+const archetypes={
+ 'Playful candid editorial':{title:'Playful Candid',tag:'Spontaneity / personality',look:'Warm direct-flash accents, slightly off-center framing, candid laughter, expressive gestures, organic 35mm grain and intimate color.',best:'Lifestyle fashion, backstage portraits and joyful movement.',variants:'Try powdery pastel fill for a softer portrait, a hard flash against a dim backstage corridor, or a short window-lit close-up that holds on the expression.'},
+ 'Sculptural power portrait':{title:'Commanding Noir',tag:'Power / structure',look:'Hard directional light, architectural shadow lines, tailored silhouettes, assertive eye contact and restrained red, amber or jewel-tone highlights.',best:'High-contrast portraiture, strong full-length framing and purposeful walks.',variants:'Trade neon for one strong color block, use polished leather as a material accent, or photograph a grounded silhouette against a clean wall.'},
+ 'Dreamlike theatrical fantasy':{title:'Surreal Theatrical',tag:'Fantasy / spectacle',look:'Oversized props, handmade sets, deliberate shifts in scale, rich textile color and expressive performance framed with room to move.',best:'Fairy-tale editorials, candy-colored tableaux and short dance films.',variants:'Build a garden of paper flowers and ribbons, a saturated pop-baroque room, or a deadpan character portrait beneath a paper moon.'},
+ 'Raw documentary intimacy':{title:'Dreamy Atmospheric',tag:'Softness / intimacy',look:'Diffused window light, soft haze, faded color, tactile fabrics, unretouched skin and a quiet observational frame.',best:'Romantic portraiture, quiet movement and tactile close-ups.',variants:'For a more documentary finish, reduce diffusion, leave the frame imperfect and let ordinary room details stay visible.'},
+ 'Classic monochrome portrait':{title:'Sculptural Classic',tag:'Form / geometry',look:'Precisely shaped studio light, elongated garment lines, deliberate negative space, subtle tonal transitions and restrained color.',best:'Timeless portraiture, architectural posing and fabric studies.',variants:'Try silver-gelatin monochrome or a restrained warm color grade. For an athletic silhouette, choose a longer full-body line and stronger side light.'},
+ 'Contemporary cinematic glamour':{title:'Modern Narrative',tag:'Story / character',look:'Layered environmental composition, cinematic practical lights, dimensional shadows, distinctive styling and a readable story beat.',best:'Location-led portraits, sunlit glamour and sequences with a sense of place.',variants:'Pair warm daylight with a dry tailored outfit for an outdoor campaign, or let a mirror and a single practical light carry a dressing-room scene.'}
+};
+const masterPrompts={
+ image:`Create a photorealistic editorial photograph of a consenting adult subject. Give the subject agency and personality through [EXPRESSION], [GESTURE] and [POSTURE]. Capture one coherent moment with [SHOT SIZE], [CAMERA ANGLE] and [SUBJECT PLACEMENT] in [ENVIRONMENT].
+
+If a reference is supplied, preserve recognizable facial features, natural proportions, skin tone, hairstyle and distinctive details. Keep the original outfit’s cut, color, fabric and accessories unless a wardrobe change is requested. Do not reshape, symmetrize or over-retouch the subject.
+
+Use [WARDROBE], [ONE PRIMARY AESTHETIC] and [LIGHTING]. Show natural drape, fabric weave and skin texture. Keep shadows dimensional and highlights controlled. Describe the desired perspective, focal depth and color finish rather than assuming exact camera simulation.
+
+Avoid anatomical distortion, inconsistent clothing, artificial HDR, plastic skin and implausible reflections.`,
+ video:`Create a [DURATION] cinematic fashion-editorial clip featuring a consenting adult subject in [SETTING]. Keep recognizable facial features, hair, natural proportions, wardrobe and accessories consistent throughout.
+
+Begin with [START POSITION]. Then [ACTION / WEIGHT SHIFT / GESTURE]. Finish with [END POSITION OR LOOP RESET]. Keep foot contact, balance and acceleration believable. Let hair, fabric and props react naturally after each change in direction.
+
+Use [SHOT SIZE] with [ONE CAMERA PATH] and [LIGHTING]. Preserve stable framing, natural skin detail, believable cloth motion and coherent lighting. If the clip loops, match the final framing and pose to the opening.
+
+Avoid identity drift, flicker, fabric morphing, floating feet and abrupt camera jumps.`
+};
+const movementRecipes={
+ '':{title:'Use base movement'},
+ 'footwork':{title:'Side-step and pivot',best:'Full figure · hip-led dance',text:'Begin with both feet planted. Take two lateral steps with clear weight transfers and small hip isolations. Pivot once, then return to a stable stance. Frame the feet and shoulders together so the movement reads as coordinated choreography.'},
+ 'gesture':{title:'Shoulder roll and reach',best:'Medium frame · upper-body expression',text:'Begin with relaxed arms. Roll one shoulder, turn the torso gently and sweep one hand outward. Let the hand settle as the subject meets the camera. The garment follows the turn with a slight delay.'},
+ 'ribbon':{title:'Ribbon turn',best:'Full figure · theatrical fabric motion',text:'Take one measured step, turn beneath a suspended ribbon and lift an arm as the fabric trails behind. Finish with a clear silhouette and a brief laugh.'},
+ 'backstage':{title:'Backstage glance',best:'Medium frame · candid personality',text:'Walk two steps past a garment rack. At the second step, glance toward the lens and laugh. Keep the framing stable enough to read the face and let the hem settle naturally at the stop.'},
+ 'window':{title:'Window-light pause',best:'Close portrait · quiet expression',text:'Hold a relaxed stance by the window. Turn the gaze from the glass toward the lens, pause, then lower the chin slightly. Let stray hair move lightly while the camera holds its distance.'},
+ 'runway':{title:'Tailored walk and stop',best:'Full figure · sculptural lines',text:'Walk three even steps. Plant the lead foot and settle weight before making a small head turn. Let the coat come to rest after the body stops.'},
+ 'still':{title:'Held pose, moving set',best:'Wide frame · environmental motion',text:'Keep the pose steady while a curtain lifts or light moves across the set. Permit a small gaze change and natural breathing.'}
+};
+const accentNotes={
+ '':{title:'No extra accent'},
+ 'flash':{title:'Candid flash',text:'Add a brief warm flash impression and keep the shadows anchored to the scene.'},
+ 'pastel':{title:'Pastel theatrical scale',text:'Let one oversized handmade prop and a pastel accent supply the visual surprise.'},
+ 'tactile':{title:'Tactile close observation',text:'Hold attention on cloth weave, small gestures and soft highlights rather than adding diffusion.'},
+ 'pop':{title:'Pop-baroque color',text:'Add one richly saturated prop and a deliberately contrasting backdrop. Keep the skin tones believable.'},
+ 'glow':{title:'Atmospheric window glow',text:'Allow gentle halation at the window edge while keeping eyes and garment detail legible.'},
+ 'documentary':{title:'Backstage immediacy',text:'Keep the set lived-in and use a slight asymmetry in the framing.'}
+};
+const recipes=[
+ {id:'playful',name:'Playful Editorial Portrait',mode:'image',look:'Playful candid editorial',use:'Warm flash, a turn, and spontaneous laughter.',fields:{scene:'Minimal seamless studio',shotScale:'Medium portrait',lighting:'Warm direct flash + ambient fill',expression:'Playful candid laughter',wardrobe:'Tailored fashion ensemble',intent:'Capture the instant an adult woman turns toward the camera and laughs. Let the off-center framing and garment movement make it feel candid.'}},
+ {id:'surreal',name:'Surreal Dance Sequence',mode:'video',look:'Dreamlike theatrical fantasy',use:'Paper flowers, lateral footwork and a smooth camera arc.',fields:{scene:'Surreal theatrical set',lighting:'Pastel diffusion + gentle edge light',wardrobe:'Tailored fashion ensemble',focus:'Full-body silhouette',shotScale:'Full figure',expression:'Playful candid laughter',choreography:'footwork',camera:'Gentle orbit',grade:'Soft pastel editorial',notes:'Oversized pastel paper flowers and hanging ribbons. Keep foreground props clear of the dancer’s feet.',intent:'Playful choreography in an oversized garden, with expressive arms and a brief laugh on the pivot.',ratio:'16:9',loop:false}},
+ {id:'noir',name:'Commanding Neo-Noir',mode:'image',look:'Sculptural power portrait',use:'Architectural shadow lines and restrained red and amber practicals.',fields:{scene:'Rain-lit neo-noir lounge',lighting:'Neon practicals + controlled flash',grade:'Warm cinematic amber',wardrobe:'Tailored fashion ensemble',ratio:'16:9',expression:'Direct editorial gaze',intent:'An adult woman in structured eveningwear holds a grounded stance. Build hard shadow geometry and specular highlights on brass and rain-streaked glass. Keep it in color.'}},
+ {id:'loft',name:'Windowlight Boudoir Portrait',mode:'image',look:'Raw documentary intimacy',use:'An opaque silk robe, quiet eye contact and natural skin texture.',fields:{scene:'Window-lit loft studio',focus:'Face and expression',shotScale:'Close portrait',wardrobe:'Opaque silk robe',lighting:'Window ambient + soft key + subtle rim',accent:'glow',intent:'An adult client in a silk robe sits near the window with relaxed shoulders and a calm, direct gaze. Balance the bright window before lifting the face with soft fill.'}},
+ {id:'paper',name:'Paper Moon Gesture Study',mode:'video',look:'Dreamlike theatrical fantasy',use:'A tactile medium frame with a shoulder turn and a ribbon accent.',fields:{scene:'Surreal theatrical set',shotScale:'Medium portrait',focus:'Shoulders and posture',choreography:'gesture',camera:'Slow lateral dolly',accent:'tactile',lighting:'Pastel diffusion + gentle edge light',grade:'Soft pastel editorial',wardrobe:'Tailored fashion ensemble',notes:'An oversized paper moon and still velvet curtains. Leave open space for the arm gesture.',loop:false}},
+ {id:'backstage',name:'Backstage to Dream',mode:'video',look:'Playful candid editorial',use:'A warm backstage glance in a slightly surreal set.',fields:{scene:'Warm backstage dressing area',lighting:'Warm direct flash + ambient fill',choreography:'backstage',accent:'pastel',camera:'Smooth tracking shot',wardrobe:'Tailored fashion ensemble',shotScale:'Full figure',expression:'Playful candid laughter',intent:'Catch the moment rehearsal energy gives way to a laugh. Use an oversized paper flower just beyond the garment rack.',loop:false}},
+ {id:'pop',name:'Pop-Baroque Turn',mode:'video',look:'Dreamlike theatrical fantasy',use:'A saturated room, a ribbon turn and a clear final silhouette.',fields:{scene:'Surreal theatrical set',lighting:'Pastel diffusion + gentle edge light',choreography:'ribbon',shotScale:'Full figure',camera:'Locked-off tripod',accent:'pop',grade:'Vivid theatrical saturation',wardrobe:'Tailored fashion ensemble',loop:false}},
+ {id:'classic',name:'Sculptural Studio Lines',mode:'image',look:'Classic monochrome portrait',use:'Side light, elongated garment lines and careful negative space.',fields:{scene:'Minimal seamless studio',lighting:'High-contrast sculptural spotlight',focus:'Legs and stance',shotScale:'Full figure',grade:'Monochrome silver gelatin',wardrobe:'Elegant bodysuit',intent:'Build an elegant line from a grounded stance, a relaxed arm and space around the silhouette. Retain honest skin and textile texture.'}},
+ {id:'sunlit',name:'Golden-Hour Campaign Walk',mode:'video',look:'Contemporary cinematic glamour',use:'An outdoor terrace, tailored wardrobe and a measured stop.',fields:{scene:'Outdoor golden-hour terrace',lighting:'Golden-hour side light',choreography:'runway',shotScale:'Full figure',camera:'Slow lateral dolly',grade:'Warm cinematic amber',wardrobe:'Tailored fashion ensemble',loop:false}},
+ {id:'quiet',name:'Quiet Mirror Passage',mode:'video',look:'Raw documentary intimacy',use:'A quiet gaze change and light moving through a reflective room.',fields:{scene:'Mirrored dressing room',lighting:'Diffused overcast daylight',choreography:'window',camera:'Locked-off tripod',focus:'Face and expression',shotScale:'Close portrait',accent:'glow',wardrobe:'Opaque silk robe',notes:'Use the reflection as a background layer. Do not duplicate the subject or introduce inconsistent reflections.',loop:false}}
+];
+
+const $ = id => document.getElementById(id);
+const read = id => $(id).type === 'checkbox' ? $(id).checked : $(id).value;
+const el = (tag, text, cls) => {const x=document.createElement(tag); if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;};
+const button = (name, action) => {const x=el('button',name);x.type='button';x.onclick=action;return x;};
+const copyData = x => JSON.parse(JSON.stringify(x));
+const bounded = (x,n=3000) => typeof x==='string' ? x.slice(0,n) : '';
+const key = 'refract-session-v4';
+const own = (o,k) => o && Object.prototype.hasOwnProperty.call(o,k);
+const record = o => o && typeof o==='object' && !Array.isArray(o);
+const tabs = [['guide','Start here'],['atlas','Aesthetic atlas'],['moves','Movement library'],['recipes','Ready-to-use prompts'],['compose','Prompt builder'],['variations','Variation Board'],['light','Lighting + optics'],['motion','Video motion'],['story','Storyboard + queue'],['layout','Composite layout'],['safety','Session review'],['library','Presets + backups']];
+const axes = {archetype:'Editorial look',focus:'Composition',shotScale:'Shot size',scene:'Environment',expression:'Expression',lighting:'Lighting',lens:'Perspective',aperture:'Depth of field',grade:'Color finish',movement:'Base movement',choreography:'Choreography recipe',camera:'Camera path'};
+const videoAxes = ['movement','choreography','camera'];
+const poseAxes = ['focus','shotScale','scene','expression'];
+const layouts = {single:[1,1],diptych:[2,2],triptych:[3,3],quad:[4,2],six:[6,3],nine:[9,3]};
+const defaultPanels = ['Establish the space and subject.','Move closer for expression.','Use profile or negative space.','Show a deliberate gesture.','Isolate texture or an accessory.','End on a composed portrait.','Shift the camera height.','Use a reflection or environmental detail.','Finish with a quiet wider frame.'];
+const arcs = {
+ confidence:[['Arrival','Wide environmental','Introduce the room and window light.'],['Connection','Medium portrait','Settle into a steady gaze.'],['Movement','Full figure','Turn through the light with a natural weight shift.'],['Reflection','Medium portrait','Include a believable mirror or window reflection.'],['Detail','Detail close-up','Frame a hand, garment seam or piece of jewelry.'],['Resolution','Close portrait','Return to a calm, self-assured expression.']],
+ mirror:[['Window','Wide environmental','Establish the room and its main light source.'],['Mirror','Medium portrait','Frame the subject and reflection without duplicating features.'],['Portrait','Close portrait','Let the expression carry the frame.'],['Gesture','Medium portrait','Catch a subtle shoulder turn and hand gesture.'],['Silhouette','Full figure','Use backlight and clear negative space.'],['Exit','Wide environmental','Let the subject leave the brightest part of the room.']],
+ campaign:[['Establishing','Wide environmental','Set the scene with a readable foreground and background.'],['Hero','Medium portrait','Hold a confident, grounded pose.'],['Detail','Detail close-up','Show texture, styling and a relaxed gesture.'],['Closer','Full figure','Resolve the story with a clear silhouette.']]
+};
+const arcAliases = {'Arrival → Confidence → Movement → Reflection → Detail → Resolution':'confidence','Preparation → Reveal → Playfulness → Stillness → Motion → Exit':'confidence','Window → Mirror → Portrait → Gesture → Silhouette → Finale':'mirror'};
+for (const [id,info] of Object.entries(archetypes)) $('archetype').append(new Option(info.title,id));
+for (const [id,info] of Object.entries(movementRecipes)) $('choreography').append(new Option(info.title,id));
+for (const [id,info] of Object.entries(accentNotes)) $('accent').append(new Option(info.title,id));
+const creativeIds=[...document.querySelectorAll('[data-save]')].map(x=>x.id).filter(id=>!['project','client','profile','depiction','distribution','adult','consent','release','secure','rights'].includes(id));
+creativeIds.push('target','detail');
+const defaults=Object.fromEntries(creativeIds.map(id=>[id,read(id)]));
+function normalize(raw) {
+  const d={...defaults};
+  for(const id of creativeIds) {
+    if(!own(raw,id)) continue;
+    const ctrl=$(id); let v=raw[id];
+    if(id==='wardrobe'&&v==='Preserve reference outfit exactly')v=defaults.wardrobe;
+    if(id==='arc'&&own(arcAliases,v))v=arcAliases[v];
+    if(ctrl.type==='checkbox'){if(typeof v==='boolean')d[id]=v;}
+    else if(ctrl.type==='range'){if((typeof v==='string'&&v.trim()||typeof v==='number')&&Number.isFinite(Number(v)))d[id]=String(Math.min(+ctrl.max,Math.max(+ctrl.min,Math.round(Number(v)))));}
+    else if(ctrl.tagName==='SELECT'){if(typeof v==='string'&&[...ctrl.options].some(o=>o.value===v))d[id]=v;}
+    else if(typeof v==='string')d[id]=bounded(v,id==='seed'?80:3000);
+  }
+  return d;
+}
+function makeBeats(arc){return arcs[arc].map(([title,scale,direction])=>({title,scale,direction}));}
+function cleanBeats(items) {return Array.isArray(items)?items.slice(0,9).filter(record).map(b=>({title:bounded(b.title,80),scale:[...$('shotScale').options].some(o=>o.value===b.scale)?b.scale:defaults.shotScale,direction:bounded(b.direction,1000)})):null;}
+function cleanPanels(items){return Array.from({length:9},(_,i)=>typeof items?.[i]==='string'?bounded(items[i],600):defaultPanels[i]);}
+function cleanTake(raw){return {creative:normalize(raw?.creative),pins:Object.keys(axes).filter(k=>Array.isArray(raw?.pins)&&raw.pins.includes(k)),panels:cleanPanels(raw?.panels),activeBeat:Number.isInteger(raw?.activeBeat)?raw.activeBeat:-1};}
+function cleanWorkspace(raw) {
+  const take=cleanTake(raw), beats=cleanBeats(raw?.beats) || makeBeats(take.creative.arc);
+  if(take.activeBeat<0||take.activeBeat>=beats.length)take.activeBeat=-1;
+  const queue=Array.isArray(raw?.queue)?raw.queue.slice(0,60).filter(q=>record(q)&&typeof q.prompt==='string').map(q=>({title:bounded(q.title,80),prompt:bounded(q.prompt,24000),notes:bounded(q.notes,1000),kind:['image','video','edit','composite'].includes(q.kind)?q.kind:'image'})):[];
+  const presets=Array.isArray(raw?.presets)?raw.presets.slice(0,40).filter(p=>record(p)&&typeof p.name==='string').map(p=>({name:bounded(p.name,80),take:cleanTake(p.take)})):[];
+  return {...take,beats,queue,presets};
+}
+let ws=cleanWorkspace(null), previews=[], undo=null, pending=null, lastStatus=0;
+function browserLoad(){try{const value=localStorage.getItem(key);if(value)return JSON.parse(value);}catch{}return null;}
+const boot=browserLoad();
+if(record(boot)){ws=cleanWorkspace(boot.workspace);if(record(boot.session)){ $('project').value=bounded(boot.session.project,80)||'Untitled session';$('client').value=bounded(boot.session.client,80);if([...$('profile').options].some(o=>o.value===boot.session.profile))$('profile').value=boot.session.profile;}}
+function status(message){const now=++lastStatus;$('status').textContent=message;setTimeout(()=>{if(now===lastStatus)$('status').textContent='';},4500);}
+function persist(){try{localStorage.setItem(key,JSON.stringify({workspace:ws,session:{project:bounded(read('project'),80),client:bounded(read('client'),80),profile:read('profile')}}));return true;}catch{return false;}}
+function saveNotice(message){status(persist()?message:message+' Browser storage is unavailable. Download a backup to keep the changes.');}
+const frameworkTabs=['guide','atlas','moves','recipes'];
+function switchTab(id,focus=false){
+  const inGuide=frameworkTabs.includes(id);
+  $('studioLayout').classList.toggle('framework-active',inGuide);
+  if(!inGuide)$('workbenchNav').open=true;
+  for(const [name] of tabs){$('t-'+name).classList.toggle('active',name===id);$('nav-'+name).setAttribute('aria-current',name===id?'true':'false');}
+  if(focus){const title=$('t-'+id).querySelector('h2');title.tabIndex=-1;title.focus();}
+}
+const guideNav=el('div',undefined,'nav-group'),workbenchNav=el('details'),workbenchButtons=el('div',undefined,'nav-group');
+workbenchNav.id='workbenchNav';workbenchNav.append(el('summary','Workbench tools'),workbenchButtons);
+$('nav').append(guideNav,workbenchNav);
+for(const [id,name] of tabs){const b=button(name,()=>switchTab(id,true));b.id='nav-'+id;(frameworkTabs.includes(id)?guideNav:workbenchButtons).append(b);}
+$('nav').setAttribute('role','navigation');$('nav').setAttribute('aria-label','Session workspace');
+function outputKind(d,forced){return forced || (['image','video','edit'].includes(d.target)?d.target:d.medium);}
+function compactText(parts){return parts.filter(Boolean).join(' ');}
+function photoSpecs(d){return [d.lens,d.aperture,d.shutter,d.wb,d.grade].join(', ');}
+function compile(d,options={}) {
+  const kind=outputKind(d,options.kind), detail=d.detail, beat=options.beat;
+  const editing=kind==='edit', video=kind==='video', pose=editing||(!video&&d.poseLock);
+  const panelCount=(!video&&!pose&&!options.sequence) ? layouts[d.layout][0] : 1;
+  const sections=[];
+  sections.push(editing?'Edit the supplied photograph directly. Return one photorealistic edited image.':video?'Create one cinematic editorial video of a consenting adult subject.':'Create one photorealistic editorial image of a consenting adult subject.');
+  sections.push('Frame: '+d.ratio+(pose?' if consistent with the original crop. Preserve the source composition.':'.'));
+  if(editing||d.refLock)sections.push('Reference: '+(editing?'Preserve':'If a reference is supplied, preserve')+' recognizable facial features, natural proportions, skin tone, hair, jewelry, tattoos and other distinctive details. Do not idealize, reshape or smooth away identity.');
+  if(pose)sections.push('Keep the original pose, expression, framing, hair, wardrobe and accessories. Change only the explicitly requested photographic treatment.');
+  if(!pose||d.wardrobe.startsWith('Preserve'))sections.push(d.wardrobe.startsWith('Preserve')?'Wardrobe: If a reference is supplied, retain its cut, color, fabric and accessories. Otherwise use opaque editorial styling.':'Wardrobe: '+d.wardrobe+'. Keep the cut, drape and fabric behavior believable.');
+  if(d.intent.trim())sections.push('Direction: '+d.intent.trim());
+  if(!pose)sections.push('Performance and framing: '+[d.expression,d.focus,beat?.scale||d.shotScale].join(', ')+'.');
+  if(beat&&!pose)sections.push('Shot direction: '+(beat.direction||beat.title||'Maintain the planned continuity.'));
+  if(options.sequence&&d.continuity.trim())sections.push('Sequence continuity: '+d.continuity.trim());
+  if(!pose)sections.push('Environment: '+d.scene+'.');
+  if(d.notes.trim())sections.push('Scene notes: '+d.notes.trim());
+  const look=archetypes[d.archetype];
+  sections.push('Look: '+look.title+'. '+look.look);
+  if(d.accent)sections.push('Secondary accent: '+accentNotes[d.accent].text);
+  const contrast=+d.contrast<34?'soft contrast':+d.contrast<67?'dimensional contrast':'deep, structured shadows';
+  const ambient=+d.ambient<34?'subdued ambient light':+d.ambient<67?'balanced ambient detail':'retain the ambient atmosphere';
+  sections.push('Lighting: '+d.lighting+'. '+(detail==='full'?contrast+', '+ambient+'. Protect highlights and avoid flash hotspots.':'Protect highlights and keep depth in the shadows.'));
+  sections.push('Optical character: '+(detail==='full'?photoSpecs(d):[d.lens,d.aperture,d.grade].join(', '))+'.');
+  if(d.texture)sections.push('Texture: Keep natural skin grain, subtle imperfections, believable garment weave and soft highlight roll-off.');
+  if(panelCount>1){
+    sections.push('Composite: One '+d.ratio+' image with '+panelCount+' distinct panels in '+layouts[d.layout][1]+' columns. Keep the same subject, wardrobe, light and setting unless a panel says otherwise.');
+    sections.push(options.panels.slice(0,panelCount).map((p,i)=>'Panel '+(i+1)+': '+(p.trim()||'Continue the visual narrative.')).join('\n'));
+  }
+  if(video){
+    const strength=+d.motion<34?'restrained':+d.motion<67?'moderate':'energetic';
+    sections.push('Motion: '+d.duration+'. '+(d.choreography?movementRecipes[d.choreography].text:d.movement+'.')+' Camera: '+d.camera+'. Use '+strength+' pacing, believable balance and cloth inertia. '+(d.loop?'Match the final framing and pose to the opening for a loop.':'Allow a natural start and finish.'));
+    if(d.temporal)sections.push('Keep identity, anatomy, wardrobe and lighting stable across frames. Avoid flicker, fabric morphing, floating feet and sudden camera jumps.');
+  }
+  if(d.negative.trim())sections.push('Avoid: '+d.negative.trim());
+  const prompt=sections.join(detail==='short'?'\n':'\n\n');
+  return {kind:panelCount>1?'composite':kind,aspectRatio:d.ratio,prompt,...(video?{durationSeconds:parseInt(d.duration,10)}:{}),...(panelCount>1?{panelCount,columns:layouts[d.layout][1]}:{})};
+}
+function currentResult(){return compile(ws.creative,{panels:ws.panels,beat:ws.beats[ws.activeBeat],sequence:ws.activeBeat>=0});}
+function output(){const r=currentResult();return ws.creative.target==='json'?JSON.stringify(r,null,2):r.prompt;}
+function renderOutput(){
+  const r=currentResult();$('out').textContent=output();
+  $('outputMode').textContent=({image:'Still image',edit:'Reference photo edit',video:'Video clip',composite:'Single composite image'})[r.kind]+' · '+r.aspectRatio+(r.panelCount?' · '+r.panelCount+' panels':'');
+  for(const id of ['motion','contrast','ambient'])$(id+'Value').textContent=ws.creative[id];
+  const b=ws.beats[ws.activeBeat];
+  $('shotScale').disabled=Boolean(b);
+  $('movement').disabled=Boolean(ws.creative.choreography);
+  $('shotScale').title=b?'Set shot size on this beat in the storyboard.':'';
+  $('activeBeat').hidden=!b;
+  if(b)$('activeBeat').replaceChildren(el('p','Editing storyboard beat '+(ws.activeBeat+1)+' · '+(b.title||'Untitled beat')),button('Return to single setup',()=>{ws.activeBeat=-1;invalidate();renderOutput();renderLayout();saveNotice('Back to the single setup.');}));
+}
+function refreshFields(){for(const [id,v] of Object.entries(ws.creative)){if($(id).type==='checkbox')$(id).checked=v;else $(id).value=v;}for(const k of Object.keys(axes))if($('pin-'+k))$('pin-'+k).checked=ws.pins.includes(k);}
+function invalidate(message=''){previews=[];renderVariations(message);}
+function render(){refreshFields();renderOutput();renderVariations();renderStoryboard();renderQueue();renderLayout();renderPresets();}
+async function copy(text){try{await navigator.clipboard.writeText(text);status('Copied.');}catch{const t=el('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';const prior=document.activeElement;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch{}finally{t.remove();prior?.focus();}status(ok?'Copied.':'Clipboard unavailable. Use Download instead.');}}
+function download(name, text, mime='text/plain'){const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('compile').onclick=()=>{renderOutput();status('Prompt refreshed.');};
+$('copy').onclick=()=>copy(output());
+$('download').onclick=()=>{const json=ws.creative.target==='json';download('refract-prompt.'+(json?'json':'txt'),output(),json?'application/json':'text/plain');};
+// Candidate generation is a pure operation. The current setup changes only on Apply.
+function randomFrom(seed){let n=2166136261;for(const c of seed){n=Math.imul(n^c.charCodeAt(0),16777619);}return()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
+const lookPairs = {
+ 'Window-lit loft studio':['Window ambient + soft key + subtle rim','Softbox beauty light + negative fill','5500K key + 4100K warm fill'],
+ 'Rain-lit neo-noir lounge':['Neon practicals + controlled flash','High-contrast sculptural spotlight','5500K key + 4100K warm fill'],
+ 'Outdoor golden-hour terrace':['Golden-hour side light','Diffused overcast daylight'],
+ 'Surreal theatrical set':['Softbox beauty light + negative fill','5500K key + 4100K warm fill','High-contrast sculptural spotlight'],
+ 'Warm backstage dressing area':['Window ambient + soft key + subtle rim','Neon practicals + controlled flash','5500K key + 4100K warm fill']
+};
+function activeAxes(base,activeBeat){
+  const kind=outputKind(base), video=kind==='video', pose=kind==='edit'||(!video&&base.poseLock);
+  return Object.keys(axes).filter(k=>(video||!videoAxes.includes(k))&&(!pose||!poseAxes.includes(k))&&(activeBeat<0||k!=='shotScale')&&(k!=='movement'||!base.choreography));
+}
+function variationCandidates(base,pins,activeBeat){
+  const keys=activeAxes(base,activeBeat).filter(k=>!pins.includes(k)&&!(k==='choreography'&&pins.includes('movement')&&!base.choreography));
+  const opts=Object.fromEntries(keys.map(k=>[k,[...$(k).options].map(o=>o.value)]));
+  const rand=randomFrom(base.seed.trim()||'first-light'), choose=a=>a[Math.floor(rand()*a.length)];
+  const found=[], seen=new Set();
+  for(let i=0;i<96&&found.length<4&&keys.length;i++){
+    const todo=keys.slice(), chosen=[], next={...base};
+    const count=base.variationMode==='near'?1:Math.min(keys.length,2+Math.floor(rand()*2));
+    for(let j=0;j<count;j++)chosen.push(todo.splice(Math.floor(rand()*todo.length),1)[0]);
+    for(const k of ['scene','lighting',...chosen.filter(k=>k!=='scene'&&k!=='lighting')]){
+      if(!chosen.includes(k)||(k==='movement'&&chosen.includes('choreography')))continue;
+      const candidates=opts[k].filter(x=>x!==base[k]);
+      const preferred=k==='lighting'&&lookPairs[next.scene]?candidates.filter(x=>lookPairs[next.scene].includes(x)):[];
+      if(candidates.length)next[k]=choose(preferred.length?preferred:candidates);
+    }
+    const diff=keys.filter(k=>base[k]!==next[k]);
+    const signature=JSON.stringify(diff.map(k=>[k,next[k]]));
+    if(diff.length&&!seen.has(signature)){seen.add(signature);found.push({next,diff});}
+  }
+  return found;
+}
+for(const [k,name] of Object.entries(axes)){
+  const label=el('label'), input=el('input');input.type='checkbox';input.id='pin-'+k;
+  input.onchange=()=>{ws.pins=Object.keys(axes).filter(a=>$('pin-'+a).checked);invalidate('Pins changed. Preview again to see current options.');saveNotice('Pins updated.');};
+  label.append(input,document.createTextNode(name));$('pins').append(label);
+}
+function renderVariations(message=''){
+  $('variationNote').textContent=message;
+  $('undoVariation').disabled=!undo;
+  const active=activeAxes(ws.creative,ws.activeBeat);
+  const root=$('variations');root.replaceChildren();
+  for(const k of Object.keys(axes))$('pin-'+k).disabled=!active.includes(k)&&!ws.pins.includes(k);
+  previews.forEach(({next,diff},i)=>{
+    const card=el('article',undefined,'shot take'), list=el('ul');
+    for(const k of diff)list.append(el('li',axes[k]+' → '+(k==='archetype'?archetypes[next[k]].title:k==='choreography'?movementRecipes[next[k]].title:next[k])));
+    const use=button('Apply take '+(i+1),()=>{
+      undo=Object.fromEntries(diff.map(k=>[k,ws.creative[k]]));
+      for(const k of diff)ws.creative[k]=next[k];
+      previews=[];refreshFields();renderOutput();renderVariations('Applied take '+(i+1)+'.');$('undoVariation').focus();saveNotice('Variation applied.');
+    });
+    const preview=el('details');const result=compile(next,{panels:ws.panels,beat:ws.beats[ws.activeBeat],sequence:ws.activeBeat>=0});preview.append(el('summary','Read this prompt'),el('p',result.prompt,'queue-preview'));card.append(el('strong','TAKE '+String(i+1).padStart(2,'0')),list,preview,use);root.append(card);
+  });
+}
+function previewVariations(){
+  previews=variationCandidates(ws.creative,ws.pins,ws.activeBeat);
+  renderVariations(previews.length?previews.length+' distinct previews. The current setup is unchanged.':'No eligible creative choices. Unpin an active choice or change the output type.');
+}
+$('makeVariations').onclick=previewVariations;
+$('newSeed').onclick=()=>{ws.creative.seed='take-'+Math.random().toString(36).slice(2,9);$('seed').value=ws.creative.seed;persist();previewVariations();};
+$('undoVariation').onclick=()=>{if(!undo)return;Object.assign(ws.creative,undo);undo=null;refreshFields();renderOutput();invalidate('Previous creative choices restored.');$('makeVariations').focus();saveNotice('Variation undone.');};
+function storyResult(b){return compile({...ws.creative,poseLock:false},{beat:b,sequence:true,kind:outputKind(ws.creative)==='edit'?'image':outputKind(ws.creative)});}
+function plannedText(){return ws.beats.map((b,i)=>'SHOT '+(i+1)+' — '+(b.title||'Untitled beat')+'\n\n'+storyResult(b).prompt).join('\n\n'+ '─'.repeat(28)+'\n\n');}
+function changeBeat(i,k,v){ws.beats[i][k]=v;undo=null;invalidate();renderOutput();if(!persist())status('Storage unavailable. Download a backup to save the edit.');}
+function renderStoryboard(){
+  const root=$('storyCards');root.replaceChildren();
+  ws.beats.forEach((b,i)=>{
+    const card=el('article',undefined,'shot');
+    const title=el('input'),direction=el('textarea'),scale=el('select');
+    title.value=b.title;title.maxLength=80;title.setAttribute('aria-label','Beat '+(i+1)+' title');
+    direction.value=b.direction;direction.maxLength=1000;direction.setAttribute('aria-label','Beat '+(i+1)+' direction');
+    scale.setAttribute('aria-label','Beat '+(i+1)+' shot size');
+    for(const o of $('shotScale').options)scale.append(new Option(o.value,o.value));scale.value=b.scale;
+    for(const [control,k] of [[title,'title'],[direction,'direction'],[scale,'scale']])control.oninput=()=>changeBeat(i,k,control.value);
+    const row=el('div',undefined,'row actions');
+    row.append(button('Edit beat '+(i+1)+' in builder',()=>{
+      ws.activeBeat=i;
+      if(outputKind(ws.creative)==='edit'){ws.creative.target='image';ws.creative.medium='image';}
+      if(outputKind(ws.creative)!=='video')ws.creative.poseLock=false;
+      undo=null;render();saveNotice('Storyboard beat opened.');switchTab('compose',true);
+    }),button('Freeze beat '+(i+1),()=>freeze(b.title,storyResult(b))));
+    card.append(el('strong','BEAT '+String(i+1).padStart(2,'0')),el('p','Title','mini'),title,el('p','Shot size','mini'),scale,el('p','Direction','mini'),direction,row);root.append(card);
+  });
+}
+$('loadArc').onclick=()=>{if(!confirm('Replace storyboard beats with the selected arc? Frozen shots are kept.'))return;ws.beats=makeBeats(ws.creative.arc);ws.activeBeat=-1;undo=null;render();saveNotice('Storyboard loaded.');};
+$('storyCopy').onclick=()=>copy(plannedText());
+$('storyTxt').onclick=()=>download('refract-planned-sequence.txt',plannedText());
+function freeze(title,result){if(ws.queue.length>=60){status('Queue is full. Export it or remove a shot first.');return;}ws.queue.push({title:bounded(title,80)||'Shot '+(ws.queue.length+1),prompt:result.prompt,kind:result.kind,notes:''});renderQueue();saveNotice('Shot frozen in queue.');}
+$('freezeShot').onclick=()=>freeze(ws.beats[ws.activeBeat]?.title,currentResult());
+$('queueTxt').onclick=()=>download('refract-frozen-sequence.txt',ws.queue.map((q,i)=>'SHOT '+(i+1)+' — '+q.title+' ['+q.kind+']\n\n'+q.prompt).join('\n\n'+ '─'.repeat(28)+'\n\n'));
+function renderQueue(){
+  const root=$('queueCards');root.replaceChildren();$('queueCount').textContent='('+ws.queue.length+')';$('queueTxt').disabled=!ws.queue.length;
+  if(!ws.queue.length)root.append(el('p','No frozen shots yet.'));
+  ws.queue.forEach((q,i)=>{
+    const card=el('article',undefined,'shot'), details=el('details'), row=el('div',undefined,'row actions');
+    details.append(el('summary','View frozen prompt'),el('p',q.prompt,'queue-preview'));
+    const note=el('textarea');note.value=q.notes;note.maxLength=1000;note.setAttribute('aria-label','Shot '+(i+1)+' production note');note.placeholder='Private shot note · not exported';note.oninput=()=>{q.notes=note.value;persist();};
+    for(const [label,dir] of [['Up',-1],['Down',1]]){const b=button(label,()=>{[ws.queue[i],ws.queue[i+dir]]=[ws.queue[i+dir],ws.queue[i]];renderQueue();saveNotice('Queue reordered.');});b.disabled=!ws.queue[i+dir];b.setAttribute('aria-label',label+' shot '+(i+1));row.append(b);}
+    row.append(button('Copy shot',()=>copy(q.prompt)),button('Remove shot',()=>{ws.queue.splice(i,1);renderQueue();saveNotice('Shot removed.');}));
+    card.append(el('strong',(i+1)+' · '+q.title+' · '+q.kind),details,el('p','Private shot note','mini'),note,row);root.append(card);
+  });
+}
+function renderLayout(){
+  const [count,cols]=layouts[ws.creative.layout], grid=el('div',undefined,'contact-grid'), root=$('panelCards');
+  grid.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+  grid.setAttribute('aria-label',count+' panels in '+cols+' columns');
+  const [w,h]=ws.creative.ratio.split(':').map(Number);
+  grid.style.aspectRatio=w+' / '+h;
+  for(let i=0;i<count;i++)grid.append(el('span',String(i+1)));
+  $('layoutPreview').replaceChildren(el('p',ws.creative.ratio+' overall canvas · '+count+(count===1?' frame':' panels')),grid);
+  root.replaceChildren();
+  if(count>1)for(let i=0;i<count;i++){
+    const f=el('div',undefined,'field'), label=el('label','Panel '+(i+1)+' direction'), t=el('textarea');
+    t.id='panel-'+i;label.htmlFor=t.id;t.maxLength=600;t.value=ws.panels[i];t.oninput=()=>{ws.panels[i]=t.value;renderOutput();persist();};f.append(label,t);root.append(f);
+  }
+  if(count>1&&currentResult().kind!=='composite'){
+    const b=button('Use layout for still-image output',()=>{ws.activeBeat=-1;ws.creative.medium='image';ws.creative.target='image';ws.creative.poseLock=false;undo=null;render();saveNotice('Composite layout is active.');});
+    root.append(el('p','Current output is a storyboard beat, video or pose-locked edit. The composite is saved but inactive.'),b);
+  }
+}
+function review(){
+  const publicUse=/Portfolio|Public/.test(read('distribution'));
+  const issues=[];
+  if(!read('adult'))issues.push('Confirm every depicted subject is an adult.');
+  if(!read('consent'))issues.push('Confirm the subject agreed to the planned depiction.');
+  if(!read('rights'))issues.push('Confirm permission to use and edit the reference.');
+  if(!read('secure'))issues.push('Plan private storage, access and retention.');
+  if(publicUse&&!read('release'))issues.push('Confirm separate authorization for the proposed sharing.');
+  if(read('depiction')==='artnude')issues.push('Check the destination’s current rules for fine-art nudity before uploading any image.');
+  if(read('depiction')==='explicit')issues.push('This workbench is designed for non-explicit portraiture and does not supply explicit-content recipes.');
+  const box=$('reviewResult');box.replaceChildren();
+  box.append(el('strong',issues.length?'Items to review':'No gaps in the selected self-checks.'));
+  if(issues.length){const list=el('ul');for(const x of issues)list.append(el('li',x));box.append(list);}
+  box.append(el('p','This is a session checklist, not legal or platform approval. It does not inspect images or prompts.'));
+}
+$('review').onclick=review;
+for(const id of ['depiction','distribution','adult','consent','release','secure','rights'])$(id).addEventListener('change',()=>{$('reviewResult').textContent='Review answers changed. Run the preflight again.';});
+function takeOf(w){return {creative:copyData(w.creative),pins:w.pins.slice(),panels:w.panels.slice(),activeBeat:-1};}
+const startLooks = {
+  'Windowlight Portrait':{scene:'Window-lit loft studio',lighting:'Window ambient + soft key + subtle rim',grade:'Neutral skin / platinum shadows',lens:'50mm natural perspective',archetype:'Raw documentary intimacy'},
+  'After Hours':{scene:'Rain-lit neo-noir lounge',lighting:'Neon practicals + controlled flash',grade:'Warm cinematic amber',lens:'85mm portrait compression',archetype:'Contemporary cinematic glamour'},
+  'Paper Garden':{scene:'Surreal theatrical set',lighting:'Softbox beauty light + negative fill',grade:'Soft pastel editorial',lens:'35mm environmental editorial',archetype:'Dreamlike theatrical fantasy'}
+};
+for(const [name,fields] of Object.entries(startLooks)){
+  $('starterLooks').append(button(name,()=>{
+    const pose=outputKind(ws.creative)==='edit'||(outputKind(ws.creative)!=='video'&&ws.creative.poseLock);
+    const updates=Object.keys(fields).filter(k=>!ws.pins.includes(k)&&!(pose&&k==='scene')&&ws.creative[k]!==fields[k]);
+    if(!updates.length){status('No changes available for that look.');return;}
+    undo=Object.fromEntries(updates.map(k=>[k,ws.creative[k]]));
+    for(const k of updates)ws.creative[k]=fields[k];
+    previews=[];render();saveNotice(name+' applied to unpinned choices.');switchTab('compose',true);
+  }));
+}
+function renderPresets(){
+  const list=$('presetList');list.replaceChildren();if(!ws.presets.length)list.append(el('p','No presets saved yet.'));
+  ws.presets.forEach((p,i)=>{
+    const box=el('div',undefined,'shot'),row=el('div',undefined,'row actions');
+    row.append(button('Load preset',()=>{Object.assign(ws,copyData(p.take),{activeBeat:-1});undo=null;previews=[];render();saveNotice('Preset loaded.');switchTab('compose',true);}),button('Delete preset',()=>{ws.presets.splice(i,1);renderPresets();saveNotice('Preset deleted.');}));
+    box.append(el('strong',p.name),row);list.append(box);
+  });
+}
+$('savePreset').onclick=()=>{
+  const name=read('presetName').trim().slice(0,80);
+  if(!name){status('Enter a preset name first.');$('presetName').focus();return;}
+  const i=ws.presets.findIndex(p=>p.name===name);
+  if(i!==-1){status('That name is taken. Choose a new name or delete the previous preset.');return;}
+  if(ws.presets.length>=40){status('Preset collection is full. Remove a preset first.');return;}
+  ws.presets.unshift({name,take:takeOf(ws)});$('presetName').value='';renderPresets();saveNotice('Preset saved.');
+};
+function backup(){const w=copyData(ws);w.queue=w.queue.map(({notes,...shot})=>shot);return {schema:'refract-session-v4',workspace:w};}
+function readBackup(raw){
+  if(raw?.schema==='refract-session-v4'&&record(raw.workspace)){
+    const w=cleanWorkspace(raw.workspace);
+    for(const q of w.queue)q.notes='';
+    return w;
+  }
+  if(raw?.schema==='refraction-v3'&&record(raw.state)){
+    const legacy=record(raw.presets)?Object.entries(raw.presets).slice(0,40).filter(([,v])=>record(v)).map(([name,creative])=>({name,take:{creative}})):[];
+    return cleanWorkspace({creative:raw.state,presets:legacy});
+  }
+  throw new Error('Use a REFRACT Session Studio or REFRACT v3 JSON backup.');
+}
+$('exportJson').onclick=()=>download('refract-session-backup.json',JSON.stringify(backup(),null,2),'application/json');
+$('importJson').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  pending=null;$('applyImport').hidden=true;
+  try{if(f.size>5*1024*1024)throw new Error('Backup exceeds 5 MB.');pending=readBackup(JSON.parse(await f.text()));$('applyImport').hidden=false;status('Backup read. Apply it to replace the current creative workspace.');}
+  catch(error){status('Import not applied. '+error.message);}
+  finally{e.target.value='';}
+};
+$('applyImport').onclick=()=>{
+  if(!pending||!confirm('Replace current creative settings, storyboard, queue and presets with this backup?'))return;
+  ws=pending;pending=null;$('applyImport').hidden=true;previews=[];undo=null;render();saveNotice('Backup applied.');
+};
+$('reset').onclick=()=>{
+  if(!confirm('Reset creative settings, storyboard and queue? Presets and private session code are kept.'))return;
+  ws=cleanWorkspace({presets:ws.presets});previews=[];undo=null;pending=null;$('applyImport').hidden=true;render();saveNotice('Workspace reset.');switchTab('compose',true);
+};
+for(const id of creativeIds){
+  const x=$(id);
+  if(x.tagName==='TEXTAREA')x.maxLength=3000;
+  x.addEventListener('input',()=>{
+    ws.creative[id]=read(id);
+    if(undo&&own(undo,id))undo=null;
+    if(['target','medium','poseLock','layout'].includes(id))undo=null;
+    if(previews.length)invalidate('Setup changed. Preview again.');else renderVariations();
+    renderOutput();
+    if(['layout','ratio','target','medium','poseLock'].includes(id))renderLayout();
+    if(!persist())status('Storage unavailable. Download a backup to keep your edits.');
+  });
+}
+for(const id of ['project','client','profile']){
+  if($(id).tagName==='INPUT')$(id).maxLength=80;
+  $(id).addEventListener('input',()=>{if(!persist())status('Browser storage is unavailable.');});
+}
+for(const label of document.querySelectorAll('.field>label:not([for])')){const control=label.parentElement.querySelector('select,input,textarea');if(control?.id)label.htmlFor=control.id;}
+$('negative').setAttribute('aria-label','Negative or avoid list');
+$('presetName').setAttribute('aria-label','Preset name');
+function addPreview(card,label,text,open=false){
+  const d=el('details');d.open=open;
+  const p=el('pre',text,'output');p.tabIndex=0;
+  d.append(el('summary',label),p);card.append(d);
+}
+function frameworkCard(title,kicker){
+  const card=el('article',undefined,'framework-card');
+  card.append(el('div',kicker,'eyebrow'),el('h3',title));return card;
+}
+function frameworkActions(card,...buttons){const row=el('div',undefined,'row actions');row.append(...buttons);card.append(row);}
+function updateFromFramework(patch,message){
+  const pinProtected=new Set(ws.pins);
+  if(pinProtected.has('movement')&&!ws.creative.choreography)pinProtected.add('choreography');
+  if(ws.activeBeat>=0)pinProtected.add('shotScale');
+  if((patch.target||outputKind(ws.creative))==='image'&&ws.creative.poseLock)
+    for(const field of poseAxes)pinProtected.add(field);
+  const skipped=Object.keys(patch).filter(k=>pinProtected.has(k)&&patch[k]!==ws.creative[k]);
+  for(const k of Object.keys(patch))if(!pinProtected.has(k))ws.creative[k]=patch[k];
+  previews=[];undo=null;render();saveNotice(message+(skipped.length?' Kept: '+skipped.map(k=>axes[k]||k).join(', ')+'.':''));
+  switchTab('compose',true);
+}
+function setFrameworkMode(mode){updateFromFramework({medium:mode,target:mode},(mode==='video'?'Video':'Image')+' builder opened.');}
+function fullRecipe(recipe){
+  return normalize({...recipe.fields,archetype:recipe.look,medium:recipe.mode,target:recipe.mode,detail:'full',layout:'single',poseLock:false});
+}
+function adaptRecipe(recipe){
+  const fields=fullRecipe(recipe);
+  const usable=Object.fromEntries(Object.keys(recipe.fields).filter(k=>k!=='wardrobe'&&k!=='ratio').map(k=>[k,fields[k]]));
+  updateFromFramework({...usable,archetype:recipe.look,medium:recipe.mode,target:recipe.mode,accent:usable.accent||'',choreography:usable.choreography||'',intent:usable.intent||recipe.use,notes:usable.notes||''},recipe.name+' adapted. Your reference, wardrobe, ratio and shot plan were kept.');
+}
+function renderRecipes(){
+  const filter=read('recipeFilter'), host=$('recipeCards');host.replaceChildren();
+  for(const r of recipes){
+    if(filter!=='all'&&r.mode!==filter)continue;
+    const d=fullRecipe(r),text=compile(d,{panels:defaultPanels}).prompt;
+    const card=frameworkCard(r.name,r.mode==='video'?'VIDEO · '+d.duration:'IMAGE · '+d.ratio);
+    card.append(el('p',r.use));
+    addPreview(card,'Read complete prompt',text);
+    frameworkActions(card,button('Copy complete prompt',()=>copy(text)),button('Adapt in builder',()=>adaptRecipe(r)));
+    host.append(card);
+  }
+}
+function renderFramework(){
+  $('guidePresets').onclick=()=>switchTab('recipes',true);
+  $('guideAtlas').onclick=()=>switchTab('atlas',true);
+  $('guideMoves').onclick=()=>switchTab('moves',true);
+  $('guideBuild').onclick=()=>switchTab('compose',true);
+  for(const [mode,text] of Object.entries(masterPrompts)){
+    const card=frameworkCard(mode==='video'?'Universal video master':'Universal image master',mode==='video'?'02 · CONTINUITY AND CHOREOGRAPHY':'01 · SINGLE FRAME');
+    addPreview(card,'Read template',text,true);
+    frameworkActions(card,button('Copy '+mode+' master',()=>copy(text)),button('Open '+mode+' builder',()=>setFrameworkMode(mode)));
+    $('masterCards').append(card);
+  }
+  for(const [id,look] of Object.entries(archetypes)){
+    const card=frameworkCard(look.title,look.tag);
+    card.append(el('p',look.look),el('p','Best for '+look.best.charAt(0).toLowerCase()+look.best.slice(1),'mini'),el('p',look.variants,'mini'));
+    frameworkActions(card,button('Copy look',()=>copy(look.look)),button('Apply look',()=>updateFromFramework({archetype:id},'Look selection processed.')));
+    $('atlasCards').append(card);
+  }
+  for(const [id,recipe] of Object.entries(movementRecipes)){
+    if(!id)continue;
+    const card=frameworkCard(recipe.title,recipe.best);
+    card.append(el('p',recipe.text));
+    frameworkActions(card,button('Copy movement',()=>copy(recipe.text)),button('Use in video builder',()=>updateFromFramework({medium:'video',target:'video',choreography:id},'Video builder opened.')));
+    $('movementCards').append(card);
+  }
+  $('recipeFilter').addEventListener('input',renderRecipes);
+  renderRecipes();
+}
+renderFramework();render();switchTab('guide');
+</script></body></html>
