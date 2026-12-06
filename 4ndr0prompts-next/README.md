@@ -1,6 +1,6 @@
 # 4ndr0prompts — Unified Composition Workbench
 
-**Status:** T2 candidate · round-3 convergence pending; not T3-certified  
+**Status:** T2 CERTIFIED · 13/13 mandatory criteria VERIFIED; not T3-certified  
 **Design system:** 3lectric 6lass v1.0  
 **Engineering governance:** @4ndr0neering v8.3.0  
 **Data bundle:** `data/canonical-bundle.json` · `cyanlens-v4`
@@ -56,7 +56,7 @@ Source and record inventories are in `reports/`. In particular, `canonical-data-
 
 The primary workspace store is IndexedDB (`4ndr0prompts_workspace`, object store `documents`) with a namespaced localStorage fallback (`4ndr0prompts.workspace.*`). The migration scanner looks for known historical localStorage and IndexedDB stores. It does not overwrite the source store during discovery. Recognized and unrecognized payloads are staged with source provenance; unknown fields remain in the raw migration record. Portable workspace packages can be exported and re-imported without access to the originating browser profile.
 
-Cross-tab notifications use `BroadcastChannel`. A clean tab may load a newer valid revision. When the local workspace is dirty, a remote revision raises a conflict and does not overwrite local edits. **This is conflict-aware synchronization, not a CRDT replacement.** The old CRDT behavior remains a documented unresolved compatibility item.
+Cross-tab notifications use `BroadcastChannel` and Lamport ordering. Mutable workspace snapshots use deterministic last-writer-wins ordering; stable-ID unions preserve saved compositions, profiles, legacy saves, remix history, favorites, campaigns, shots and composites. A dirty local workspace raises an explicit conflict instead of being overwritten. **This is not a general multi-master CRDT:** concurrent edits to the same mutable object are surfaced as conflicts rather than field-merged.
 
 ## Architecture
 
@@ -94,7 +94,7 @@ Browser testing has two distinct paths. `tests/browser_smoke.py` attempts normal
 
 `tools/benchmark.mjs` invokes the supplied @4ndr0neering v8.3 performance controller using a paired, deterministic workload. The legacy side uses a linear catalog scan; the candidate side uses the trigrams/kind index. The v2 sustained-search profile executes 16 passes over ten representative catalog queries before the same compilation and seeded variation operations; both modes must produce identical workload fingerprints. The measurement is host/workload-specific; it is not a universal performance guarantee.
 
-The active immutable T2 acceptance contract is revision 1.1 at `contracts/acceptance-contract.json`; the byte-identical original 1.0 contract is retained at `contracts/acceptance-contract-v1.0.json`. The active hash is pinned in `.4ndr0/round-3/convergence-ledger.json`; the earlier round-1 and round-2 ledgers and their failed/noisy attempts remain preserved as historical evidence. A new acceptance baseline gets a new versioned ledger; prior ledgers are never reset. Unverified or blocked gates cannot be promoted to verified. The full supplied engineering skill, including scripts, references, schemas and tests, is preserved under `governance/4ndr0neering-v8.3.0/`.
+The active immutable T2 acceptance contract is revision 1.1 at `contracts/acceptance-contract.json`; the original 1.0 contract is retained at `contracts/acceptance-contract-v1.0.json`. Its hash is pinned in `.4ndr0/round-3/convergence-ledger.json`; earlier round ledgers and failed/noisy attempts remain preserved as historical evidence. The final round-3 state is `CERTIFIED` with 13/13 mandatory criteria verified. The package verifier checks the event sequence, event hashes, evidence-file hashes and reconstructed states against the current extraction root, so the app archive remains verifiable after relocation. The separate repository-root GUP ledger is supplied in the governance audit bundle. A new acceptance baseline gets a new versioned ledger; prior ledgers are never reset. Unverified or blocked gates cannot be promoted to verified. The full supplied engineering skill, including scripts, references, schemas and tests, is preserved under `governance/4ndr0neering-v8.3.0/`.
 
 ## Acceptance status
 
@@ -111,7 +111,8 @@ The final paired performance run used 25 samples of the sustained-search v2 work
 5. The legacy storage scanner can enumerate only stores in the browser profile where the new application runs. Historical user data not present in that browser profile cannot be reconstructed from source code; old formats and their provenance remain in the repository and audit package.
 6. Function-bearing/dynamic source registries remain source-native and discoverable. They are not converted into fictitious static records or executable behavior.
 7. The functional traceability inventory is intentionally broader than the behavior-level test set. `STATIC_INVENTORY_ONLY` and `DOMAIN_TESTED_NOT_ONE_TO_ONE` rows are not proof of one-to-one behavioral equivalence. Review `reports/functional-traceability.csv` before asserting complete function parity.
-8. The present work targets the T2 acceptance scope. T3 release gates and a general CERTIFIED claim require their own evidence and have not been inferred from the T2 candidate tests.
+8. The original 12.7 verification harness passes its static, wiring and superset gates. Its JSDOM runtime/persistence gate remains UNVERIFIED because `jsdom` is absent from the supplied ZIP and no dependency manifest/package installation is available in this offline authoring environment. The new app has its own passing Node and embedded-Chromium runtime tests; these do not substitute for the missing legacy JSDOM run.
+9. The present work targets the T2 acceptance scope. T3 release gates and a general T3 CERTIFIED claim require their own evidence and have not been inferred from the T2 tests.
 
 ## Source snapshot
 
