@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": {
+    "root_metal_900": true,
+    "deep_recess": true,
+    "panel_metal": true,
+    "inactive_groove": true,
+    "cyan_emitter": true,
+    "destructive_red": true,
+    "chamfered_geometry": true,
+    "flush_recessed_panels": true,
+    "keyboard_focus": true,
+    "reduced_motion": true,
+    "wide_desktop_breakpoint": true,
+    "desktop_tablet_breakpoint": true,
+    "mobile_breakpoint": true,
+    "semantic_navigation": true,
+    "accessible_live_region": true,
+    "no_remote_font_or_asset_dependency": true,
+    "no_large_pill_geometry": true,
+    "no_full_surface_cyan_fill": true,
+    "all_primary_buttons_have_actions": true
+  },
+  "failures": []
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "framework": "@4ndr0neering v8.3.0 / bundled v8.2 protocol compatibility tests",
+  "test_groups": [
+    {
+      "label": "skill archive manifest verification",
+      "status": "PASS",
+      "verified_files": 31,
+      "command": "python3 governance/4ndr0neering-v8.3.0/scripts/4ndr0_skill_verify.py governance/4ndr0neering-v8.3.0"
+    },
+    {
+      "label": "v8.2 performance protocol",
+      "status": "PASS",
+      "tests": 11,
+      "command": "python3 -m unittest test_4ndr0_v82.PerformanceProtocolTests"
+    },
+    {
+      "label": "v8.2 convergence protocol",
+      "status": "PASS",
+      "tests": 15,
+      "command": "python3 -m unittest test_4ndr0_v82.ConvergenceProtocolTests"
+    },
+    {
+      "label": "v8.3 decision boundaries",
+      "status": "PASS",
+      "tests": 9,
+      "command": "python3 -m unittest test_4ndr0_v83_decision"
+    },
+    {
+      "label": "v8.3 adversarial kit/report suite",
+      "status": "PASS",
+      "tests": 4,
+      "command": "python3 -m unittest test_4ndr0_suite"
+    },
+    {
+      "label": "v8.2 validator integration",
+      "status": "PASS",
+      "tests": 1,
+      "command": "python3 -m unittest test_validator_v82_integration"
+    }
+  ],
+  "verified_test_count": 40,
+  "notes": [
+    "v8.2 tests were run by separate test classes: all 11 performance and all 15 convergence cases passed.",
+    "A monolithic invocation experienced intermittent timeout behavior; a subsequent complete class-level run passed.",
+    "These are framework protocol tests and package-integrity checks, not application functional parity tests."
+  ]
+}

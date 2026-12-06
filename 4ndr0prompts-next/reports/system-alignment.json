@@ -79,6 +79,22 @@
       "declaration_evidence": "reports/architecture.puml:Presentation",
       "provider_evidence": "styles/threeglass.css:threeglass",
       "consumer_evidence": "index.html:threeglass.css"
+    },
+    {
+      "id": "sync-to-app",
+      "provider": "src/sync.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Lamport sync / set union",
+      "provider_evidence": "src/sync.mjs:mergeWorkspaceSnapshot",
+      "consumer_evidence": "src/app.mjs:mergeWorkspaceSnapshot"
+    },
+    {
+      "id": "hdl-ast-to-app",
+      "provider": "src/hdl.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:HDL AST navigator / formatter",
+      "provider_evidence": "src/hdl.mjs:parseHdlAst",
+      "consumer_evidence": "src/app.mjs:parseHdlAst"
     }
   ],
   "observations": [
@@ -141,6 +157,18 @@
       "provider": "styles/threeglass.css",
       "consumer": "index.html",
       "observation_evidence": "index.html:threeglass.css"
+    },
+    {
+      "id": "sync-to-app",
+      "provider": "src/sync.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:mergeWorkspaceSnapshot"
+    },
+    {
+      "id": "hdl-ast-to-app",
+      "provider": "src/hdl.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:parseHdlAst"
     }
   ]
 }

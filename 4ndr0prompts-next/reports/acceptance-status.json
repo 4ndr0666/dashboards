@@ -1,0 +1,58 @@
+{
+  "project": "4ndr0prompts",
+  "acceptance_tier": "T2",
+  "status": "CERTIFIED",
+  "release_eligible": true,
+  "mandatory_total": 13,
+  "mandatory_verified": 13,
+  "contract_revision": "1.1",
+  "contract_sha256": "6c2af748fee2acb522f98e1e8d1e9c404f261c3bae88b37eb91ffdb7ae8c8164",
+  "ledger_path": ".4ndr0/round-3/convergence-ledger.json",
+  "ledger_event_chain": "VALID",
+  "criterion_states": {
+    "application_runtime_and_browser_interaction": "VERIFIED",
+    "campaign_queue_and_composite_preservation": "VERIFIED",
+    "canonical_bundle_provenance": "VERIFIED",
+    "canonical_catalog_and_preset_integrity": "VERIFIED",
+    "canonical_hdl_v8_schema_conformance": "VERIFIED",
+    "composition_output_parity": "VERIFIED",
+    "deterministic_constraint_aware_variation": "VERIFIED",
+    "evidence_derived_traceability_and_delivery": "VERIFIED",
+    "lossless_legacy_migration": "VERIFIED",
+    "portable_persistence_and_recovery": "VERIFIED",
+    "preset_profile_inheritance_and_metadata": "VERIFIED",
+    "threeglass_visual_and_accessibility_conformance": "VERIFIED",
+    "workload_specific_performance_evidence": "VERIFIED"
+  },
+  "evidence_summary": {
+    "unit_tests": "41/41 PASS",
+    "data_schema": "PASS; 1,467 catalog records, 335 presets, 3,350 resolved preset references",
+    "threeglass": "19/19 PASS",
+    "browser": "Chromium embedded-module flow PASS; 10 interaction checkpoints; 0 page errors",
+    "normal_origin_browser": "BLOCKED_BY_HOST_POLICY",
+    "performance": {
+      "status": "VERIFIED",
+      "samples": 25,
+      "baseline_median_ms": 515.820671,
+      "candidate_median_ms": 515.343942,
+      "median_ratio": 0.9990757853905394,
+      "paired_geomean_ratio": 0.9528907901229112,
+      "paired_bootstrap_ci95": [
+        0.9178722117333867,
+        0.9899936594031999
+      ]
+    },
+    "alignment": "VERIFIED; zero declared/observed edge defects",
+    "engineering_framework": "40 protocol tests PASS; 31-file framework manifest VERIFIED"
+  },
+  "claim_boundary": "T2 acceptance contract certified. This is not T3 certification and does not assert one-to-one behavioral parity for every statically inventoried historical function. Normal-origin browser testing, production-origin IndexedDB/BroadcastChannel/Worker E2E, full historical lexer diagnostic parity, and unavailable browser-profile user data remain unverified or environment-limited.",
+  "known_limitations": [
+    "The host blocks normal localhost and file-origin Chromium navigation with ERR_BLOCKED_BY_ADMINISTRATOR; embedded Chromium tests load the production modules, CSS and canonical data through about:blank adapters.",
+    "Production-origin IndexedDB, BroadcastChannel and variation-worker lifecycle remain unverified end-to-end.",
+    "Synchronization is Lamport-ordered last-writer-wins for mutable workspace snapshots plus stable-ID unions for selected saved artifacts; same-object concurrent edits are surfaced as conflicts rather than merged using a general multi-master CRDT.",
+    "The complete historical lexer diagnostic parity and every editor micro-interaction have not been proven one-to-one.",
+    "Source-level functional traceability includes inventory-only and domain-tested-not-one-to-one rows; these are not equivalent to full behavioral regression proof.",
+    "The legacy browser storage scan can only access the browser profile in which the application runs; absent user data cannot be reconstructed from source."
+  ],
+  "ledger_events_at_status_snapshot": 14
+}

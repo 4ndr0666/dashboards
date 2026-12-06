@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "command": "node --test tests/*.test.mjs",
+  "node_test_suites": 9,
+  "tests": 41,
+  "passed": 41,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "areas": [
+    "canonical data indexing and exact record resolution",
+    "HDL v8 schema compilation and tagged/JSON parsing",
+    "HDL AST source spans, cursor navigation, format and prune",
+    "composition output formats",
+    "preset metadata and profile inheritance",
+    "migration and portable persistence",
+    "campaign shots, frozen queue and six REFRACT layouts",
+    "Lamport workspace synchronization and stable-ID unions",
+    "seeded, constrained, non-mutating variation"
+  ],
+  "evidence_basis": "direct terminal output from the final complete Node test run"
+}

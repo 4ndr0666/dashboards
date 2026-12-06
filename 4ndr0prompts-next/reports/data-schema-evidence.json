@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "schema": "cyanlens-v4",
+  "catalog_count": 1467,
+  "catalog_counts": {
+    "setting": 217,
+    "lighting": 380,
+    "gear": 83,
+    "palette": 71,
+    "camera": 54,
+    "direction": 295,
+    "composition": 89,
+    "finish": 149,
+    "shotScale": 21,
+    "material": 108
+  },
+  "preset_count": 335,
+  "resolved_preset_parts": 3350,
+  "counts": {
+    "modifiers": 5,
+    "snippets": 9,
+    "tags": 29,
+    "collections": 6,
+    "optics_domains": 10,
+    "enriched_domains": 28,
+    "flat_indices": 25,
+    "global_promptlib_pools": 34,
+    "arc_completions": 43,
+    "arc_layout_presets": 21,
+    "refract_archetypes": 6,
+    "refract_recipes": 10,
+    "refract_layouts": 6,
+    "legacy_structured_registries": 32,
+    "dynamic_source_registries": 12
+  },
+  "canonical_hdl_blocks": [
+    "!INIT_MEM_LOCK",
+    "!EXEC_PHOTOMETRY",
+    "!EXEC_ENVIRONMENT",
+    "!EXEC_BIO_DERMAL_MAPPING",
+    "!EXEC_MATERIAL_PHYSICS",
+    "!EXEC_COMPOSITION_MATRIX",
+    "!INIT_VALIDATION"
+  ],
+  "schema_default_errors": 0,
+  "schema_reference_errors": 0,
+  "legacy_collection_groups": {
+    "col_mvpz6fn5kgjuo8": 153,
+    "col_mvgdu7kkpd28gb": 55,
+    "col_mviwix7l073nq5": 34,
+    "col_mvgdtz6hpk0y3y": 49,
+    "col_mufa1xujdteflw": 44
+  },
+  "bundle_bytes": 4055438,
+  "bundle_sha256": "343744ab5115b27d3e6176b24e6ec8501027947a8016c4cd0fdd8ee9308a5a07"
+}

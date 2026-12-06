@@ -25,7 +25,9 @@ package "Domain model" {
   [CanonicalStore\nsrc/store.mjs]
   [Workspace + profile model\nsrc/model.mjs]
   [PromptCompiler + HDL schema\nsrc/hdl.mjs]
+  [HDL AST navigator / formatter]
   [VariationEngine + history\nsrc/variation.mjs]
+  [Lamport sync / set union\nsrc/sync.mjs]
   [Campaign / shot / composite\nsrc/production.mjs]
   [Migration adapters\nsrc/migration.mjs]
   [Persistence adapter\nsrc/persistence.mjs]
@@ -44,18 +46,22 @@ queue "Worker instance\nvariation-worker.mjs" as Worker
 [App controller] --> [CanonicalStore]
 [App controller] --> [Workspace + profile model]
 [App controller] --> [PromptCompiler + HDL schema]
+[App controller] --> [HDL AST navigator / formatter]
 [App controller] --> [VariationEngine + history]
+[App controller] --> [Lamport sync / set union]
 [App controller] --> [Campaign / shot / composite]
 [App controller] --> [Migration adapters]
 [App controller] --> [Persistence adapter]
 [CanonicalStore] --> Data
 [Workspace + profile model] --> [CanonicalStore]
 [PromptCompiler + HDL schema] --> [CanonicalStore]
+[HDL AST navigator / formatter] --> [PromptCompiler + HDL schema]
 [VariationEngine + history] --> [CanonicalStore]
 [Campaign / shot / composite] --> [CanonicalStore]
 [Migration adapters] --> Legacy : read-only discovery / import
 [Migration adapters] --> [Workspace + profile model]
 [Persistence adapter] --> Workspace
+[Lamport sync / set union] --> Workspace : remote snapshot + mergeable sets
 [App controller] --> Worker : initialize once / candidate request
 Worker --> [VariationEngine + history]
 [App controller] --> [Deterministic utilities]
@@ -104,6 +110,10 @@ if (HDL output selected?) then (yes)
   :Validate all seven blocks and nested requirements;
   if (Validation passed?) then (yes)
     :Serialize canonical HDL JSON or tagged text;
+    :Parse source-spanned block / parameter AST;
+    :Navigate AST spans and expose cursor telemetry;
+    :Format strict JSON or prune optional empty fields;
+    :Revalidate canonical schema after transformations;
   else (no)
     :Keep output invalid and report diagnostics;
   endif
@@ -136,9 +146,17 @@ endif
 :Persist workspace transactionally;
 :Signal revision through BroadcastChannel;
 if (Remote revision arrives while local dirty?) then (yes)
-  :Raise conflict; preserve local edits; do not auto-merge;
+  :Raise explicit conflict; preserve local edits;
 else (no)
-  :Load newer valid revision if local state clean;
+  :Compare Lamport clock and actor ID;
+  :Apply newer remote snapshot for mutable project / draft state;
+  :Union saved artifacts, favorites, campaigns, shots and composites by stable ID;
+  :Remote same-ID entries win; frozen snapshots remain immutable;
+  if (Local-only set members were retained?) then (yes)
+    :Persist merged snapshot and announce the new Lamport revision;
+  else (no)
+    :Adopt remote snapshot without rebroadcast loop;
+  endif
 endif
 :Export portable workspace / HDL / campaign package;
 :Re-import validates version, checksum and source provenance;
@@ -203,4 +221,37 @@ base workspace -> parent values -> child values
 -> inherited locks constrain mutations.
 No parent relation is inferred from legacyCollectionId.
 end note
+@enduml
+
+@startuml 4ndr0prompts-sync-merge
+!theme plain
+skinparam shadowing false
+skinparam backgroundColor #0D1419
+skinparam activityBackgroundColor #111A20
+skinparam activityBorderColor #26343B
+skinparam activityFontColor #C7D1D5
+skinparam ArrowColor #15FFFF
+start
+:Receive workspace-saved BroadcastChannel message;
+:Reject wrong workspace and self-origin messages;
+:Compare Lamport clock, then actor ID;
+if (Incoming stamp is newer?) then (yes)
+  if (Local workspace clean and persisted?) then (yes)
+    :Load and validate remote snapshot;
+    :Remote snapshot wins for mutable project / composition / output state;
+    :Union saved compositions, profiles, legacy saves, remix history and favorites;
+    :Union campaigns, shots and composites by stable ID;
+    :Remote same-ID value wins; immutable frozen snapshot preserved;
+    if (Local-only members were added?) then (yes)
+      :Persist merged workspace and emit one higher Lamport stamp;
+    else (no)
+      :Adopt remote without echo broadcast;
+    endif
+  else (no)
+    :Preserve local workspace and raise sync conflict;
+  endif
+else (no)
+  :Ignore stale or duplicate update;
+endif
+stop
 @enduml

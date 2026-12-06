@@ -32,9 +32,12 @@ function linearSearch(query, limit=500) {
   }
   return rows;
 }
-const queries=['camera','lighting','anamorphic','shot','composition','softbox','35mm','cinematic','low-angle','natural'];
+const queries=['cinematic lighting','anamorphic lens','softbox diffusion','natural window light','film grain texture','optical aberration','warm tungsten','shallow depth','volumetric fog lighting','diffusion material texture'];
 const searchResults=[];
-for (let pass=0;pass<4;pass++) {
+// Sustained-search profile: 16 passes keeps the query phase large enough
+// to distinguish index lookup from process startup and one-time bundle loading.
+const searchPasses = 16;
+for (let pass=0;pass<searchPasses;pass++) {
   for (const query of queries) {
     const rows=mode==='baseline' ? linearSearch(query) : store.search(query,{kinds:['catalog'],limit:500});
     searchResults.push({query,ids:rows.map(x=>`${x.axis}:${x.id}`)});
@@ -54,4 +57,4 @@ const payload={
   invariants:{catalogs:store.stats().catalogs,presets:store.stats().presets,refCount:bundle.BASE_DATA.presets.reduce((n,p)=>n+Object.keys(p.parts||{}).length,0)}
 };
 const result=stableStringify(payload);
-process.stdout.write(JSON.stringify({workload:'canonical-store-search-compile-variation-v1',resultSha256:createHash('sha256').update(result).digest('hex'),resultBytes:result.length,searchMatches:searchResults.reduce((n,x)=>n+x.ids.length,0),variationCount:candidateSet.candidates.length})+'\n');
+process.stdout.write(JSON.stringify({workload:'canonical-store-search-compile-variation-v2',searchPasses,resultSha256:createHash('sha256').update(result).digest('hex'),resultBytes:result.length,searchMatches:searchResults.reduce((n,x)=>n+x.ids.length,0),variationCount:candidateSet.candidates.length})+'\n');

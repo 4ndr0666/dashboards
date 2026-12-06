@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CanonicalStore } from '../src/store.mjs';
 import { createWorkspace, setSelection, setProjectInvariant } from '../src/model.mjs';
-import { PromptCompiler, assertHdlV8, parseHdlText, serializeHdlV8 } from '../src/hdl.mjs';
+import { PromptCompiler, assertHdlV8, parseHdlText, serializeHdlV8, parseHdlAst, cursorAtHdlAst, pruneHdlDocument, formatHdlJson } from '../src/hdl.mjs';
 const bundle = JSON.parse(fs.readFileSync(new URL('../data/canonical-bundle.json', import.meta.url), 'utf8'));
 const store = new CanonicalStore(bundle);
 const compiler = new PromptCompiler(store);
@@ -59,4 +59,27 @@ test('tagged HDL serialization and parse preserve source document values', () =>
   const hdl = compiler.buildHdlV8(w);
   const serialized = serializeHdlV8(hdl, store);
   assert.deepEqual(parseHdlText(serialized).document, hdl);
+});
+
+
+test('HDL AST preserves block and parameter source spans for cursor navigation', () => {
+  const w = workspace();
+  const source = serializeHdlV8(compiler.buildHdlV8(w), store);
+  const ast = parseHdlAst(source);
+  assert.equal(ast.type, 'Document');
+  assert.equal(ast.blocks.length, 7);
+  assert.ok(ast.tokens.length > 7);
+  const target = ast.blocks[0].parameters[0];
+  assert.ok(target.startOffset >= ast.blocks[0].startOffset);
+  const cursor = cursorAtHdlAst(ast, target.startOffset + 1);
+  assert.equal(cursor.block, ast.blocks[0].name);
+  assert.equal(cursor.tokenCount, ast.tokens.length);
+});
+
+test('HDL AST strict JSON format and prune operations preserve canonical validation', () => {
+  const hdl = compiler.buildHdlV8(workspace());
+  const formatted = formatHdlJson(hdl);
+  assert.deepEqual(JSON.parse(formatted), hdl);
+  const pruned = pruneHdlDocument(hdl);
+  assert.doesNotThrow(() => assertHdlV8(pruned, store));
 });

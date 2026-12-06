@@ -1,0 +1,10 @@
+{
+  "claim_boundary": "Checkpoint/handoff is not task completion. Approval is not inferred; required criteria cannot be waived by this controller.",
+  "mandatory_total": 13,
+  "mandatory_verified": 13,
+  "next_action": "DELIVER_CERTIFIED_RELEASE",
+  "optional_outstanding": [],
+  "outstanding": [],
+  "release_eligible": true,
+  "status": "CERTIFIED"
+}

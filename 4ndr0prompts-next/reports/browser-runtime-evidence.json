@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "label": "node-service-runtime",
+      "command": [
+        "node",
+        "--test",
+        "tests/runtime.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: application service runtime initializes from local canonical bundle and completes core user workflows\nok 1 - application service runtime initializes from local canonical bundle and completes core user workflows\n  ---\n  duration_ms: 15.759777\n  type: 'test'\n  ...\n# Subtest: runtime composes the restored HDL AST and Lamport synchronization services\nok 2 - runtime composes the restored HDL AST and Lamport synchronization services\n  ---\n  duration_ms: 6.468363\n  type: 'test'\n  ...\n# Subtest: browser markup contains a wired control surface, all views and required keyboard semantics\nok 3 - browser markup contains a wired control surface, all views and required keyboard semantics\n  ---\n  duration_ms: 1.507615\n  type: 'test'\n  ...\n# Subtest: every statically advertised action has an application dispatcher case\nok 4 - every statically advertised action has an application dispatcher case\n  ---\n  duration_ms: 0.904632\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 866.016061\n",
+      "stderr": ""
+    },
+    {
+      "label": "chromium-interaction-runtime",
+      "command": [
+        "/opt/pyvenv/bin/python3",
+        "-B",
+        "tests/browser_embedded_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"browser\": \"Chromium\",\n  \"mode\": \"embedded ES modules on about:blank; canonical bundle injected through fetch adapter\",\n  \"events\": [\n    \"initialize-from-actual-canonical-bundle\",\n    \"canonical-hdl-ast-navigation-format-and-validation\",\n    \"project-edit-and-live-compile\",\n    \"live-search-and-exact-record-inspection\",\n    \"seeded-variation-preview-is-nonmutating\",\n    \"candidate-application\",\n    \"campaign-shot-freeze-and-six-panel-composite\",\n    \"vault-save-and-canonical-inventory\",\n    \"keyboard-focus-traversal\",\n    \"mobile-layout-no-horizontal-overflow\"\n  ],\n  \"storage_status\": \"SAVED \\u00b7 LOCALSTORAGE\",\n  \"page_errors\": [],\n  \"module_count\": 10,\n  \"data_module_bytes\": 911648\n}\n",
+      "stderr": ""
+    }
+  ]
+}

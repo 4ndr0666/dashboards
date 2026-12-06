@@ -46,3 +46,12 @@ test('trigram search preserves legacy substring AND semantics and corpus orderin
   const naiveShort = store.searchCorpus.filter(item=>item.kind==='catalog' && item.searchText.includes('cam')).slice(0,500).map(item=>item.id);
   assert.deepEqual(short,naiveShort);
 });
+
+
+test('search result references resolve to the exact canonical record independent of subsequent query changes', () => {
+  const first = store.search('camera', { limit:120 })[0];
+  assert.ok(first);
+  const resolved = store.getSearchEntry({ kind:first.kind, id:first.id, axis:first.axis || null });
+  assert.strictEqual(resolved, first);
+  assert.equal(store.getSearchEntry({ kind:'catalog', id:'missing-record', axis:'camera' }), null);
+});

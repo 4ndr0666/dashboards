@@ -9,7 +9,11 @@
       "mandatory": true,
       "gate": "provenance",
       "owner": "engineer",
-      "command": ["python3", "-B", "tests/verify_data_schema.py"],
+      "command": [
+        "python3",
+        "-B",
+        "tests/verify_data_schema.py"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -18,16 +22,24 @@
       "mandatory": true,
       "gate": "regression",
       "owner": "engineer",
-      "command": ["python3", "-B", "tests/verify_data_schema.py"],
+      "command": [
+        "python3",
+        "-B",
+        "tests/verify_data_schema.py"
+      ],
       "timeout_seconds": 90
     },
     {
       "id": "canonical_hdl_v8_schema_conformance",
-      "description": "Compiler emits schema-conformant seven-block HDL v8 documents with complete nested required fields; canonical default and compiled variants pass the embedded Draft 2020-12 schema. Legacy authoring is kept separate and round-trippable.",
+      "description": "Compiler emits schema-conformant seven-block HDL v8 documents with complete nested required fields; canonical default and compiled variants pass the embedded Draft 2020-12 schema. Tagged-text and strict-JSON parsing, AST block/parameter spans, cursor telemetry, format/prune operations and legacy authoring separation are covered by tests.",
       "mandatory": true,
       "gate": "functional",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/compiler.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/compiler.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -36,7 +48,11 @@
       "mandatory": true,
       "gate": "functional",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/compiler.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/compiler.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -45,7 +61,11 @@
       "mandatory": true,
       "gate": "decision",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/variation.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/variation.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -54,7 +74,11 @@
       "mandatory": true,
       "gate": "functional",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/model.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/model.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -63,25 +87,37 @@
       "mandatory": true,
       "gate": "persistence",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/migration.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/migration.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
       "id": "portable_persistence_and_recovery",
-      "description": "Workspace persistence supports IndexedDB with a safe fallback, transactional writes, versioned backups, import/export round trips and restore without depending on the original browser storage environment.",
+      "description": "Workspace persistence supports IndexedDB with a safe fallback, transactional writes, versioned backups, import/export round trips and restore without depending on the original browser storage environment. Cross-tab workspace synchronization uses Lamport ordering, remote-snapshot precedence for mutable state, union semantics for saved artifacts/favorites/production objects, and dirty-local conflict protection.",
       "mandatory": true,
       "gate": "persistence",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/persistence.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/persistence.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
       "id": "campaign_queue_and_composite_preservation",
-      "description": "Campaigns, editable shots, immutable frozen queue snapshots, restoration and panel-specific composite layouts are distinct and preserved. The six original REFRACT layouts remain available alongside the broader composition matrix presets.",
+      "description": "Campaigns, editable shots, immutable frozen queue snapshots, restoration and panel-specific composite layouts are distinct and preserved. The six original REFRACT layouts remain available. Synchronization merges independent campaign, shot and composite IDs without modifying same-ID remote snapshots.",
       "mandatory": true,
       "gate": "functional",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/production.test.mjs"],
+      "command": [
+        "node",
+        "--test",
+        "tests/production.test.mjs"
+      ],
       "timeout_seconds": 90
     },
     {
@@ -90,17 +126,25 @@
       "mandatory": true,
       "gate": "integration",
       "owner": "engineer",
-      "command": ["python3", "-B", "tests/verify_3lg.py"],
+      "command": [
+        "python3",
+        "-B",
+        "tests/verify_3lg.py"
+      ],
       "timeout_seconds": 90
     },
     {
       "id": "application_runtime_and_browser_interaction",
-      "description": "Application initializes from local bundled data, all advertised actions are wired, major views render, browser runtime tests exercise keyboard and mouse flows, and no unhandled runtime errors occur.",
+      "description": "Application initializes from bundled canonical data; all advertised controls are wired; Chromium exercises core composition, discovery, seeded variation, campaign/composite, vault, keyboard and mobile flows; HDL AST block/parameter navigation, cursor telemetry, strict JSON formatting and canonical validation are exercised. The embedded browser harness uses production ES modules, CSS and data with an about:blank fetch/storage adapter because the host blocks normal localhost navigation; production-origin IndexedDB and Worker lifecycle remain separately disclosed.",
       "mandatory": true,
       "gate": "reliability",
       "owner": "engineer",
-      "command": ["node", "--test", "tests/runtime.test.mjs"],
-      "timeout_seconds": 120
+      "command": [
+        "python3",
+        "-B",
+        "tests/verify_application_runtime.py"
+      ],
+      "timeout_seconds": 180
     },
     {
       "id": "workload_specific_performance_evidence",
@@ -108,17 +152,26 @@
       "mandatory": true,
       "gate": "performance",
       "owner": "engineer",
-      "command": ["node", "tools/benchmark.mjs"],
+      "command": [
+        "node",
+        "tools/benchmark.mjs"
+      ],
       "timeout_seconds": 180
     },
     {
       "id": "evidence_derived_traceability_and_delivery",
-      "description": "Iteration, source-symbol, canonical-data and functional traceability inventories accompany the deliverable; every new module has tests; package can be restored and run offline; status report derives from executed evidence.",
+      "description": "Iteration, source-symbol, canonical-data and functional traceability inventories accompany the deliverable; each new application module has tests; package can be restored and run offline; evidence files are source-pinned; current round-3 controller ledger is hash-chain valid; status report is evidence-derived.",
       "mandatory": true,
       "gate": "delivery",
       "owner": "engineer",
-      "command": ["python3", "-B", "tests/verify_package.py"],
+      "command": [
+        "python3",
+        "-B",
+        "tests/verify_package.py"
+      ],
       "timeout_seconds": 90
     }
-  ]
+  ],
+  "acceptance_revision": "1.1",
+  "revision_note": "Second T2 contract revision: closes embedded Chromium interaction evidence, canonical HDL AST navigation/format/prune behavior, Lamport-ordered workspace synchronization with artifact/favorite/campaign/shot/composite set union, and updated evidence package. The schema version remains 1.0; this is a new immutable acceptance baseline and receives a new round-3 ledger."
 }

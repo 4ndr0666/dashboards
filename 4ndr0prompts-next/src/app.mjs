@@ -1,11 +1,12 @@
 import { CanonicalStore, loadCanonicalStore, AXIS_GROUPS } from './store.mjs';
 import { createWorkspace, effectiveWorkspace, setSelection, setOverride, setProjectInvariant, setLock, applyPreset, createChildProfile, switchProfile, resolveProfile, effectiveConfiguration, inheritedLock, isAxisLocked, validateWorkspace } from './model.mjs';
-import { PromptCompiler, assertHdlV8, parseHdlText } from './hdl.mjs';
+import { PromptCompiler, assertHdlV8, parseHdlText, parseHdlAst, pruneHdlDocument, formatHdlJson, cursorAtHdlAst } from './hdl.mjs';
 import { VariationEngine, HistoryStack } from './variation.mjs';
 import { createCampaign, createShot, editShot, reorderShot, freezeShot, thawToDraft, restoreFrozenShot, createComposite, editCompositePanel, freezeComposite, validateProduction } from './production.mjs';
 import { PersistenceAdapter, exportWorkspacePackage, importWorkspacePackage, scanLegacyBrowserStorage } from './persistence.mjs';
 import { migrateLegacyPayload } from './migration.mjs';
 import { clone, deepMerge, escapeHtml, compactError, stableStringify, fnv1a } from './util.mjs';
+import { mergeWorkspaceSnapshot, hasUnionMergeChanges, compareLamport, nextLamport } from './sync.mjs';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -18,6 +19,7 @@ let legacyStorage = [];
 let variationWorker = null, variationWorkerReady = null, variationRequestId = 0;
 const variationPending = new Map();
 let syncChannel = null, lastPersistedRevision = null;
+let lamportClock = Date.now();
 let activeEditSnapshot = null;
 let activeEditLabel = 'Edit';
 
@@ -111,25 +113,44 @@ function initializeLocalSync() {
     syncChannel.addEventListener('message', async event => {
       const message = event.data || {};
       if (message.type !== 'workspace-saved' || message.workspaceId !== workspace.id || message.source === tabInstanceId) return;
+      const incomingStamp = { clock:Number(message.clock) || 0, actor:String(message.source || '') };
+      const localStamp = { clock:lamportClock, actor:tabInstanceId };
+      if (compareLamport(incomingStamp, localStamp) <= 0) return;
+      lamportClock = nextLamport(lamportClock, incomingStamp.clock);
       try {
-        if (Number(message.revision) <= Number(workspace.revision)) return;
         if (lastPersistedRevision !== workspace.revision || activeEditSnapshot) {
           markStatus('SYNC CONFLICT · LOCAL EDITS PRESERVED', 'warn');
-          announce('Another tab saved a newer workspace. Local edits were not overwritten. Export or reload deliberately to reconcile.');
+          announce('Another tab saved a newer workspace. Local edits were preserved; export or reload deliberately to reconcile.');
           return;
         }
         const loaded = await persistence.load(workspace.id);
         const remote = loaded.workspace;
-        if (!remote || Number(remote.revision) <= Number(workspace.revision)) return;
+        if (!remote || Number(remote.revision) < Number(message.revision)) return;
         const validation = validateWorkspace(remote, store);
         if (!validation.valid) { markStatus('REMOTE WORKSPACE REJECTED', 'error'); return; }
-        workspace = remote; lastPersistedRevision = remote.revision; history.clear(); renderAll();
-        markStatus('SYNCHRONIZED · OTHER TAB');
-        announce('A newer workspace revision was synchronized from another tab.');
+        const unionChanged = hasUnionMergeChanges(workspace, remote);
+        const merged = unionChanged ? mergeWorkspaceSnapshot(workspace, remote) : clone(remote);
+        const mergedValidation = validateWorkspace(merged, store);
+        if (!mergedValidation.valid) { markStatus('SYNC MERGE REJECTED', 'error'); return; }
+        workspace = merged;
+        history.clear();
+        if (unionChanged) {
+          const saved = await persistence.save(workspace);
+          persistenceBackend = saved.backend;
+        }
+        lastPersistedRevision = workspace.revision;
+        renderAll();
+        if (unionChanged) {
+          lamportClock = nextLamport(lamportClock, incomingStamp.clock);
+          syncChannel?.postMessage({ type:'workspace-saved', workspaceId:workspace.id, revision:workspace.revision, updatedAt:workspace.updatedAt, source:tabInstanceId, clock:lamportClock });
+        }
+        markStatus(unionChanged ? 'SYNCHRONIZED · SETS MERGED' : 'SYNCHRONIZED · REMOTE SNAPSHOT');
+        announce(unionChanged ? 'A newer workspace snapshot was applied. Saved artifacts and favorites were union-merged.' : 'A newer last-writer-wins workspace snapshot was synchronized.');
       } catch (error) { markStatus(`SYNC FAILED · ${error.message}`, 'warn'); }
     });
   } catch (error) { console.warn('BroadcastChannel unavailable:', error); syncChannel = null; }
 }
+
 const tabInstanceId = `tab_${Math.random().toString(36).slice(2)}`;
 
 function scheduleSave() {
@@ -139,7 +160,8 @@ function scheduleSave() {
       const result = await persistence.save(workspace);
       persistenceBackend = result.backend;
       lastPersistedRevision = workspace.revision;
-      syncChannel?.postMessage({ type:'workspace-saved', workspaceId:workspace.id, revision:workspace.revision, updatedAt:workspace.updatedAt, source:tabInstanceId });
+      lamportClock = nextLamport(lamportClock);
+      syncChannel?.postMessage({ type:'workspace-saved', workspaceId:workspace.id, revision:workspace.revision, updatedAt:workspace.updatedAt, source:tabInstanceId, clock:lamportClock });
       markStatus(`SAVED · ${result.backend}`);
     } catch (error) { markStatus('SAVE FAILED', 'error'); console.error(error); }
   }, 350);
@@ -392,6 +414,30 @@ async function handleImport() {
   showMessage('Import complete', `Status: ${result.status || 'CURRENT PACKAGE'}\nMapped: ${(result.mapped || []).length}\nUnmapped source fields: ${Object.keys(result.unmapped || {}).length}\nOriginal payload retained with provenance.`);
 }
 
+function renderHdlAst(ast) {
+  const root = $('#hdl-ast-tree');
+  if (!root) return;
+  root.innerHTML = (ast.blocks || []).map(block => `<section class="hdl-ast-block"><button class="hdl-ast-node" data-action="jump-hdl-span" data-hdl-offset="${block.startOffset}" data-hdl-length="${Math.max(1, block.endOffset - block.startOffset)}"><strong>${escapeHtml(block.name)}</strong><span>${block.parameters?.length || 0} PARAMETERS · LINE ${block.line}</span></button>${(block.parameters || []).map(parameter => `<button class="hdl-ast-parameter" data-action="jump-hdl-span" data-hdl-offset="${parameter.startOffset}" data-hdl-length="${Math.max(1, parameter.endOffset - parameter.startOffset)}"><span>${escapeHtml(parameter.key)}</span><small>L${parameter.line}:C${parameter.column}</small></button>`).join('')}</section>`).join('') || '<div class="empty-state">No block nodes detected. Parse a canonical seven-block document.</div>';
+}
+function refreshHdlAst({validate = false} = {}) {
+  const ast = parseHdlAst($('#hdl-editor').value);
+  const result = validate ? assertHdlV8(ast.document, store) : null;
+  renderHdlAst(ast);
+  updateHdlCursorTelemetry(ast);
+  return { ast, result };
+}
+function updateHdlCursorTelemetry(ast = null) {
+  const telemetry = $('#hdl-cursor-telemetry');
+  if (!telemetry) return;
+  try {
+    const current = ast || parseHdlAst($('#hdl-editor').value);
+    const cursor = cursorAtHdlAst(current, $('#hdl-editor').selectionStart || 0);
+    telemetry.textContent = `AST MICRO-LEXER · LINE ${cursor.line}, COL ${cursor.column} · ACTIVE NODE ${cursor.block} · ${cursor.tokenCount} TOKENS`;
+  } catch (error) {
+    telemetry.textContent = `AST MICRO-LEXER · SOURCE INCOMPLETE · ${compactError(error)}`;
+  }
+}
+
 async function action(button) {
   const type = button.dataset.action;
   switch (type) {
@@ -453,13 +499,42 @@ async function action(button) {
       commit(next, 'Update technical metadata'); break;
     }
     case 'load-hdl-output': {
-      const hdl = compiler.compile(workspace, 'hdl-text'); $('#hdl-editor').value = hdl; $('#hdl-validation-status').textContent = 'Canonical HDL source loaded from the current composition.'; break;
+      const hdl = compiler.compile(workspace, 'hdl-text'); $('#hdl-editor').value = hdl; const { result } = refreshHdlAst({validate:true}); $('#hdl-validation-status').textContent = `Canonical HDL source loaded · ${result.blocks} schema-valid blocks.`; break;
     }
     case 'validate-hdl-source': {
       const parsed = parseHdlText($('#hdl-editor').value); const result = assertHdlV8(parsed.document, store);
+      refreshHdlAst();
       $('#hdl-validation-status').textContent = `VALID · ${result.blocks} canonical blocks · ${result.schemaId}`; $('#hdl-validation-status').className = 'small-note';
       workspace.provenance.authoredHdl = { document:clone(parsed.document), raw:parsed.raw, validatedAt:new Date().toISOString(), schemaId:result.schemaId };
       workspace.revision++; scheduleSave(); break;
+    }
+    case 'inspect-hdl-ast': {
+      const { ast } = refreshHdlAst();
+      $('#hdl-validation-status').textContent = `AST READY · ${ast.blocks.length} blocks · ${ast.tokens.length} source tokens · ${ast.sourceFormat}`;
+      break;
+    }
+    case 'format-hdl-json': {
+      const { ast } = refreshHdlAst({validate:true});
+      $('#hdl-editor').value = formatHdlJson(ast.document);
+      refreshHdlAst({validate:true});
+      $('#hdl-validation-status').textContent = 'VALID · AST serialized as strict JSON.';
+      break;
+    }
+    case 'prune-hdl-empty': {
+      const { ast } = refreshHdlAst();
+      const clean = pruneHdlDocument(ast.document);
+      assertHdlV8(clean, store);
+      $('#hdl-editor').value = formatHdlJson(clean);
+      refreshHdlAst({validate:true});
+      $('#hdl-validation-status').textContent = 'VALID · Optional empty fields pruned; required schema fields retained.';
+      break;
+    }
+    case 'jump-hdl-span': {
+      const editor = $('#hdl-editor');
+      const start = Math.max(0, Number(button.dataset.hdlOffset) || 0);
+      const end = Math.min(editor.value.length, start + Math.max(1, Number(button.dataset.hdlLength) || 1));
+      editor.focus(); editor.setSelectionRange(start, end); updateHdlCursorTelemetry();
+      break;
     }
     case 'apply-hdl-source': {
       const parsed = parseHdlText($('#hdl-editor').value); assertHdlV8(parsed.document, store);
@@ -595,11 +670,15 @@ async function action(button) {
 function handleInputEvent(event) {
   const target = event.target;
   let label = null;
+  if (target.id === 'hdl-editor') { updateHdlCursorTelemetry(); $('#hdl-validation-status').textContent = 'SOURCE MODIFIED · VALIDATE BEFORE APPLYING'; return; }
   if (target.matches('[data-project]')) {
     const key = target.dataset.project;
     const next = clone(workspace); persistEffectiveProject(next, { [key]:target.value });
     next.revision++; workspace = next; label = `Project ${key} updated`;
     if (key === 'name') $('#rail-project-name').textContent = target.value;
+  } else if (target.id === 'library-search') {
+    renderLibrary();
+    return;
   } else if (target.id === 'modifier-text') {
     const next = clone(workspace); persistEffectiveComposition(next, { modifierText:target.value }); next.revision++; workspace = next; label = 'Production notes updated';
   } else if (target.matches('[data-axis-override]')) {
@@ -644,7 +723,7 @@ function handleChangeEvent(event) {
     const next = clone(workspace); persistEffectiveComposition(next, { groupLocks:updated.composition.groupLocks }); next.revision++; commit(next, 'Composition group lock changed');
   } else if (target.id === 'profile-select') commit(switchProfile(workspace, target.value), 'Switch profile');
   else if (target.id === 'output-format') { const next = clone(workspace); patchActiveProfile(next, 'output', { format:target.value }); next.revision++; commitWithoutHistory(next, 'Output format changed'); }
-  else if (target.id === 'library-search' || target.id === 'library-kind') renderLibrary();
+  else if (target.id === 'library-kind') renderLibrary();
 }
 function handleClickEvent(event) {
   const nav = event.target.closest('[data-view]');
@@ -653,8 +732,9 @@ function handleClickEvent(event) {
   if (row) {
     const packed = JSON.parse($('#library-results').dataset.entries || '[]');
     const ref = packed[Number(row.dataset.inspectIndex)];
-    const entry = store.search($('#library-search').value, { limit: 120, kinds: $('#library-kind').value === 'all' ? undefined : [$('#library-kind').value] })[Number(row.dataset.inspectIndex)];
+    const entry = store.getSearchEntry(ref);
     if (entry) inspectEntry(entry);
+    else announce('The selected library result is no longer available. Refresh the search results and try again.');
     return;
   }
   const button = event.target.closest('[data-action]');
@@ -684,6 +764,9 @@ async function initialize() {
   try { await scanLegacyStorageUI(); }
   catch (error) { workspace.provenance.legacyStorageScanStatus = `UNVERIFIED: ${error.message}`; console.warn('Legacy storage scan unavailable:', error); }
   document.addEventListener('click', handleClickEvent);
+  $('#hdl-editor').addEventListener('keyup', () => updateHdlCursorTelemetry());
+  $('#hdl-editor').addEventListener('click', () => updateHdlCursorTelemetry());
+  $('#hdl-editor').addEventListener('select', () => updateHdlCursorTelemetry());
   document.addEventListener('focusin', event => {
     if (event.target.matches('[data-project],#modifier-text,[data-axis-override],[data-shot-prompt],[data-panel-instruction]')) {
       activeEditSnapshot = clone(workspace);

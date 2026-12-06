@@ -115,6 +115,164 @@ export function parseHdlText(input) {
   return { document, sourceFormat: 'tagged-text', raw };
 }
 
+/** Parse canonical HDL into a source-span AST suitable for tree navigation and cursor telemetry. */
+export function parseHdlAst(input) {
+  const parsed = parseHdlText(input);
+  const raw = parsed.raw;
+  const lines = raw.split(/\r?\n/);
+  const tokens = [];
+  const blocks = [];
+  let offset = 0;
+  let active = null;
+  for (let index = 0; index < lines.length; index++) {
+    const sourceLine = lines[index];
+    const trimmed = sourceLine.trim();
+    const leading = sourceLine.length - sourceLine.trimStart().length;
+    const startOffset = offset + leading;
+    const endOffset = offset + sourceLine.length;
+    if (!trimmed) { offset += sourceLine.length + 1; continue; }
+    if (trimmed.startsWith('//') || trimmed.startsWith('#')) {
+      tokens.push({ type:'comment', text:trimmed, line:index + 1, column:leading + 1, startOffset, endOffset });
+      offset += sourceLine.length + 1;
+      continue;
+    }
+    const header = trimmed.match(/^(![A-Z][A-Z0-9_]*)(?::|\s*\{)?$/);
+    if (header) {
+      if (active) active.endOffset = Math.max(active.startOffset, offset - 1);
+      active = { name:header[1], line:index + 1, column:leading + 1, startOffset, endOffset:raw.length, parameters:[] };
+      blocks.push(active);
+      tokens.push({ type:'block', name:active.name, text:trimmed, line:index + 1, column:leading + 1, startOffset, endOffset });
+      offset += sourceLine.length + 1;
+      continue;
+    }
+    if (trimmed === '}') {
+      if (active) active.endOffset = endOffset;
+      tokens.push({ type:'close', text:trimmed, block:active?.name || null, line:index + 1, column:leading + 1, startOffset, endOffset });
+      active = null;
+      offset += sourceLine.length + 1;
+      continue;
+    }
+    const pair = trimmed.replace(/;$/, '').match(/^([A-Z0-9_ /()-]+):\s*(.*)$/i);
+    if (pair && active) {
+      const key = pair[1].trim();
+      const value = parsed.document[active.name]?.[key];
+      const token = { type:'parameter', block:active.name, key, value:clone(value), text:trimmed, line:index + 1, column:leading + 1, startOffset, endOffset };
+      tokens.push(token);
+      active.parameters.push(token);
+    } else {
+      tokens.push({ type:'unknown', block:active?.name || null, text:trimmed, line:index + 1, column:leading + 1, startOffset, endOffset });
+    }
+    offset += sourceLine.length + 1;
+  }
+  if (active) active.endOffset = raw.length;
+  if (parsed.sourceFormat === 'json') {
+    blocks.length = 0; tokens.length = 0;
+    const keyPattern = /"(![A-Z][A-Z0-9_]*)"\s*:/g;
+    const matches = [...raw.matchAll(keyPattern)];
+    matches.forEach((match, index) => {
+      const name = match[1];
+      const line = raw.slice(0, match.index).split(/\r?\n/).length;
+      const lineStart = raw.lastIndexOf('\n', match.index - 1) + 1;
+      const block = { name, line, column:match.index - lineStart + 1, startOffset:match.index, endOffset:matches[index + 1]?.index ?? raw.length, parameters:[] };
+      const next = matches[index + 1];
+      if (next) block.endOffset = next.index;
+      const objectStart = raw.indexOf('{', match.index + match[0].length);
+      if (objectStart >= 0 && objectStart < block.endOffset) {
+        let depth = 1, inString = false, escaped = false, objectEnd = objectStart + 1;
+        for (; objectEnd < block.endOffset && depth > 0; objectEnd++) {
+          const char = raw[objectEnd];
+          if (inString) {
+            if (escaped) escaped = false;
+            else if (char === '\\') escaped = true;
+            else if (char === '"') inString = false;
+          } else if (char === '"') inString = true;
+          else if (char === '{') depth++;
+          else if (char === '}') depth--;
+        }
+        const contentEnd = depth === 0 ? objectEnd - 1 : block.endOffset;
+        let cursor = objectStart + 1;
+        while (cursor < contentEnd) {
+          while (cursor < contentEnd && /[\s,]/.test(raw[cursor])) cursor++;
+          if (raw[cursor] !== '"') { cursor++; continue; }
+          const keyStart = cursor++;
+          let keyEscaped = false;
+          while (cursor < contentEnd) {
+            const char = raw[cursor++];
+            if (keyEscaped) keyEscaped = false;
+            else if (char === '\\') keyEscaped = true;
+            else if (char === '"') break;
+          }
+          const keyEnd = cursor;
+          while (cursor < contentEnd && /\s/.test(raw[cursor])) cursor++;
+          if (raw[cursor] !== ':') continue;
+          cursor++;
+          while (cursor < contentEnd && /\s/.test(raw[cursor])) cursor++;
+          const valueStart = cursor;
+          let nested = 0, valueString = false, valueEscaped = false;
+          while (cursor < contentEnd) {
+            const char = raw[cursor];
+            if (valueString) {
+              if (valueEscaped) valueEscaped = false;
+              else if (char === '\\') valueEscaped = true;
+              else if (char === '"') valueString = false;
+            } else if (char === '"') valueString = true;
+            else if (char === '{' || char === '[') nested++;
+            else if (char === '}' || char === ']') { if (nested === 0) break; nested--; }
+            else if (char === ',' && nested === 0) break;
+            cursor++;
+          }
+          const key = JSON.parse(raw.slice(keyStart, keyEnd));
+          const keyLine = raw.slice(0, keyStart).split(/\r?\n/).length;
+          const keyColumn = keyStart - (raw.lastIndexOf('\n', keyStart - 1) + 1) + 1;
+          const token = { type:'parameter', block:name, key, value:clone(parsed.document[name]?.[key]), line:keyLine, column:keyColumn, startOffset:keyStart, endOffset:cursor, text:raw.slice(keyStart,cursor) };
+          block.parameters.push(token);
+          tokens.push(token);
+          if (raw[cursor] === ',') cursor++;
+        }
+      }
+      blocks.push(block);
+      tokens.push({ type:'block', name, text:name, line, column:block.column, startOffset:block.startOffset, endOffset:match.index + match[0].length });
+    });
+    // Keep the source order for block and parameter navigation after JSON formatting.
+    tokens.sort((a, b) => a.startOffset - b.startOffset);
+    if (!blocks.length) Object.keys(parsed.document).filter(key => key.startsWith('!')).forEach(name => blocks.push({ name, line:1, column:1, startOffset:0, endOffset:raw.length, parameters:[] }));
+  }
+  return { type:'Document', mode:'hdl', sourceFormat:parsed.sourceFormat, raw, document:parsed.document, tokens, blocks };
+}
+
+export function cursorAtHdlAst(ast, offset) {
+  const position = Math.max(0, Math.min(String(ast?.raw || '').length, Number(offset) || 0));
+  const token = (ast?.tokens || []).find(item => item.startOffset <= position && position <= item.endOffset)
+    || [...(ast?.tokens || [])].reverse().find(item => item.startOffset <= position)
+    || null;
+  const block = token?.type === 'block' ? token.name : token?.block || (ast?.blocks || []).filter(item => item.startOffset <= position).at(-1)?.name || 'ROOT';
+  const before = String(ast?.raw || '').slice(0, position);
+  const parts = before.split(/\r?\n/);
+  return { offset:position, line:parts.length, column:parts.at(-1).length + 1, block, token, tokenCount:(ast?.tokens || []).length };
+}
+
+export function pruneHdlDocument(document) {
+  const clean = value => {
+    if (Array.isArray(value)) return value.map(clean).filter(item => item !== undefined);
+    if (isRecord(value)) {
+      const result = {};
+      for (const [key, child] of Object.entries(value)) {
+        if (child === undefined || child === null || child === '') continue;
+        const cleaned = clean(child);
+        if (cleaned && typeof cleaned === 'object' && !Array.isArray(cleaned) && !Object.keys(cleaned).length) continue;
+        result[key] = cleaned;
+      }
+      return result;
+    }
+    return value;
+  };
+  return clean(document);
+}
+
+export function formatHdlJson(document) {
+  return JSON.stringify(document, null, 2);
+}
+
 function safeString(value, fallback) {
   if (typeof value === 'string' && value.trim()) return value.trim();
   if (Array.isArray(value) && value.length) return value.map(String).join('; ');

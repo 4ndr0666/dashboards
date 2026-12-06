@@ -1,9 +1,9 @@
 {
-  "declaration_count": 10,
+  "declaration_count": 12,
   "defect_count": 0,
   "defects": [],
   "gate": "bidirectional-alignment",
-  "observation_count": 10,
+  "observation_count": 12,
   "protocol": "4NDR0-GUP-8.0",
   "schema_version": 2,
   "status": "VERIFIED",
@@ -16,12 +16,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971)",
       "edge_id": "bundle-to-store",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:CanonicalStore)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:CanonicalStore)",
       "edge_id": "bundle-to-store",
       "field": "declarations.declaration_evidence"
     },
@@ -31,32 +31,32 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971, matched:CanonicalStore)",
       "edge_id": "bundle-to-store",
       "field": "declarations.consumer_evidence"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971)",
       "edge_id": "store-to-app",
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "store-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Resource explorer)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Resource explorer)",
       "edge_id": "store-to-app",
       "field": "declarations.declaration_evidence"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971, matched:CanonicalStore)",
       "edge_id": "store-to-app",
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:CanonicalStore)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:CanonicalStore)",
       "edge_id": "store-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -66,12 +66,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "model-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Workspace + profile model)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Workspace + profile model)",
       "edge_id": "model-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -81,32 +81,32 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createWorkspace)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:createWorkspace)",
       "edge_id": "model-to-app",
       "field": "declarations.consumer_evidence"
     },
     {
-      "detail": "src/hdl.mjs (sha256:208d045a231a)",
+      "detail": "src/hdl.mjs (sha256:036550b47359)",
       "edge_id": "hdl-to-app",
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "hdl-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:PromptCompiler)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:PromptCompiler)",
       "edge_id": "hdl-to-app",
       "field": "declarations.declaration_evidence"
     },
     {
-      "detail": "src/hdl.mjs (sha256:208d045a231a, matched:PromptCompiler)",
+      "detail": "src/hdl.mjs (sha256:036550b47359, matched:PromptCompiler)",
       "edge_id": "hdl-to-app",
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PromptCompiler)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:PromptCompiler)",
       "edge_id": "hdl-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -116,12 +116,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "variation-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:VariationEngine)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:VariationEngine)",
       "edge_id": "variation-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -131,7 +131,7 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:VariationEngine)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:VariationEngine)",
       "edge_id": "variation-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -141,12 +141,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "production-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Campaign / shot / composite)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Campaign / shot / composite)",
       "edge_id": "production-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -156,7 +156,7 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createCampaign)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:createCampaign)",
       "edge_id": "production-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -166,12 +166,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "migration-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Migration adapters)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Migration adapters)",
       "edge_id": "migration-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -181,7 +181,7 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:migrateLegacyPayload)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:migrateLegacyPayload)",
       "edge_id": "migration-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -191,12 +191,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "persistence-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Persistence adapter)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Persistence adapter)",
       "edge_id": "persistence-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -206,7 +206,7 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PersistenceAdapter)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:PersistenceAdapter)",
       "edge_id": "persistence-to-app",
       "field": "declarations.consumer_evidence"
     },
@@ -216,12 +216,12 @@
       "field": "declarations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "worker-to-app",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Worker instance)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Worker instance)",
       "edge_id": "worker-to-app",
       "field": "declarations.declaration_evidence"
     },
@@ -231,33 +231,83 @@
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:variation-worker)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:variation-worker)",
       "edge_id": "worker-to-app",
       "field": "declarations.consumer_evidence"
     },
     {
-      "detail": "styles/threeglass.css (sha256:d9b27dbe151f)",
+      "detail": "styles/threeglass.css (sha256:27e623b3dfde)",
       "edge_id": "style-to-entry",
       "field": "declarations.provider"
     },
     {
-      "detail": "index.html (sha256:ca425abdef6f)",
+      "detail": "index.html (sha256:763f14e23af2)",
       "edge_id": "style-to-entry",
       "field": "declarations.consumer"
     },
     {
-      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Presentation)",
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Presentation)",
       "edge_id": "style-to-entry",
       "field": "declarations.declaration_evidence"
     },
     {
-      "detail": "styles/threeglass.css (sha256:d9b27dbe151f, matched:threeglass)",
+      "detail": "styles/threeglass.css (sha256:27e623b3dfde, matched:threeglass)",
       "edge_id": "style-to-entry",
       "field": "declarations.provider_evidence"
     },
     {
-      "detail": "index.html (sha256:ca425abdef6f, matched:threeglass.css)",
+      "detail": "index.html (sha256:763f14e23af2, matched:threeglass.css)",
       "edge_id": "style-to-entry",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/sync.mjs (sha256:35292e8dbd64)",
+      "edge_id": "sync-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
+      "edge_id": "sync-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:Lamport sync / set union)",
+      "edge_id": "sync-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/sync.mjs (sha256:35292e8dbd64, matched:mergeWorkspaceSnapshot)",
+      "edge_id": "sync-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:mergeWorkspaceSnapshot)",
+      "edge_id": "sync-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:036550b47359)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:4dc76ffb2175, matched:HDL AST navigator / formatter)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:036550b47359, matched:parseHdlAst)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:parseHdlAst)",
+      "edge_id": "hdl-ast-to-app",
       "field": "declarations.consumer_evidence"
     },
     {
@@ -266,27 +316,27 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971)",
       "edge_id": "bundle-to-store",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971, matched:CanonicalStore)",
       "edge_id": "bundle-to-store",
       "field": "observations.observation_evidence"
     },
     {
-      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "detail": "src/store.mjs (sha256:c75edfa9e971)",
       "edge_id": "store-to-app",
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "store-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:CanonicalStore)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:CanonicalStore)",
       "edge_id": "store-to-app",
       "field": "observations.observation_evidence"
     },
@@ -296,27 +346,27 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "model-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createWorkspace)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:createWorkspace)",
       "edge_id": "model-to-app",
       "field": "observations.observation_evidence"
     },
     {
-      "detail": "src/hdl.mjs (sha256:208d045a231a)",
+      "detail": "src/hdl.mjs (sha256:036550b47359)",
       "edge_id": "hdl-to-app",
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "hdl-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PromptCompiler)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:PromptCompiler)",
       "edge_id": "hdl-to-app",
       "field": "observations.observation_evidence"
     },
@@ -326,12 +376,12 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "variation-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:VariationEngine)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:VariationEngine)",
       "edge_id": "variation-to-app",
       "field": "observations.observation_evidence"
     },
@@ -341,12 +391,12 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "production-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createCampaign)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:createCampaign)",
       "edge_id": "production-to-app",
       "field": "observations.observation_evidence"
     },
@@ -356,12 +406,12 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "migration-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:migrateLegacyPayload)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:migrateLegacyPayload)",
       "edge_id": "migration-to-app",
       "field": "observations.observation_evidence"
     },
@@ -371,12 +421,12 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "persistence-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PersistenceAdapter)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:PersistenceAdapter)",
       "edge_id": "persistence-to-app",
       "field": "observations.observation_evidence"
     },
@@ -386,28 +436,58 @@
       "field": "observations.provider"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
       "edge_id": "worker-to-app",
       "field": "observations.consumer"
     },
     {
-      "detail": "src/app.mjs (sha256:8feef34ac088, matched:variation-worker)",
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:variation-worker)",
       "edge_id": "worker-to-app",
       "field": "observations.observation_evidence"
     },
     {
-      "detail": "styles/threeglass.css (sha256:d9b27dbe151f)",
+      "detail": "styles/threeglass.css (sha256:27e623b3dfde)",
       "edge_id": "style-to-entry",
       "field": "observations.provider"
     },
     {
-      "detail": "index.html (sha256:ca425abdef6f)",
+      "detail": "index.html (sha256:763f14e23af2)",
       "edge_id": "style-to-entry",
       "field": "observations.consumer"
     },
     {
-      "detail": "index.html (sha256:ca425abdef6f, matched:threeglass.css)",
+      "detail": "index.html (sha256:763f14e23af2, matched:threeglass.css)",
       "edge_id": "style-to-entry",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/sync.mjs (sha256:35292e8dbd64)",
+      "edge_id": "sync-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
+      "edge_id": "sync-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:mergeWorkspaceSnapshot)",
+      "edge_id": "sync-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:036550b47359)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6)",
+      "edge_id": "hdl-ast-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:1cdabeb5b6d6, matched:parseHdlAst)",
+      "edge_id": "hdl-ast-to-app",
       "field": "observations.observation_evidence"
     }
   ]

@@ -26,6 +26,7 @@ export class CanonicalStore {
     this.presetIndex = new Map();
     this.tagIndex = new Map();
     this.searchCorpus = [];
+    this.resourceIndex = new Map();
     this._indexCatalogs();
     this._indexPresets();
     this._indexAncillary();
@@ -109,6 +110,7 @@ export class CanonicalStore {
     this.trigramIndex = new Map();
     this.searchCorpus.forEach((item, index) => {
       item.searchText = `${item.label || ''} ${item.body || ''} ${item.id || ''}`.toLowerCase();
+      this.resourceIndex.set(JSON.stringify([item.kind, item.axis || null, item.id]), item);
       if (!this.kindIndex.has(item.kind)) this.kindIndex.set(item.kind, new Set());
       this.kindIndex.get(item.kind).add(index);
       if (item.axis) {
@@ -132,6 +134,11 @@ export class CanonicalStore {
       else for (const child of Object.values(value)) this._flattenValues(child, out);
     } else if (typeof value === 'string' && value.trim()) out.push(value);
     return out;
+  }
+
+  getSearchEntry(reference) {
+    if (!reference || typeof reference !== 'object' || !reference.kind || !reference.id) return null;
+    return this.resourceIndex.get(JSON.stringify([reference.kind, reference.axis || null, reference.id])) || null;
   }
 
   getCatalog(axis) { return this.base.catalogs[axis] || []; }
@@ -167,26 +174,33 @@ export class CanonicalStore {
     const kinds = options.kinds ? new Set(options.kinds) : null;
     const axis = options.axis || null;
     const limit = Math.max(1, Math.min(500, Number(options.limit) || 100));
+    // Seed from the narrowest applicable posting list, then verify exact
+    // substring semantics. This avoids allocating an intermediate Set for
+    // every trigram while retaining the legacy AND/substring behavior.
     let candidates = null;
-    const intersect = (left, right) => {
-      if (!left) return new Set(right);
-      const small = left.size <= right.size ? left : right;
-      const large = left.size <= right.size ? right : left;
-      return new Set([...small].filter(index => large.has(index)));
-    };
     if (kinds?.size) {
       candidates = new Set();
       for (const kind of kinds) for (const index of this.kindIndex.get(kind) || []) candidates.add(index);
     }
-    if (axis) candidates = intersect(candidates, this.axisIndex.get(axis) || new Set());
+    if (axis) {
+      const axisRows = this.axisIndex.get(axis) || new Set();
+      candidates = candidates ? new Set([...candidates].filter(index => axisRows.has(index))) : axisRows;
+    }
     for (const token of tokens.filter(value => value.length >= 3)) {
-      let tokenCandidates = null;
+      let narrowest = null;
       for (let i = 0; i <= token.length - 3; i++) {
-        const gramSet = this.trigramIndex.get(token.slice(i, i + 3)) || new Set();
-        tokenCandidates = intersect(tokenCandidates, gramSet);
-        if (!tokenCandidates.size) break;
+        const posting = this.trigramIndex.get(token.slice(i, i + 3));
+        if (!posting) return [];
+        if (!narrowest || posting.size < narrowest.size) narrowest = posting;
+        if (narrowest.size === 0) return [];
       }
-      candidates = intersect(candidates, tokenCandidates || new Set());
+      const seed = narrowest || candidates || this.searchCorpus.map((_, index) => index);
+      const matches = [];
+      for (const index of seed) {
+        if (candidates && !candidates.has(index)) continue;
+        if (this.searchCorpus[index].searchText.includes(token)) matches.push(index);
+      }
+      candidates = new Set(matches);
       if (!candidates.size) return [];
     }
     const indexes = candidates ? [...candidates].sort((a,b)=>a-b) : this.searchCorpus.map((_,index)=>index);

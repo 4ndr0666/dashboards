@@ -93,3 +93,13 @@ src/app.mjs,action:import,571,"Browser application orchestration, event wiring, 
 src/app.mjs,action:apply-preset,572,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
 src/app.mjs,action:select-record,580,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
 src/app.mjs,action:append-snippet,585,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/sync.mjs,mergeWorkspaceSnapshot,runtime,"Lamport LWW snapshot plus stable-ID union of saved artifacts, favorites, campaigns, shots and composites",src/app.mjs;src/model.mjs,tests/sync.test.mjs
+src/sync.mjs,hasUnionMergeChanges,runtime,Detect whether local sets add records to a remote workspace snapshot,src/app.mjs;mergeWorkspaceSnapshot,tests/sync.test.mjs
+src/sync.mjs,compareLamport,runtime,Deterministic Lamport clock and actor ordering,src/app.mjs,tests/sync.test.mjs
+src/sync.mjs,nextLamport,runtime,Advance local logical clock beyond local/remote/wall clock values,src/app.mjs,tests/sync.test.mjs
+src/hdl.mjs,parseHdlAst,runtime,Build an HDL source AST with block/parameter source spans,src/app.mjs;parseHdlText,tests/compiler.test.mjs;tests/browser_embedded_smoke.py
+src/hdl.mjs,cursorAtHdlAst,runtime,"Resolve editor cursor position to line, column, block and token",src/app.mjs;parseHdlAst,tests/compiler.test.mjs;tests/browser_embedded_smoke.py
+src/hdl.mjs,pruneHdlDocument,runtime,Remove optional empty fields without bypassing schema validation,src/app.mjs;assertHdlV8,tests/compiler.test.mjs;tests/browser_embedded_smoke.py
+src/hdl.mjs,formatHdlJson,runtime,Serialize an AST document as strict JSON,src/app.mjs,tests/compiler.test.mjs;tests/browser_embedded_smoke.py
+src/app.mjs,renderHdlAst,runtime,Render source-spanned block and parameter navigation controls,DOM;parseHdlAst,tests/browser_embedded_smoke.py
+src/app.mjs,updateHdlCursorTelemetry,runtime,"Display AST cursor line, column, current block and token count",DOM;cursorAtHdlAst,tests/browser_embedded_smoke.py

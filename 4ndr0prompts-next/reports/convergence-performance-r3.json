@@ -1,0 +1,18 @@
+{
+  "claim_boundary": "Checkpoint/handoff is not task completion. Approval is not inferred; required criteria cannot be waived by this controller.",
+  "mandatory_total": 13,
+  "mandatory_verified": 12,
+  "next_action": "EXECUTE_OR_REPLAN_REQUIRED_GATES",
+  "optional_outstanding": [],
+  "outstanding": [
+    {
+      "description": "Iteration, source-symbol, canonical-data and functional traceability inventories accompany the deliverable; each new application module has tests; package can be restored and run offline; evidence files are source-pinned; current round-3 controller ledger is hash-chain valid; status report is evidence-derived.",
+      "gate": "delivery",
+      "id": "evidence_derived_traceability_and_delivery",
+      "owner": "engineer",
+      "status": "PENDING"
+    }
+  ],
+  "release_eligible": false,
+  "status": "INCOMPLETE"
+}

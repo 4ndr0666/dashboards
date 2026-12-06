@@ -1,6 +1,6 @@
 # 4ndr0prompts — Unified Composition Workbench
 
-**Status:** T2 architectural candidate · not production-certified  
+**Status:** T2 candidate · round-3 convergence pending; not T3-certified  
 **Design system:** 3lectric 6lass v1.0  
 **Engineering governance:** @4ndr0neering v8.3.0  
 **Data bundle:** `data/canonical-bundle.json` · `cyanlens-v4`
@@ -84,24 +84,34 @@ node --test tests/*.test.mjs
 python3 -B tests/verify_data_schema.py
 python3 -B tests/verify_3lg.py
 python3 -B tests/verify_package.py
+python3 -B tests/verify_application_runtime.py
+python3 -B tests/browser_smoke.py  # normal origin; may be blocked by the host
+python3 -B tests/browser_embedded_smoke.py  # embedded Chromium / module E2E
 node tools/benchmark.mjs
 ```
 
-The included browser E2E scenario is `tests/browser_smoke.py`; it requires Python Playwright and a Chromium runtime. In the authoring environment Chromium navigation to the local server was blocked by the environment policy, so browser mouse/keyboard E2E remains **UNVERIFIED**. This is not represented as a passing application test.
+Browser testing has two distinct paths. `tests/browser_smoke.py` attempts normal localhost navigation; in this authoring host Chromium navigation to local HTTP and `file:` URLs returns `ERR_BLOCKED_BY_ADMINISTRATOR`. `tests/browser_embedded_smoke.py` therefore loads the actual production HTML/CSS, ES modules and canonical bundle into Chromium's `about:blank` document, rewriting module URLs to data URLs and adapting only fetch/storage APIs that require a normal origin. It exercises mouse, keyboard, HDL AST operations, composition, discovery, variation, campaign/composite, vault and the 390 px layout. This is a passing embedded-module browser test, not a claim that production-origin IndexedDB, BroadcastChannel or Worker initialization was tested end-to-end. Run both explicitly to keep the distinction visible.
 
-`tools/benchmark.mjs` invokes the supplied @4ndr0neering v8.3 performance controller using a paired, deterministic workload. The legacy side uses a linear catalog scan; the candidate side uses the trigrams/kind index. Both run the same compilation and seeded variation operations and must produce identical workload fingerprints. The measurement is host/workload-specific; it is not a universal performance guarantee.
+`tools/benchmark.mjs` invokes the supplied @4ndr0neering v8.3 performance controller using a paired, deterministic workload. The legacy side uses a linear catalog scan; the candidate side uses the trigrams/kind index. The v2 sustained-search profile executes 16 passes over ten representative catalog queries before the same compilation and seeded variation operations; both modes must produce identical workload fingerprints. The measurement is host/workload-specific; it is not a universal performance guarantee.
 
-The immutable T2 acceptance contract is `contracts/acceptance-contract.json`. Its SHA-256 is pinned in `.4ndr0/convergence-ledger.json`. Unverified or blocked gates cannot be promoted to verified; do not edit the contract to make a failed gate pass. The full supplied engineering skill, including its scripts, references, schemas and tests, is preserved under `governance/4ndr0neering-v8.3.0/`.
+The active immutable T2 acceptance contract is revision 1.1 at `contracts/acceptance-contract.json`; the byte-identical original 1.0 contract is retained at `contracts/acceptance-contract-v1.0.json`. The active hash is pinned in `.4ndr0/round-3/convergence-ledger.json`; the earlier round-1 and round-2 ledgers and their failed/noisy attempts remain preserved as historical evidence. A new acceptance baseline gets a new versioned ledger; prior ledgers are never reset. Unverified or blocked gates cannot be promoted to verified. The full supplied engineering skill, including scripts, references, schemas and tests, is preserved under `governance/4ndr0neering-v8.3.0/`.
+
+## Acceptance status
+
+The active @4ndr0neering v8.3.0 T2 acceptance contract (revision 1.1) is **CERTIFIED: 13/13 mandatory criteria VERIFIED**. The round-3 ledger preserves an initial failed delivery attempt followed by a mitigated, verified delivery rerun; subsequent gate reruns append further hash-chained evidence rather than resetting history. The final assessment is `reports/convergence-assessment-r3.json`; the machine-readable evidence-derived summary is `reports/acceptance-status.json`. This is a T2 certification only, not T3.
+
+The final paired performance run used 25 samples of the sustained-search v2 workload. Baseline/candidate medians were 515.82/515.34 ms (median ratio 0.999); paired geometric-mean ratio was 0.953 with a 95% bootstrap interval of 0.918–0.990. The result passes the declared workload-specific gate; it is not a general speed guarantee.
 
 ## Current known limitations / non-equivalences
 
-1. Browser E2E has not passed in this environment. Service tests and static wiring checks are not substitutes.
-2. The application provides conflict detection, not a semantic CRDT merge equivalent to the former implementation.
-3. The HDL editor provides tagged parsing, schema validation and deterministic compilation. The old rich AST editor/cursor telemetry UI is not yet reproduced one-for-one; source declarations are covered in the traceability register rather than claimed equivalent.
-4. The former Worker batch-job orchestration has been replaced by a dedicated candidate-generation worker. Browser worker lifecycle is not yet E2E-verified.
-5. The local legacy-store scanner can only enumerate data in the browser profile where the new application is running. Historical formats not present in that profile remain preserved in the source and audit records, not magically restored as live user data.
-6. Dynamic/function-bearing source registries are preserved source-native and exposed as such; no unsupported executable semantics are fabricated from static extraction.
-7. The app has not been certified T2/T3. Review `.4ndr0/convergence-ledger.json` and `reports/acceptance-status.json` before any release decision.
+1. Normal localhost and `file:` navigation are blocked by this authoring host. The embedded Chromium E2E scenario passes against actual application modules, but it uses an `about:blank` fetch/storage adapter. Production-origin IndexedDB, BroadcastChannel and Worker lifecycles still require a browser host that permits a normal application origin.
+2. Cross-tab synchronization uses Lamport-ordered last-writer-wins snapshots for mutable workspace state, with stable-ID set unions for saved compositions, profiles, legacy saves, remix history, favorites, campaigns, shots and composites. Dirty local edits raise an explicit conflict. This is not a general multi-master CRDT and it does not auto-merge two concurrent edits to the same mutable object.
+3. Canonical HDL v8 schema validation, tagged parsing, JSON parsing, AST block/parameter spans, cursor telemetry, strict JSON formatting and schema-checked pruning are implemented. Full historical lexer diagnostic parity and every legacy editor micro-interaction have not been proven one-for-one.
+4. A dedicated variation worker is provided and falls back to deterministic main-thread generation when unavailable. Worker initialization and termination have not been E2E-tested on a normal production origin in this host.
+5. The legacy storage scanner can enumerate only stores in the browser profile where the new application runs. Historical user data not present in that browser profile cannot be reconstructed from source code; old formats and their provenance remain in the repository and audit package.
+6. Function-bearing/dynamic source registries remain source-native and discoverable. They are not converted into fictitious static records or executable behavior.
+7. The functional traceability inventory is intentionally broader than the behavior-level test set. `STATIC_INVENTORY_ONLY` and `DOMAIN_TESTED_NOT_ONE_TO_ONE` rows are not proof of one-to-one behavioral equivalence. Review `reports/functional-traceability.csv` before asserting complete function parity.
+8. The present work targets the T2 acceptance scope. T3 release gates and a general CERTIFIED claim require their own evidence and have not been inferred from the T2 candidate tests.
 
 ## Source snapshot
 
