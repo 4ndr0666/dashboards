@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "task_id": "dashboards-unified-4ndr0prompts-v12.7",
+  "criteria": [
+    {
+      "id": "d1_unified_deliverable_exists",
+      "description": "4ndr0prompts_12.7_UNIFIED.html exists, is >4MB, and closes cleanly with </html>.",
+      "gate": "functional",
+      "owner": "engineer",
+      "mandatory": true,
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; s=Path('4ndr0prompts_12.7_UNIFIED.html').read_text(); assert len(s)>4000000 and s.rstrip().endswith('</html>')"
+      ]
+    },
+    {
+      "id": "d2_all_scripts_node_check",
+      "description": "All 8 embedded <script> blocks in 4ndr0prompts_12.7_UNIFIED.html pass node --check with zero syntax errors.",
+      "gate": "functional",
+      "owner": "engineer",
+      "mandatory": true,
+      "command": [
+        "python3",
+        "tests/verify_unified_dashboard.py"
+      ]
+    },
+    {
+      "id": "d3_zero_orphaned_buttons_and_dup_ids",
+      "description": "Zero orphaned unwired <button id=...> elements and zero duplicate static HTML IDs exist.",
+      "gate": "integration",
+      "owner": "engineer",
+      "mandatory": true,
+      "command": [
+        "python3",
+        "tests/verify_unified_dashboard.py"
+      ]
+    },
+    {
+      "id": "d4_superset_parity_over_126argon",
+      "description": "4ndr0prompts_12.7_UNIFIED.html preserves 100% of all 488 functions and canonical 7-block HDL reference from 4ndr0prompts_12.6ARGON.html.",
+      "gate": "reliability",
+      "owner": "engineer",
+      "mandatory": true,
+      "command": [
+        "python3",
+        "tests/verify_unified_dashboard.py"
+      ]
+    }
+  ]
+}
