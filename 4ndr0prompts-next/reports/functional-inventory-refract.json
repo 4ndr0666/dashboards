@@ -1,0 +1,524 @@
+[
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "$",
+    "scope": "",
+    "line": 59,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "read",
+    "scope": "",
+    "line": 60,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "el",
+    "scope": "",
+    "line": 61,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "button",
+    "scope": "",
+    "line": 62,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "copyData",
+    "scope": "",
+    "line": 63,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "bounded",
+    "scope": "",
+    "line": 64,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "own",
+    "scope": "",
+    "line": 66,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "record",
+    "scope": "",
+    "line": 67,
+    "column": 7
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "normalize",
+    "scope": "",
+    "line": 86,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "makeBeats",
+    "scope": "",
+    "line": 100,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "cleanBeats",
+    "scope": "",
+    "line": 101,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "cleanPanels",
+    "scope": "",
+    "line": 102,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "cleanTake",
+    "scope": "",
+    "line": 103,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "cleanWorkspace",
+    "scope": "",
+    "line": 104,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "browserLoad",
+    "scope": "",
+    "line": 112,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "status",
+    "scope": "",
+    "line": 115,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "persist",
+    "scope": "",
+    "line": 116,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "saveNotice",
+    "scope": "",
+    "line": 117,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "switchTab",
+    "scope": "",
+    "line": 119,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "outputKind",
+    "scope": "",
+    "line": 131,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "compactText",
+    "scope": "",
+    "line": 132,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "photoSpecs",
+    "scope": "",
+    "line": 133,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "compile",
+    "scope": "",
+    "line": 134,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "currentResult",
+    "scope": "",
+    "line": 171,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "output",
+    "scope": "",
+    "line": 172,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderOutput",
+    "scope": "",
+    "line": 173,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "refreshFields",
+    "scope": "",
+    "line": 184,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "invalidate",
+    "scope": "",
+    "line": 185,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "render",
+    "scope": "",
+    "line": 186,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "copy",
+    "scope": "",
+    "line": 187,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "download",
+    "scope": "",
+    "line": 188,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "randomFrom",
+    "scope": "",
+    "line": 193,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "activeAxes",
+    "scope": "",
+    "line": 201,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "variationCandidates",
+    "scope": "",
+    "line": 205,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function-value",
+    "name": "choose",
+    "scope": "",
+    "line": 208,
+    "column": 59
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderVariations",
+    "scope": "",
+    "line": 231,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "previewVariations",
+    "scope": "",
+    "line": 248,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "storyResult",
+    "scope": "",
+    "line": 255,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "plannedText",
+    "scope": "",
+    "line": 256,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "changeBeat",
+    "scope": "",
+    "line": 257,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderStoryboard",
+    "scope": "",
+    "line": 258,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "freeze",
+    "scope": "",
+    "line": 281,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderQueue",
+    "scope": "",
+    "line": 284,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderLayout",
+    "scope": "",
+    "line": 296,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "review",
+    "scope": "",
+    "line": 314,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "takeOf",
+    "scope": "",
+    "line": 331,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderPresets",
+    "scope": "",
+    "line": 347,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "backup",
+    "scope": "",
+    "line": 363,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "readBackup",
+    "scope": "",
+    "line": 364,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "addPreview",
+    "scope": "",
+    "line": 413,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "frameworkCard",
+    "scope": "",
+    "line": 418,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "frameworkActions",
+    "scope": "",
+    "line": 422,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "updateFromFramework",
+    "scope": "",
+    "line": 423,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "setFrameworkMode",
+    "scope": "",
+    "line": 434,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "fullRecipe",
+    "scope": "",
+    "line": 435,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "adaptRecipe",
+    "scope": "",
+    "line": 438,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderRecipes",
+    "scope": "",
+    "line": 443,
+    "column": 1
+  },
+  {
+    "file": "4ndr0fractions.html",
+    "script": 0,
+    "kind": "function",
+    "name": "renderFramework",
+    "scope": "",
+    "line": 455,
+    "column": 1
+  }
+]

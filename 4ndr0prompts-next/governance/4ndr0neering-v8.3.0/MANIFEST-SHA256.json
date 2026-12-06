@@ -1,0 +1,132 @@
+{
+  "base_v8_1_archive_sha256": "321a769270fff093d353b4af277338ccc5cb29fd52d983436fcbc79fe2bff240",
+  "files": {
+    "SKILL.md": {
+      "sha256": "545e2cc09c491f3c3c194dd4d6ce308a421bdf59d8e82885c721f589c3d7698f",
+      "size": 27533
+    },
+    "examples/acceptance.contract.json": {
+      "sha256": "9801bf42060710a00ee0348b558d5c42c0251c64b0555fb763828ce3eae71225",
+      "size": 1066
+    },
+    "examples/demo-decision.contract.json": {
+      "sha256": "3c78d64743182fb304e45fabd8e10ed9a2c83d784d2a06237a788f3b784409f7",
+      "size": 3065
+    },
+    "examples/demo-performance.contract.json": {
+      "sha256": "51a45d710219ca090a4c561ddf01c238ea2bcf11242615221a874a7e568ed2a4",
+      "size": 788
+    },
+    "examples/demo_baseline.sh": {
+      "sha256": "5921d6565a53b3ba3aa5a64586df2ecee5d8fcb8cab93dc275cfd52866d7fa1c",
+      "size": 139
+    },
+    "examples/demo_candidate.sh": {
+      "sha256": "25fc676b1ee95d756d139ba7d2c888adf22ca47d05826cd92316b930944b2efc",
+      "size": 139
+    },
+    "examples/demo_questions.py": {
+      "sha256": "a0f1fb1e5c3a02009588ac3be91413736398e9b6b4663e3c5109ca077e6841d9",
+      "size": 1347
+    },
+    "references/CISQ_PUBLIC_CWE_CROSSWALK.json": {
+      "sha256": "cf1c5281ea7a9246d2c548811e82d84e721248a79a554e4b23917980b30ae80b",
+      "size": 14359
+    },
+    "references/CISQ_TO_ACTION.md": {
+      "sha256": "366123da9165eaa0670a4633cf61a838a6e77428274aab96ed1752ee4b4bbcc0",
+      "size": 2457
+    },
+    "references/CRITIQUE-AND-ADVERSARIAL-DESIGN.md": {
+      "sha256": "fda9911f7717671cf3d0bafd6006524a905f55fe59d0e82c1199803688e10f6e",
+      "size": 11063
+    },
+    "references/DECISION_BOUNDARY_DIRECTIVES.md": {
+      "sha256": "88cdec98cdf5e6262deee79891ee664600d95bbce70f4cf1181e827889523701",
+      "size": 7746
+    },
+    "references/PERFORMANCE_DIRECTIVES.md": {
+      "sha256": "99952e9ae29868178ffa2e1d9dca9fa7118816deb54af2ab75383065f2e3e735",
+      "size": 9400
+    },
+    "schemas/4ndr0-alignment.schema.json": {
+      "sha256": "34d13ae97f4eb3b1c4ff6e60b6312ff83ab660500ac2787928606e15163c7e86",
+      "size": 1747
+    },
+    "schemas/4ndr0-convergence-contract.schema.json": {
+      "sha256": "cbcb7026a1a0e6ff3b4d834ca7b5c913f97b5c1185ddd287731c59ee220ad6d7",
+      "size": 1259
+    },
+    "schemas/4ndr0-decision-contract.schema.json": {
+      "sha256": "e3cfce3d14af4683443fed837c9e992d2f601d25dca0dd5f9fcced31d4b3fccc",
+      "size": 3909
+    },
+    "schemas/4ndr0-evidence.schema.json": {
+      "sha256": "157b29e32aed3c086995b31351ec7728bdbd5df2b8408bddc621dc2a87a86ba8",
+      "size": 4861
+    },
+    "schemas/4ndr0-performance-contract.schema.json": {
+      "sha256": "9a4675d898b1e75a6e2a024d16f9a75d67ea2c2efc1c3b4d388ae3fbdcd590d1",
+      "size": 1781
+    },
+    "scripts/4ndr0_align.py": {
+      "sha256": "e8bf95d232003d3fd183b7292f53af02694129ae6fc2fbe9eabc9d0b6df32903",
+      "size": 10136
+    },
+    "scripts/4ndr0_converge.py": {
+      "sha256": "e205f550eef20d44f7ce35b959e9a62ea398a52d4828f1d78e9f0ef6247e0d5b",
+      "size": 12813
+    },
+    "scripts/4ndr0_decision.py": {
+      "sha256": "10fe3581b06a8e60ab394d2e4711d0e775ea99aca12685f822b98527a76d0690",
+      "size": 23419
+    },
+    "scripts/4ndr0_hash.py": {
+      "sha256": "8e3516da302239d8549a164bb41aa141eaf95d707bc27e5579d66e93dc9eb084",
+      "size": 39417
+    },
+    "scripts/4ndr0_kit.py": {
+      "sha256": "ae149c54e0b4d6f9b2373e42ff0605cdb2738156fd4b18eb9cc859e98c536811",
+      "size": 42004
+    },
+    "scripts/4ndr0_perf.py": {
+      "sha256": "c3993ab4ba939645cd89205a73e57bdb5d743fddc3e8e35579b8f0af6589292a",
+      "size": 13451
+    },
+    "scripts/4ndr0_report.py": {
+      "sha256": "d78481b9628a72e92b93875d0873c872ec8ae08b5b502e66126b3a59d141c258",
+      "size": 16398
+    },
+    "scripts/4ndr0_skill_verify.py": {
+      "sha256": "6c5e17fdf1366d73bedd620bf49eb492a315f394d05a44ff81d1d3009810fe6f",
+      "size": 3058
+    },
+    "scripts/4ndr0_validate.py": {
+      "sha256": "72da9e576f87b90f7309a4acfff5c0386dac2a0e91089cac1299b7c7593ea762",
+      "size": 30387
+    },
+    "tests/test_4ndr0_suite.py": {
+      "sha256": "f1daaf37e6c792b9046fdf0b5e98ce0643b4d81211ce8e60071487c73fff5be5",
+      "size": 16824
+    },
+    "tests/test_4ndr0_v82.py": {
+      "sha256": "6f5df51ce430878c122e23c6e73e383d256b34810d62a42196653d4c46a7f106",
+      "size": 13272
+    },
+    "tests/test_4ndr0_v83_decision.py": {
+      "sha256": "1c0126075b87f6db6a22630a4b4ff628775e91cfb2142c31bd8fdf0089661981",
+      "size": 13025
+    },
+    "tests/test_validator_v82_integration.py": {
+      "sha256": "0e1591ce7e63365429f2631c24e5a106216d8068a16a3e025c408399e70ebb88",
+      "size": 575
+    },
+    "tests/validator_v82_probe.py": {
+      "sha256": "25008f9e02f23703c2779c263ddeca335b566d105d7d73f55a81bfe307c75284",
+      "size": 3981
+    }
+  },
+  "format": "4ndr0neering-skill-manifest-v1",
+  "skill_version": "8.3.0",
+  "warning": "SHA-256 hashes validate package integrity, not publisher authenticity"
+}

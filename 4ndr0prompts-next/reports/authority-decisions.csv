@@ -1,0 +1,14 @@
+domain,source_evidence,decision_state,canonical_disposition
+Catalog records,12.6 ARGON / 12.6 CLAUDE / 12.7 identical canonical BASE_DATA,VERIFIED,"Retain all 1,467 stable IDs in canonical bundle"
+Preset records,12.6 ARGON / 12.6 CLAUDE / 12.7 shared 335 records,VERIFIED,Retain 335 records and technical metadata; do not invent parent links
+Legacy collection identity,preset legacyCollectionId + current promptCollections,VERIFIED,Retain provenance; current unified collection does not prove historical membership equivalence
+Global PROMPTLIB_DATA,12.6 / 12.7 shared 34-pool object,VERIFIED,Keep distinct from enriched nested promptlib
+BASE_DATA.promptlib,"28 enriched domains, 25 flat indices, 43 nested completions",VERIFIED,"Index, inspect and expose separately"
+PROMPT_ARC_REGISTRY,12.6 / 12.7 shared 43 completions and 21 layouts,VERIFIED,Retain source registry and distinct layouts
+REFRACT data/layouts,Original 4ndr0fractions and candidate data,VERIFIED,"Retain recipes, archetypes, movement, accent notes, arcs and six exact panel grids"
+Canonical HDL schema,urn:4ndr0prompts:hdl:v8 embedded Draft 2020-12 schema,VERIFIED,Retain seven root blocks and nested required fields; do not relax validator
+Legacy HDL,historical tagged root and legacy default,VERIFIED,Keep authoring compatibility separate from canonical validation
+Historical storage keys,12.6 / REFRACT code inventory,PARTIALLY VERIFIED,Detect/export only from the user browser; local source tests cannot inspect browser-resident data
+CRDT equivalence,historical CRDT state merge vs current BroadcastChannel conflict warning,BLOCKED,Current cross-tab mechanism avoids blind overwrite but does not reproduce CRDT merge semantics
+Browser E2E,Chromium local runtime attempt blocked by browser environment policy,UNVERIFIED,Do not claim browser acceptance
+Performance gate,paired workload yet to be run,UNVERIFIED,Use measured process workload; no speed claim

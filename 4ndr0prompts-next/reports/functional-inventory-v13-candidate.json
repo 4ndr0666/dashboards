@@ -1,0 +1,524 @@
+[
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "class",
+    "name": "CanonicalStore",
+    "scope": "",
+    "line": 39,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getCatalog",
+    "scope": "CanonicalStore",
+    "line": 57,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getItem",
+    "scope": "CanonicalStore",
+    "line": 58,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getPreset",
+    "scope": "CanonicalStore",
+    "line": 59,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "catalogCount",
+    "scope": "CanonicalStore",
+    "line": 60,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "stats",
+    "scope": "CanonicalStore",
+    "line": 65,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "createRng",
+    "scope": "",
+    "line": 81,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "createDefaultIR",
+    "scope": "",
+    "line": 97,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "deepClone",
+    "scope": "",
+    "line": 143,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "class",
+    "name": "PromptCompiler",
+    "scope": "",
+    "line": 146,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "resolveAxisText",
+    "scope": "PromptCompiler",
+    "line": 149,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "resolveAxisLabel",
+    "scope": "PromptCompiler",
+    "line": 158,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toNatural",
+    "scope": "PromptCompiler",
+    "line": 163,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toFlowVeo",
+    "scope": "PromptCompiler",
+    "line": 187,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toHdlV8Json",
+    "scope": "PromptCompiler",
+    "line": 199,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toHdlText",
+    "scope": "PromptCompiler",
+    "line": 248,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toRefract",
+    "scope": "PromptCompiler",
+    "line": 262,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "compile",
+    "scope": "PromptCompiler",
+    "line": 278,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "validateHdlV8",
+    "scope": "PromptCompiler",
+    "line": 286,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "lintHdl4Gate",
+    "scope": "PromptCompiler",
+    "line": 297,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "scrubStubs",
+    "scope": "PromptCompiler",
+    "line": 313,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "analyzeAttentionCliff",
+    "scope": "PromptCompiler",
+    "line": 321,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "decompileText",
+    "scope": "PromptCompiler",
+    "line": 331,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "class",
+    "name": "VariationEngine",
+    "scope": "",
+    "line": 356,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "eligibleAxes",
+    "scope": "VariationEngine",
+    "line": 363,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "filterPool",
+    "scope": "VariationEngine",
+    "line": 371,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "generateCandidates",
+    "scope": "VariationEngine",
+    "line": 386,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "generateBatch",
+    "scope": "VariationEngine",
+    "line": 440,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "class",
+    "name": "HistoryStack",
+    "scope": "",
+    "line": 446,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "push",
+    "scope": "HistoryStack",
+    "line": 452,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "undo",
+    "scope": "HistoryStack",
+    "line": 457,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "redo",
+    "scope": "HistoryStack",
+    "line": 462,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "class",
+    "name": "StorageMigrationEngine",
+    "scope": "",
+    "line": 470,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "probeStorage",
+    "scope": "StorageMigrationEngine",
+    "line": 473,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "detectFormat",
+    "scope": "StorageMigrationEngine",
+    "line": 486,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "migrate",
+    "scope": "StorageMigrationEngine",
+    "line": 496,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "scanBrowserLegacyKeys",
+    "scope": "StorageMigrationEngine",
+    "line": 592,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "saveState",
+    "scope": "StorageMigrationEngine",
+    "line": 603,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "method",
+    "name": "loadState",
+    "scope": "StorageMigrationEngine",
+    "line": 612,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "$",
+    "scope": "",
+    "line": 641,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "toast",
+    "scope": "",
+    "line": 643,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "persistState",
+    "scope": "",
+    "line": 652,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "commitIR",
+    "scope": "",
+    "line": 657,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderTelemetry",
+    "scope": "",
+    "line": 664,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderProfileInputs",
+    "scope": "",
+    "line": 676,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderAxes",
+    "scope": "",
+    "line": 686,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderRefractSelectors",
+    "scope": "",
+    "line": 740,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderWorkbench",
+    "scope": "",
+    "line": 764,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderCandidates",
+    "scope": "",
+    "line": 778,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderCatalog",
+    "scope": "",
+    "line": 822,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderPhotometryCanvas",
+    "scope": "",
+    "line": 940,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderCampaign",
+    "scope": "",
+    "line": 963,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderVault",
+    "scope": "",
+    "line": 1018,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "switchView",
+    "scope": "",
+    "line": 1053,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderAll",
+    "scope": "",
+    "line": 1066,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "runSelfAudit",
+    "scope": "",
+    "line": 1080,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "bindEvents",
+    "scope": "",
+    "line": 1113,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_v13.html",
+    "script": 1,
+    "kind": "function",
+    "name": "saveCurrentToVault",
+    "scope": "",
+    "line": 1274,
+    "column": 5
+  }
+]

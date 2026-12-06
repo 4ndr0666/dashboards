@@ -1,0 +1,3018 @@
+{
+  "found": {
+    "FIELDS": {
+      "setting": "Location / set",
+      "lighting": "Lighting rig",
+      "gear": "BTS equipment",
+      "palette": "Color palette",
+      "camera": "Camera / optics",
+      "direction": "Subject / model direction",
+      "composition": "Composition",
+      "finish": "Editorial finish",
+      "shotScale": "Shot scale · ECU → EWS",
+      "material": "Material / surface response"
+    },
+    "MATRIX_PRESETS": {
+      "SIX_PANEL_COMPOSITE": {
+        "count": 6,
+        "panels": [
+          {
+            "scale": "FRONT MEDIUM CLOSE-UP (MCU)",
+            "directive": "SUPPINE"
+          },
+          {
+            "scale": "BIRDS EYE (BE)",
+            "directive": "AERIAL_VIEW, SLIGHTLY_IN_FRONT_OF_SUBJECT_LOOKING_DOWNWARD"
+          },
+          {
+            "scale": "FRONT EXTREME CLOSE-UP (ECU/XCU)",
+            "directive": "FULL_LENGTH_OF_RIB_CAGE, FINE_DETAILS, FABRIC_WEAVE, RAZOR_SHARP_FOCUS_ON_TEXTURED_SKIN"
+          },
+          {
+            "scale": "SIDE CLOSE-UP (SCU)",
+            "directive": "~45°_ROTATED_CLOCKWISE, CHEST_LEVEL, SLIGHTLY_TILTED_DOWNWARD"
+          },
+          {
+            "scale": "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)",
+            "directive": "~45°_ROTATED_CLOCKWISE_AND_SLIGHTLY_TILTED_DOWNWARD_FROM_8FT"
+          },
+          {
+            "scale": "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)",
+            "directive": "FULL_LENGTH_OF_RIB_CAGE, FABRIC_WEAVE, RAZOR-SHARP_FOCUS_ON_GLISTENING_SWEATBEADS_AND_TEXTURED_SKIN, SHALLOW_DEPTH_OF_FIELD, 100mm_MACRO_LENS_AT_f/2.8"
+          }
+        ]
+      },
+      "FOUR_PANEL_POSTERIOR_LOCK": {
+        "count": 4,
+        "panels": [
+          {
+            "scale": "P1_0x1 · PRONE REAR (MCU)",
+            "directive": "POSE: PRONE_ON_LINENS_BICEPS_FEMORIS_TO_ACROMION_PROCESS, ACTION: READING_BOOK, ORIENTATION: 180_DEGREE"
+          },
+          {
+            "scale": "P2_0x2 · STANDING MIRROR (FS)",
+            "directive": "POSE: STANDING_NEUTRAL, ACTION: LOOKING_IN_MIRROR, GAZE: WINDOW_FIXATED, ANGLE: 180_DEGREE"
+          },
+          {
+            "scale": "P3_0x3 · WORMS-EYE REAR (WE)",
+            "directive": "CROP: WORMS_EYE_FULL_REAR_VIEW_FACING, ACTION: UNAWARE_CANDID_NATURAL_LEG_SPLAY, TEXTURE: MESH_ON_SKIN"
+          },
+          {
+            "scale": "P4_0x4 · REAR PROFILE TILT (MCU)",
+            "directive": "POSE: FOWLERS_LITHOTOMY_OR_JACKKNIFE, ACTION: HIP_EXTENSION_SPLIT, ANGLE: REAR_PROFILE_TILT"
+          }
+        ]
+      },
+      "FIVE_PANEL_POSTERIOR_LOCK": {
+        "count": 5,
+        "panels": [
+          {
+            "scale": "P1_0x1 · PRONE ON LINENS (MS)",
+            "directive": "POSE: PRONE_ON_LINENS_REAR, ACTION: READING_BOOK, ORIENTATION: 180_DEGREE"
+          },
+          {
+            "scale": "P2_0x2 · WINDOW FIXATED (MS)",
+            "directive": "POSE: STANDING_NEUTRAL, ACTION: LOOKING_IN_MIRROR, GAZE: WINDOW_FIXATED, ANGLE: 180_DEGREE"
+          },
+          {
+            "scale": "P3_0x3 · EXTREME MACRO REAR (ECU/XCU)",
+            "directive": "CROP: EXTREME_MACRO_REAR, FOCUS: NAPE_TO_HAMSTRING_START, TEXTURE: RIBBED_COTTON_ON_SKIN"
+          },
+          {
+            "scale": "P4_0x4 · LATERAL CURL REAR (MCU)",
+            "directive": "POSE: LATERAL_CURL_REAR, ACTION: KNEES_TO_CHEST, ANGLE: REAR_PROFILE_TILT"
+          },
+          {
+            "scale": "P5_0x5 · KNEELING SILHOUETTE (FS)",
+            "directive": "POSE: KNEELING_REAR, ACTION: PEERING_THROUGH_CURTAIN, LIGHTING: SILHOUETTE_CONTOUR"
+          }
+        ]
+      },
+      "SIX_PANEL_WORMSEYE_360": {
+        "count": 6,
+        "panels": [
+          {
+            "scale": "REAR MEDIUM CLOSE-UP (MCU)",
+            "directive": "From the back and knee up; intimate framing of the main subject"
+          },
+          {
+            "scale": "WORMS-EYE STRAIGHT UP (NADIR)",
+            "directive": "Extreme low-angle nadir perspective looking straight up against light source"
+          },
+          {
+            "scale": "THREE-QUARTER DRAMATIC LOW ANGLE (TQLA)",
+            "directive": "~45° rotated clockwise and slightly tilted up from ground level"
+          },
+          {
+            "scale": "WORMS-EYE UNDERNEATH (WE)",
+            "directive": "Ground-plane perspective tilted up 90 degrees with foreshortened foreground"
+          },
+          {
+            "scale": "REAR WORMS-EYE LOW ANGLE (RWE)",
+            "directive": "Ground-level rear-facing tracking shot angled steeply upward"
+          },
+          {
+            "scale": "WORMS-EYE CORE LOW ANGLE (WE-CORE)",
+            "directive": "Dramatic low angle centered looking up into the core of the composition"
+          }
+        ]
+      },
+      "THREE_PANEL_TRIPTYCH": {
+        "count": 3,
+        "panels": [
+          {
+            "scale": "PANEL 1 · FRONT FACING (FS)",
+            "directive": "Full-body front-facing view with identical anatomical proportions and posture"
+          },
+          {
+            "scale": "PANEL 2 · THREE-QUARTER SIDE (FS)",
+            "directive": "Full-body 3/4 side profile view highlighting garment drape and contour"
+          },
+          {
+            "scale": "PANEL 3 · REAR VIEW (FS)",
+            "directive": "Full-body 180-degree back view preserving exact outfit and lighting continuity"
+          }
+        ]
+      },
+      "TWO_PANEL_DUOTYCH": {
+        "count": 2,
+        "panels": [
+          {
+            "scale": "LEFT PANEL · FORWARD POSE (FS)",
+            "directive": "Full forward-facing pose, sharp subject focus on reflective acrylic studio floor"
+          },
+          {
+            "scale": "RIGHT PANEL · REAR POSE (FS)",
+            "directive": "Full rear-facing pose, head slightly turned, sculptural underkicker chiaroscuro"
+          }
+        ]
+      },
+      "FOUR_PANEL_LIGHT_STUDY": {
+        "count": 4,
+        "panels": [
+          {
+            "scale": "PANEL 1 · FRONTAL KEY (MS)",
+            "directive": "Subject facing harsh direct studio spotlight; maximum dermal micro-contrast"
+          },
+          {
+            "scale": "PANEL 2 · BACKLIT SILHOUETTE (FS)",
+            "directive": "Subject in profile against high-flux backlight showcasing through-fabric subsurface scattering"
+          },
+          {
+            "scale": "PANEL 3 · THREE-QUARTER RAKING (MCU)",
+            "directive": "Strong lateral key light grazing fabric weave and clavicle contours"
+          },
+          {
+            "scale": "PANEL 4 · OVERHEAD TOP-DOWN (FS)",
+            "directive": "Directly beneath zenith spotlight with deep velvet floor shadows"
+          }
+        ]
+      },
+      "EIGHT_PANEL_ISO_GRID": {
+        "count": 8,
+        "panels": [
+          {
+            "scale": "R1C1 · FRONT NEUTRAL (FS)",
+            "directive": "Front-facing, arms relaxed at sides, direct gaze, neutral expression"
+          },
+          {
+            "scale": "R1C2 · CONTRAPPOSTO 3/4 (FS)",
+            "directive": "Three-quarter view, body angled in contrapposto stance, head rotated"
+          },
+          {
+            "scale": "R1C3 · CROUCHING COMPACT (MS)",
+            "directive": "Squatting/crouching low compression, hands on knees, direct gaze"
+          },
+          {
+            "scale": "R1C4 · SEATED PROFILE (MS)",
+            "directive": "Seated on clear acrylic stool, posture straight, hands resting on hip"
+          },
+          {
+            "scale": "R2C1 · REAR FULL BACK (FS)",
+            "directive": "Rear view, full back facing camera, head slightly turned"
+          },
+          {
+            "scale": "R2C2 · 90° SIDE PROFILE (FS)",
+            "directive": "Exact 90-degree lateral profile, relaxed arm and clean silhouette"
+          },
+          {
+            "scale": "R2C3 · RAISED ARM SHIFT (FS)",
+            "directive": "Standing, one arm raised near head, weight shifted onto back leg"
+          },
+          {
+            "scale": "R2C4 · STERNUM MACRO (ECU/XCU)",
+            "directive": "Tight macro close-up on sternum, ribcage topography and fabric weave"
+          }
+        ]
+      },
+      "NINE_PANEL_3X3": {
+        "count": 9,
+        "panels": [
+          {
+            "scale": "P1 (TOP-LEFT) · SEATED STRETCH (MS)",
+            "directive": "Seated on bed edge facing away, arms stretched high elongating spine"
+          },
+          {
+            "scale": "P2 (TOP-MID) · PRONE READING (MS)",
+            "directive": "Lying prone on crisp white linens propped on elbows reading an open book"
+          },
+          {
+            "scale": "P3 (TOP-RIGHT) · WAKEFUL 3/4 (MCU)",
+            "directive": "3/4 rear angle seated, sharp focus on shoulder blade tension"
+          },
+          {
+            "scale": "P4 (MID-LEFT) · WINDOW TURN (MS)",
+            "directive": "Seated cross-legged holding warm ceramic mug, head turned toward sunlit window"
+          },
+          {
+            "scale": "P5 (CENTER) · NAPE MACRO (ECU/XCU)",
+            "directive": "Extreme macro close-up on nape geometry, upper spine and ribbed neckline"
+          },
+          {
+            "scale": "P6 (MID-RIGHT) · SIDE REST (MS)",
+            "directive": "Lying on side hugging white pillow, head facing away from camera"
+          },
+          {
+            "scale": "P7 (BOT-LEFT) · UPDOS NAPE (MCU)",
+            "directive": "Seated rear view with both arms raised tying hair into messy bun"
+          },
+          {
+            "scale": "P8 (BOT-MID) · LATERAL CURL (MS)",
+            "directive": "Curled in loose fetal position on side, rear-profile tilt"
+          },
+          {
+            "scale": "P9 (BOT-RIGHT) · CURTAIN BACKLIGHT (FS)",
+            "directive": "Kneeling peering through sheer white curtain with glowing backlit contour"
+          }
+        ]
+      }
+    },
+    "PANEL_SCALE_OPTIONS": [
+      "FRONT MEDIUM CLOSE-UP (MCU)",
+      "BIRDS EYE (BE)",
+      "FRONT EXTREME CLOSE-UP (ECU/XCU)",
+      "SIDE CLOSE-UP (SCU)",
+      "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)",
+      "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)",
+      "WORMS-EYE SIDE CLOSE-UP (WE)",
+      "FRONT FISH EYE (FE)",
+      "FRONT CLOSE-UP (CU)",
+      "FRONT WIDE SHOT (WS)",
+      "THREE QUARTER SIDE VIEW (TQHS)",
+      "REAR MEDIUM CLOSE-UP (RMCU)",
+      "WORMS-EYE STRAIGHT UP (NADIR)"
+    ],
+    "MATERIAL_PHYSICS_PRESETS": {
+      "slip": {
+        "adhesionLogic": "Fabric wraps flush and tight against the damp skin topography, clinging flatly over the ribcage, sternum, and clavicle bone structures with zero loose gaps or sagging cloth pockets",
+        "opacityLogic": "Fabric transparency scales dynamically with tension; material shifts from opaque white to a semi-translucent alpha layer where stretched tight across physical peaks, revealing the muted skin tones underneath",
+        "sheenLogic": "Anisotropic silk reflection mapping direct flash glare along tight fabric folds and fine micro-wrinkles",
+        "drape": {
+          "microFiber": "HIGH",
+          "deformity": "MEDIUM",
+          "gravity": "LOW",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "TRUE"
+        }
+      },
+      "camisole": {
+        "adhesionLogic": "10-denier equivalent tension ribbed cotton camisole hugging dorsal topography, spinal alveolus, and scapular wings with natural skin-contact compression",
+        "opacityLogic": "PRIMARY_STRESS: [SPINAL_RIDGE, SHOULDER_BLADES, GLUTEAL_CONTOUR] -> EFFECT: TEXTURE_THINNING + SPECULAR_INCREASE_ON_RIBS",
+        "sheenLogic": "Matte ribbed cotton definition with subsurface scattering max and radiant skin luminosity",
+        "drape": {
+          "microFiber": "HIGH",
+          "deformity": "LOW",
+          "gravity": "MEDIUM",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "FALSE"
+        }
+      },
+      "athletic": {
+        "adhesionLogic": "Single-layer 80-denier form-fitting performance weave sculpting muscle tone and anatomical posture without distortion",
+        "opacityLogic": "Inversely opaque breathable weave with through-fabric diffuse bounce and subtle stretch elasticity across active joints",
+        "sheenLogic": "Micro-facet subsurface scattering under directional studio lighting with minimal refined perspiration sheen",
+        "drape": {
+          "microFiber": "ULTRA",
+          "deformity": "LOW",
+          "gravity": "LOW",
+          "weave": "HIGH",
+          "sssPass": "ON",
+          "adhesionCoeff": "ULTRA",
+          "moisture": "TRUE"
+        }
+      }
+    },
+    "TEXT_RECON_PRESETS": {
+      "none": {
+        "literal": "NO_TEXT",
+        "font": "NO_TEXT",
+        "plane": "NO_TEXT"
+      },
+      "lipstick": {
+        "literal": "See you soon...",
+        "font": "Imperfect handwritten finger-scrawled red lipstick lettering",
+        "plane": "Directly on the physical XY-surface plane of the mirror glass, sharp and legible"
+      },
+      "mascara": {
+        "literal": "this_is_how_it_ends",
+        "font": "mascara_run_down_surface",
+        "plane": "scratched_into_door_paint"
+      },
+      "athletic": {
+        "literal": "MOVE WITH INTENTION",
+        "font": "Small clean minimalist geometric sans-serif white typography",
+        "plane": "Centered cleanly near the lower frame margin without obscuring subject silhouette"
+      }
+    },
+    "SEMANTIC_CONCEPT_GRAPH": {
+      "clandestine": [
+        "nocturnal",
+        "night",
+        "alley",
+        "noir",
+        "shadow",
+        "chiaroscuro",
+        "dark",
+        "secret",
+        "stealth",
+        "underground",
+        "rain",
+        "neon"
+      ],
+      "noir": [
+        "clandestine",
+        "shadow",
+        "chiaroscuro",
+        "venetian",
+        "blind",
+        "rain",
+        "alley",
+        "night",
+        "monochrome",
+        "contrast",
+        "hard"
+      ],
+      "intimate": [
+        "bedroom",
+        "vanity",
+        "mirror",
+        "linens",
+        "candid",
+        "selfie",
+        "boudoir",
+        "morning",
+        "soft",
+        "close-up",
+        "skin",
+        "slip"
+      ],
+      "futuristic": [
+        "sci-fi",
+        "cybernetic",
+        "exosuit",
+        "circuitry",
+        "neon",
+        "anamorphic",
+        "chrome",
+        "laser",
+        "lightsaber",
+        "onyx",
+        "plasma"
+      ],
+      "couture": [
+        "luxury",
+        "gala",
+        "runway",
+        "editorial",
+        "silk",
+        "velvet",
+        "designer",
+        "atelier",
+        "museum",
+        "opera",
+        "chandelier"
+      ],
+      "macro": [
+        "ecu",
+        "xcum",
+        "ecum",
+        "pores",
+        "dermal",
+        "sweatbeads",
+        "vellus",
+        "weave",
+        "100mm",
+        "120mm",
+        "65mm",
+        "micro",
+        "magnifying"
+      ],
+      "athletic": [
+        "yoga",
+        "boxing",
+        "fitness",
+        "active",
+        "80-denier",
+        "stretch",
+        "movement",
+        "kinetic",
+        "squat",
+        "stride",
+        "jump"
+      ],
+      "aquatic": [
+        "water",
+        "pool",
+        "waterfall",
+        "lagoon",
+        "beach",
+        "ocean",
+        "waves",
+        "wet",
+        "moisture",
+        "caustic",
+        "ripple",
+        "subterranean"
+      ],
+      "sheer": [
+        "translucent",
+        "transparent",
+        "10-denier",
+        "low-denier",
+        "mesh",
+        "alpha",
+        "backlit",
+        "subsurface",
+        "scattering",
+        "adhesion"
+      ],
+      "storyboard": [
+        "6p",
+        "4p",
+        "5p",
+        "9p",
+        "8p",
+        "3p",
+        "2p",
+        "panels",
+        "composite",
+        "grid",
+        "sequence",
+        "triptych",
+        "duotych",
+        "narrative"
+      ]
+    },
+    "HDL_V8_JSON_SCHEMA": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:4ndr0prompts:hdl:v8",
+      "title": "4ndr0prompts HDL v8 — Finalized 7-Block Canonical Schema",
+      "description": "Normative seven-block HDL structure (!INIT_MEM_LOCK, !EXEC_PHOTOMETRY, !EXEC_ENVIRONMENT, !EXEC_BIO_DERMAL_MAPPING, !EXEC_MATERIAL_PHYSICS, !EXEC_COMPOSITION_MATRIX, !INIT_VALIDATION).",
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "!INIT_MEM_LOCK": {
+          "$ref": "#/$defs/initMemLock"
+        },
+        "!EXEC_PHOTOMETRY": {
+          "$ref": "#/$defs/execPhotometry"
+        },
+        "!EXEC_ENVIRONMENT": {
+          "$ref": "#/$defs/execEnvironment"
+        },
+        "!EXEC_BIO_DERMAL_MAPPING": {
+          "$ref": "#/$defs/execBioDermalMapping"
+        },
+        "!EXEC_MATERIAL_PHYSICS": {
+          "$ref": "#/$defs/execMaterialPhysics"
+        },
+        "!EXEC_COMPOSITION_MATRIX": {
+          "$ref": "#/$defs/execCompositionMatrix"
+        },
+        "!INIT_VALIDATION": {
+          "$ref": "#/$defs/initValidation"
+        }
+      },
+      "required": [
+        "!INIT_MEM_LOCK",
+        "!EXEC_PHOTOMETRY",
+        "!EXEC_ENVIRONMENT",
+        "!EXEC_BIO_DERMAL_MAPPING",
+        "!EXEC_MATERIAL_PHYSICS",
+        "!EXEC_COMPOSITION_MATRIX",
+        "!INIT_VALIDATION"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "nonEmptyString": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonEmptyStringArray": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "initMemLock": {
+          "type": "object",
+          "properties": {
+            "SYSTEM_REFERENCE_INPUT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "BIOMETRIC_LOCK": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "IDENTITY_DRIFT_CONTROL": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "STRUCTURAL_NON-DEVIATION": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "UNALTERABLE": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            },
+            "INHIBIT": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "required": [
+            "SYSTEM_REFERENCE_INPUT",
+            "BIOMETRIC_LOCK",
+            "IDENTITY_DRIFT_CONTROL",
+            "STRUCTURAL_NON-DEVIATION",
+            "UNALTERABLE",
+            "INHIBIT"
+          ],
+          "additionalProperties": true
+        },
+        "paddingBlock": {
+          "type": "object",
+          "properties": {
+            "TOP_OF_HEAD": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "TOP_OF_HEAD_AMOUNT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "BOTTOM_OF_TORSO": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "required": [
+            "TOP_OF_HEAD",
+            "TOP_OF_HEAD_AMOUNT",
+            "BOTTOM_OF_TORSO"
+          ],
+          "additionalProperties": false
+        },
+        "photonicVectors": {
+          "type": "object",
+          "properties": {
+            "PHOTONIC_ENERGY": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ENERGY_CONSERVATION_COMPLIANT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "RIM_LIGHT_SCATTERING_PASS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "EPIDERMAL_TRANSLUCENCY_PASS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "THROUGH_FABRIC_DIFFUSE_BOUNCE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PHOTON_TRANSMISSION_RATIO": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "MEAN_FREE_PATH_SCATTERING": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "BACKLIT_SUBSURFACE_GLOW": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "FRESNEL_REFLECTION_COEFFICIENT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SPECULAR_HIGHLIGHT_LOBE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "LAMBERTIAN_DIFFUSE_REFLECTANCE": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "required": [
+            "PHOTONIC_ENERGY",
+            "ENERGY_CONSERVATION_COMPLIANT",
+            "RIM_LIGHT_SCATTERING_PASS",
+            "EPIDERMAL_TRANSLUCENCY_PASS",
+            "THROUGH_FABRIC_DIFFUSE_BOUNCE",
+            "PHOTON_TRANSMISSION_RATIO",
+            "MEAN_FREE_PATH_SCATTERING",
+            "BACKLIT_SUBSURFACE_GLOW",
+            "FRESNEL_REFLECTION_COEFFICIENT",
+            "SPECULAR_HIGHLIGHT_LOBE",
+            "LAMBERTIAN_DIFFUSE_REFLECTANCE"
+          ],
+          "additionalProperties": false
+        },
+        "execPhotometry": {
+          "type": "object",
+          "properties": {
+            "STYLE_OF": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            },
+            "ASPECT-RATIO": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SHOT-TYPE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "CAMERA_PERSPECTIVE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "FRAMING": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PADDING": {
+              "$ref": "#/$defs/paddingBlock"
+            },
+            "HARDWARE_EMULATION": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "OPTICAL_HARDWARE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "APERTURE_SETTING": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SHUTTER_AESTHETIC": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "KEY_LIGHT_CHARACTER": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyStringArray"
+                },
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                }
+              ]
+            },
+            "FILL_LIGHT_CHARACTER": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyStringArray"
+                },
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                }
+              ]
+            },
+            "SHADOW_PROFILE": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PHOTONIC_VECTORS": {
+              "$ref": "#/$defs/photonicVectors"
+            }
+          },
+          "required": [
+            "STYLE_OF",
+            "ASPECT-RATIO",
+            "SHOT-TYPE",
+            "CAMERA_PERSPECTIVE",
+            "FRAMING",
+            "PADDING",
+            "HARDWARE_EMULATION",
+            "OPTICAL_HARDWARE",
+            "APERTURE_SETTING",
+            "SHUTTER_AESTHETIC",
+            "KEY_LIGHT_CHARACTER",
+            "FILL_LIGHT_CHARACTER",
+            "SHADOW_PROFILE",
+            "PHOTONIC_VECTORS"
+          ],
+          "additionalProperties": true
+        },
+        "compositionDepth": {
+          "type": "object",
+          "properties": {
+            "FOREGROUND": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "MIDGROUND": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "BACKGROUND": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "required": [
+            "FOREGROUND",
+            "MIDGROUND",
+            "BACKGROUND"
+          ],
+          "additionalProperties": false
+        },
+        "execEnvironment": {
+          "type": "object",
+          "properties": {
+            "LOCATION": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "GLASS_SURFACE_METRICS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "COMPOSITION_DEPTH": {
+              "$ref": "#/$defs/compositionDepth"
+            }
+          },
+          "required": [
+            "LOCATION",
+            "GLASS_SURFACE_METRICS",
+            "COMPOSITION_DEPTH"
+          ],
+          "additionalProperties": true
+        },
+        "execBioDermalMapping": {
+          "type": "object",
+          "properties": {
+            "SKIN_TOPOGRAPHY_LOGIC": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SURFACE_MICRO_ELEMENTS": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            },
+            "REFLECTANCE_MAP": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "HIGH_PRECISION_REPLICATION": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "required": [
+            "SKIN_TOPOGRAPHY_LOGIC",
+            "SURFACE_MICRO_ELEMENTS",
+            "REFLECTANCE_MAP",
+            "HIGH_PRECISION_REPLICATION"
+          ],
+          "additionalProperties": true
+        },
+        "drapeAndTensionLogic": {
+          "type": "object",
+          "properties": {
+            "MICRO_FIBER_DRAPE_PHYSICS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "LOW_TENSILE_STRUCTURAL_DEFORMITY": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "GRAVITY_WEIGHTED_FOLDS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SUB_MICRON_WEAVE_DENSITY": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "LOW_DENIER_SSS_PASS": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "SURFACE_ADHESION_COEFFICIENT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "required": [
+            "MICRO_FIBER_DRAPE_PHYSICS",
+            "LOW_TENSILE_STRUCTURAL_DEFORMITY",
+            "GRAVITY_WEIGHTED_FOLDS",
+            "SUB_MICRON_WEAVE_DENSITY",
+            "LOW_DENIER_SSS_PASS",
+            "SURFACE_ADHESION_COEFFICIENT",
+            "FULLY_SATURATED_WITH_ATMOSPHERIC_MOISTURE"
+          ],
+          "additionalProperties": false
+        },
+        "execMaterialPhysics": {
+          "type": "object",
+          "properties": {
+            "WARDROBE_SPECIFICATION": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "OPACITY": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/nonEmptyStringArray"
+                },
+                {
+                  "$ref": "#/$defs/nonEmptyString"
+                }
+              ]
+            },
+            "TEXTILE_SURFACE_SHEEN": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "DRAPE_AND_TENSION_LOGIC": {
+              "$ref": "#/$defs/drapeAndTensionLogic"
+            }
+          },
+          "required": [
+            "WARDROBE_SPECIFICATION",
+            "OPACITY",
+            "TEXTILE_SURFACE_SHEEN",
+            "DRAPE_AND_TENSION_LOGIC"
+          ],
+          "additionalProperties": true
+        },
+        "execCompositionMatrix": {
+          "type": "object",
+          "properties": {
+            "LAYOUT": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 1": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 2": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 3": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 4": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 5": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 6": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 7": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 8": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "PANEL 9": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "required": [
+            "LAYOUT",
+            "PANEL 1"
+          ],
+          "additionalProperties": true
+        },
+        "requiredChecks": {
+          "type": "object",
+          "properties": {
+            "GLOBAL_NEGATIVE_BIAS": {
+              "$ref": "#/$defs/nonEmptyStringArray"
+            }
+          },
+          "required": [
+            "GLOBAL_NEGATIVE_BIAS"
+          ],
+          "additionalProperties": true
+        },
+        "initValidation": {
+          "type": "object",
+          "properties": {
+            "REQUIRED_CHECKS": {
+              "$ref": "#/$defs/requiredChecks"
+            }
+          },
+          "required": [
+            "REQUIRED_CHECKS"
+          ],
+          "additionalProperties": true
+        }
+      }
+    },
+    "WARDROBE_ARCHETYPES": [
+      {
+        "label": "10D Vintage Silk Slip",
+        "wardrobe": "Single-layer, 10-denier white vintage bias-cut silk slip dress with raw lace border trim along the neckline",
+        "physics": {
+          "adhesionLogic": "Fabric wraps flush and tight against damp skin topography over clavicle, sternum, and ribcage structures with zero loose gaps",
+          "opacityLogic": "10-denier silk transparency scales dynamically with tension; shifts from opaque ivory to semi-translucent alpha across physical peaks",
+          "sheenLogic": "Anisotropic bias-cut silk reflection mapping direct flash glare along tight fabric folds and fine micro-wrinkles",
+          "microFiber": "HIGH",
+          "deformity": "MEDIUM",
+          "gravity": "LOW",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "TRUE"
+        }
+      },
+      {
+        "label": "Plunging White Tank Top",
+        "wardrobe": "Oversized, single-layer, low-denier weathered white cotton tank top with a deep plunging neckline",
+        "physics": {
+          "adhesionLogic": "Single-layer low-denier cotton fully saturated with atmospheric moisture, clinging with high surface adhesion to torso contours",
+          "opacityLogic": "Inverse opacity gradient mapping: transitions from opaque white in relaxed folds to semi-translucent alpha over stretched peaks",
+          "sheenLogic": "Backlit subsurface scattering through fine weave with crisp specular highlights on damp surface moisture",
+          "microFiber": "HIGH",
+          "deformity": "MEDIUM",
+          "gravity": "LOW",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "TRUE"
+        }
+      },
+      {
+        "label": "10D Ribbed Camisole",
+        "wardrobe": "Soft white 10-denier-equivalent ribbed cotton camisole paired with minimalist cotton briefs",
+        "physics": {
+          "adhesionLogic": "10-denier-equivalent ribbed cotton knit stretches taut across spinal ridge, shoulder blades, and dorsal contours",
+          "opacityLogic": "Dynamic stress-response opacity; knit thins and increases subsurface light transmission across high-tension anatomical nodes",
+          "sheenLogic": "Matte ribbed cotton micro-texture with soft grazing rim-light definition along stretched knit channels",
+          "microFiber": "HIGH",
+          "deformity": "LOW",
+          "gravity": "MEDIUM",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "FALSE"
+        }
+      },
+      {
+        "label": "Sheer Mesh Exosuit",
+        "wardrobe": "Sheer form-fitting white sleeveless low-denier exosuit with transparent mesh panels and iridescent waist circuitry",
+        "physics": {
+          "adhesionLogic": "Vacuum-adhesion synthetic filament mesh hugs anatomical pivot points and muscular topography with zero slack",
+          "opacityLogic": "Linear opacity decay (0.70 ghosting) under tension with transparent mesh panels over torso and legs",
+          "sheenLogic": "High-index specular highlights on taut synthetic filaments contrasted with warm subsurface skin glow",
+          "microFiber": "ULTRA",
+          "deformity": "LOW",
+          "gravity": "LOW",
+          "weave": "LOW",
+          "sssPass": "ON",
+          "adhesionCoeff": "ULTRA",
+          "moisture": "TRUE"
+        }
+      },
+      {
+        "label": "80D Athletic Set",
+        "wardrobe": "Form-fitting 80-denier matte cotton-elastane athletic crop top and high-tension training shorts",
+        "physics": {
+          "adhesionLogic": "4-way stretch 80-denier athletic jersey conforms under kinetic tension with realistic compression creases",
+          "opacityLogic": "Controlled high-tension sheer response across primary flex points while retaining structural seam integrity",
+          "sheenLogic": "Satin-matte elastane sheen catching directional studio rim light and perspiration micro-beads",
+          "microFiber": "HIGH",
+          "deformity": "MEDIUM",
+          "gravity": "MEDIUM",
+          "weave": "MEDIUM",
+          "sssPass": "ON",
+          "adhesionCoeff": "HIGH",
+          "moisture": "TRUE"
+        }
+      },
+      {
+        "label": "Structured Couture Gown",
+        "wardrobe": "Architectural floor-length obsidian silk-velvet couture gown with sculpted boning and bias-cut train",
+        "physics": {
+          "adhesionLogic": "Structured couture tailoring with crisp bodice contact and cascading gravity-weighted floor folds",
+          "opacityLogic": "100% opaque high-density couture weave with deep light absorption in velvet shadow valleys",
+          "sheenLogic": "Directional grazing rim highlights along velvet pile and silk-satin lapel Piping",
+          "microFiber": "HIGH",
+          "deformity": "LOW",
+          "gravity": "ULTRA",
+          "weave": "HIGH",
+          "sssPass": "OFF",
+          "adhesionCoeff": "MEDIUM",
+          "moisture": "FALSE"
+        }
+      }
+    ],
+    "PRODUCT_ARCHETYPES": [
+      {
+        "label": "Dew-Covered Strawberry",
+        "subject": "a dew-covered strawberry",
+        "focus": "crystalline water droplets, refractive meniscus, and recessed seed achenes"
+      },
+      {
+        "label": "Luxury Wristwatch Face",
+        "subject": "a luxury mechanical chronograph wristwatch face",
+        "focus": "brushed tourbillon escapement, beveled sapphire crystal, and guilloché dial indices"
+      },
+      {
+        "label": "Vintage Pocket Watch",
+        "subject": "an open brass vintage pocket watch",
+        "focus": "micro-machined gear teeth, ruby jewel bearings, and engraved balance wheel"
+      },
+      {
+        "label": "Polished Gemstone",
+        "subject": "a faceted emerald-cut tourmaline gemstone",
+        "focus": "internal refractive dispersion planes, razor-sharp facet junctions, and caustic light splits"
+      },
+      {
+        "label": "Fresh Espresso Crema",
+        "subject": "a freshly pulled double espresso in a porcelain demitasse",
+        "focus": "micro-bubble tiger-striping across golden-brown crema and rising aromatic steam"
+      },
+      {
+        "label": "Antique Fountain Pen",
+        "subject": "an engraved 18k gold fountain pen nib",
+        "focus": "iridium breather hole, capillary ink slit, and specular scrollwork engraving"
+      }
+    ],
+    "WORKFLOW_GOALS": {
+      "portrait": {
+        "label": "Beauty & portrait",
+        "detail": "Face, expression and reference continuity",
+        "profile": "nikon_d850_85",
+        "scale": "CU"
+      },
+      "environment": {
+        "label": "Environmental story",
+        "detail": "Architecture, subject and production context",
+        "profile": "arri_mini_cooke_40",
+        "scale": "WS"
+      },
+      "macro": {
+        "label": "Extreme macro",
+        "detail": "A small detail fills the frame",
+        "profile": "canon_5d_mpe65",
+        "scale": "ECU"
+      },
+      "cinema": {
+        "label": "Google Flow cinema clip",
+        "detail": "Veo 3.1 camera trajectory, Ingredients & native audio",
+        "profile": "sony_venice_55",
+        "scale": "MS",
+        "flowMode": true
+      },
+      "documentary": {
+        "label": "Backstage documentary",
+        "detail": "Practical light and natural production moments",
+        "profile": "canon_c300_50",
+        "scale": "MS"
+      },
+      "commercial": {
+        "label": "Commercial detail",
+        "detail": "Product surfaces, textiles and precise focus",
+        "profile": "phase_one_120",
+        "scale": "MCU"
+      }
+    },
+    "GOOGLE_FLOW_ARCHETYPES": [
+      {
+        "id": "cinematic-dolly",
+        "label": "Veo 3.1 Dolly-In Hero",
+        "modelTarget": "veo-3.1-quality",
+        "generationMode": "ingredients-to-video",
+        "cameraTrajectoryCode": "DOLLY_IN",
+        "cameraMotion": "Slow, stabilized 24fps dolly-in along the Z-axis toward the subject with subtle foreground bokeh and three-dimensional parallax separation",
+        "motionPacing": "Measured 24fps cinema cadence with natural micro-expressions, chest breathing mechanics, and physically accurate textile inertia",
+        "durationSec": 8,
+        "scenebuilderTransition": "MATCH_CUT_CONTINUITY",
+        "firstFrameLock": "Lock initial frame to exact reference posture, facial geometry, and calibrated key/fill lighting ratio",
+        "lastFrameTarget": "Settle on intimate medium close-up with razor-sharp eye catchlights and zero identity or garment drift",
+        "audio": {
+          "enabled": true,
+          "ambience": "Authentic acoustic room tone matching the architectural volume with subtle air movement and spatial depth",
+          "foleySfx": "Delicate textile rustle, soft footsteps on the studio floor surface, and restrained camera shutter actuation clicks",
+          "musicScore": "Minimalist atmospheric low-register analog synth pulse mixed -18 LUFS beneath foley",
+          "dialogue": "NO_DIALOGUE"
+        }
+      },
+      {
+        "id": "orbital-parallax",
+        "label": "180° Parallax Orbit",
+        "modelTarget": "veo-3.1-quality",
+        "generationMode": "ingredients-to-video",
+        "cameraTrajectoryCode": "ORBIT_ARC",
+        "cameraMotion": "Smooth 180-degree orbital tracking arc around the subject at constant radius, showcasing dynamic specular light wrap and garment drape",
+        "motionPacing": "Fluid continuous 24fps orbital motion with subtle head turn maintaining eyeline lock with the lens",
+        "durationSec": 8,
+        "scenebuilderTransition": "EYELINE_BRIDGE",
+        "firstFrameLock": "Three-quarter frontal stance anchored in primary key light cone",
+        "lastFrameTarget": "Sculptural profile/posterior angle catching rim-light separation across fabric weave",
+        "audio": {
+          "enabled": true,
+          "ambience": "Spacious gallery acoustics with warm low-frequency resonance",
+          "foleySfx": "Subtle floor contact weight shift and anisotropic silk/cotton movement",
+          "musicScore": "Restrained cello harmonic drone with crisp transient clarity",
+          "dialogue": "NO_DIALOGUE"
+        }
+      },
+      {
+        "id": "frames-bridge",
+        "label": "Frames-to-Video Bridge",
+        "modelTarget": "veo-3.1-quality",
+        "generationMode": "frames-to-video",
+        "cameraTrajectoryCode": "CRANE_PEDESTAL",
+        "cameraMotion": "Vertical pedestal crane sweep rising from low-angle full-length framing to eye-level medium portrait",
+        "motionPacing": "Interpolated keyframe-to-keyframe temporal bridge with physically plausible cloth settle and hair follow-through",
+        "durationSec": 8,
+        "scenebuilderTransition": "MATCH_CUT_CONTINUITY",
+        "firstFrameLock": "FIRST_FRAME_KEYFRAME: Full-body low-angle hero stance with taut garment drape",
+        "lastFrameTarget": "LAST_FRAME_KEYFRAME: Eye-level medium close-up with composed gaze and settled hem folds",
+        "audio": {
+          "enabled": true,
+          "ambience": "Quiet luxury atelier room tone with soft environmental reflections",
+          "foleySfx": "Gentle crane cable whisper and crisp fabric tension release",
+          "musicScore": "Subtle sub-bass swell resolving on the final keyframe beat",
+          "dialogue": "NO_DIALOGUE"
+        }
+      },
+      {
+        "id": "macro-slowmo",
+        "label": "Macro Specular Slow-Mo",
+        "modelTarget": "veo-3.1-quality",
+        "generationMode": "ingredients-to-video",
+        "cameraTrajectoryCode": "MACRO_RACK_FOCUS",
+        "cameraMotion": "Ultra-stabilized macro probe rail glide with precision shallow-DOF rack focus across micro-textures and specular highlights",
+        "motionPacing": "High-speed 120fps optical slow-motion rendered at 24fps, capturing micro-droplet refraction and individual fiber tension",
+        "durationSec": 6,
+        "scenebuilderTransition": "LUMA_DISSOLVE",
+        "firstFrameLock": "Foreground bokeh highlights softly defocused before racking onto primary focal plane",
+        "lastFrameTarget": "Tack-sharp extreme close-up locked on crystalline surface micro-geometry and subsurface glow",
+        "audio": {
+          "enabled": true,
+          "ambience": "Intimate close-mic studio silence with hyper-detailed proximity presence",
+          "foleySfx": "Crystalline micro-acoustic texture, delicate fiber tension, and subtle lens focus motor",
+          "musicScore": "Pure glass harmonic overtone, minimal and crystalline",
+          "dialogue": "NO_DIALOGUE"
+        }
+      },
+      {
+        "id": "bts-verite",
+        "label": "BTS Cinema Vérité",
+        "modelTarget": "veo-3.1-fast",
+        "generationMode": "text-to-video",
+        "cameraTrajectoryCode": "HANDHELD_VERITE",
+        "cameraMotion": "Organic handheld 35mm documentary camera movement with authentic breathing micro-sway and framing adjustments",
+        "motionPacing": "Natural real-time behind-the-scenes production energy with strobe flash pops and candid posture shifts",
+        "durationSec": 8,
+        "scenebuilderTransition": "WHIP_PAN_BRIDGE",
+        "firstFrameLock": "Candid behind-the-scenes framing flanked by C-stands and modifiers at outer frame edges",
+        "lastFrameTarget": "Model turns directly toward lens as studio key strobe fires a crisp specular highlight",
+        "audio": {
+          "enabled": true,
+          "ambience": "Authentic fashion stage room tone with distant crew presence and ballast hum",
+          "foleySfx": "Mechanical medium-format shutter clicks, strobe capacitor recycle whine, and footsteps",
+          "musicScore": "No score; pure diegetic behind-the-scenes studio audio",
+          "dialogue": "NO_DIALOGUE"
+        }
+      },
+      {
+        "id": "scenebuilder-extend",
+        "label": "Scenebuilder Extend Clip",
+        "modelTarget": "veo-3.1-quality",
+        "generationMode": "scenebuilder-extend",
+        "cameraTrajectoryCode": "TRACKING_FOLLOW",
+        "cameraMotion": "Seamless gimbal tracking continuation matching the exact velocity vector and focal length of the preceding clip",
+        "motionPacing": "Unbroken temporal momentum preserving lighting direction, shadow density, and garment physics across the clip boundary",
+        "durationSec": 8,
+        "scenebuilderTransition": "MATCH_CUT_CONTINUITY",
+        "firstFrameLock": "Inherit exact final frame state, camera vector, and lighting ratios from prior Scenebuilder clip",
+        "lastFrameTarget": "Complete the walking/turning beat into a balanced architectural wide-medium composition",
+        "audio": {
+          "enabled": true,
+          "ambience": "Continuous unbroken acoustic room tone bridged across the Scenebuilder timeline",
+          "foleySfx": "Synchronized stride cadence and continuous garment movement",
+          "musicScore": "Seamless continuation of atmospheric pulse without transient pops",
+          "dialogue": "NO_DIALOGUE"
+        }
+      }
+    ],
+    "FLOW_TRAJECTORY_TEMPLATES": {
+      "DOLLY_IN": "Slow, stabilized 24fps dolly-in along the Z-axis toward the subject with subtle three-dimensional parallax separation",
+      "DOLLY_OUT": "Controlled, smooth dolly-out revealing the surrounding architectural set and outer-edge production lighting rig",
+      "ORBIT_ARC": "Smooth 180-degree parallax orbit arc around the subject, maintaining focal lock while background architecture shifts smoothly",
+      "TRACKING_FOLLOW": "Stabilized Steadicam/gimbal tracking shot moving in locked rhythm with the subject’s kinetic trajectory",
+      "CRANE_PEDESTAL": "Vertical crane pedestal sweep rising smoothly from low-angle grounding to eye-level hero framing",
+      "PAN_LATERAL": "Deliberate, fluid tripod lateral pan across the set geometry, keeping the subject anchored in the golden ratio",
+      "MACRO_RACK_FOCUS": "Precision macro rail micro-glide with shallow depth-of-field rack focus across fine surface and textile topography",
+      "HANDHELD_VERITE": "Subtle handheld 35mm cinema vérité movement with organic micro-sway and documentary immediacy",
+      "STATIC_TRIPOD": "Locked-off heavy cinema tripod frame where all kinetic energy comes from subject motion, light play, and cloth physics"
+    },
+    "PHOTOGRAPHY_STYLE_TAXONOMY": [
+      {
+        "id": "fashion-editorial",
+        "group": "People & Fashion",
+        "label": "Fashion & Couture Editorial",
+        "whatItDoes": "Combines stylized model direction, luxury garment drape, and sculptural studio or location lighting.",
+        "expect": "High-contrast magazine campaign polish with tack-sharp fabric weave and commanding posture.",
+        "recCameraId": "4ndr0-camera-2",
+        "recScale": "MEDIUM CLOSE-UP (MCU)",
+        "promptDirective": "luxury high-fashion editorial photography with couture campaign production values"
+      },
+      {
+        "id": "portrait-intimate",
+        "group": "People & Fashion",
+        "label": "Portrait Photography",
+        "whatItDoes": "Flattering 85mm–105mm telephoto compression isolating facial expression, catchlights, and natural skin texture.",
+        "expect": "Creamy background bokeh, zero facial distortion, and intimate emotional connection.",
+        "recCameraId": "argon-camera-1",
+        "recScale": "CLOSE-UP (CU)",
+        "promptDirective": "intimate studio portrait photography with natural skin texture and expressive eye catchlights"
+      },
+      {
+        "id": "headshot-pro",
+        "group": "People & Fashion",
+        "label": "Headshot & Beauty Clamshell",
+        "whatItDoes": "Symmetrical on-axis beauty dish + lower reflector fill erasing harsh under-eye shadows.",
+        "expect": "Luminous, even facial illumination with crisp pore and eyelash definition.",
+        "recCameraId": "4ndr0-camera-2",
+        "recScale": "CLOSE-UP (CU)",
+        "promptDirective": "high-acuity beauty headshot photography with balanced clamshell catchlights"
+      },
+      {
+        "id": "documentary-bts",
+        "group": "People & Fashion",
+        "label": "Documentary & Backstage BTS",
+        "whatItDoes": "Chronicles unscripted behind-the-scenes moments with practical lighting and peripheral studio gear.",
+        "expect": "Authentic cinema-vérité energy with C-stands at frame edges and candid posture.",
+        "recCameraId": "argon-camera-11",
+        "recScale": "MEDIUM SHOT (MS)",
+        "promptDirective": "authentic behind-the-scenes documentary photography with candid production realism"
+      },
+      {
+        "id": "sports-kinetic",
+        "group": "People & Fashion",
+        "label": "Sports & Kinetic Action",
+        "whatItDoes": "High-shutter-speed freeze-frame capturing peak muscular tension, stride momentum, and fabric stretch.",
+        "expect": "Zero motion blur on subject, dynamic diagonal lines, and crisp perspiration sheen.",
+        "recCameraId": "argon-camera-4",
+        "recScale": "FULL SHOT (FS)",
+        "promptDirective": "high-speed kinetic athletic photography freezing peak physical motion and taut fabric tension"
+      },
+      {
+        "id": "macro-extreme",
+        "group": "Commercial & Macro",
+        "label": "Macro Photography (1:1–5:1)",
+        "whatItDoes": "Magnifies tiny details (water droplets, sub-micron textile weave, skin pores) to fill the entire frame.",
+        "expect": "Razor-thin depth of field where microscopic textures appear larger than life.",
+        "recCameraId": "argon-camera-3",
+        "recScale": "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)",
+        "promptDirective": "extreme 1:1 macro photography resolving microscopic surface topography, weave fibers, and specular droplets"
+      },
+      {
+        "id": "product-commercial",
+        "group": "Commercial & Macro",
+        "label": "Product Photography",
+        "whatItDoes": "Precision-lit commercial studio staging showcasing surface markings, material sheen, and clean silhouette.",
+        "expect": "Zero background distraction, controlled specular highlights, and e-commerce clarity.",
+        "recCameraId": "argon-camera-7",
+        "recScale": "MEDIUM CLOSE-UP (MCU)",
+        "promptDirective": "luxury commercial product photography with controlled specular reflections and tack-sharp geometry"
+      },
+      {
+        "id": "still-life",
+        "group": "Commercial & Macro",
+        "label": "Still Life Photography",
+        "whatItDoes": "Painterly arrangement of objects and textures sculpted by directional key and negative fill.",
+        "expect": "Rich tonal gradients, deliberate shadow geometry, and tactile surface contrast.",
+        "recCameraId": "argon-camera-7",
+        "recScale": "MEDIUM CLOSE-UP (MCU)",
+        "promptDirective": "classical still-life studio photography with sculptural shadow falloff and tactile surface depth"
+      },
+      {
+        "id": "food-culinary",
+        "group": "Commercial & Macro",
+        "label": "Food & Botanical Macro",
+        "whatItDoes": "Backlit or grazing close-up illumination highlighting fresh condensation, crema, and organic translucency.",
+        "expect": "Appetizing subsurface glow, crisp droplet meniscus, and shallow f/2.8 falloff.",
+        "recCameraId": "product-camera-1",
+        "recScale": "EXTREME CLOSE-UP (ECU/XCU)",
+        "promptDirective": "high-acuity botanical and culinary macro photography with glistening moisture and subsurface glow"
+      },
+      {
+        "id": "architecture-glam",
+        "group": "Architecture & Aerial",
+        "label": "Architecture Photography",
+        "whatItDoes": "Wide-angle rectilinear framing showcasing soaring structural lines, Brutalist concrete, or museum marble.",
+        "expect": "Deep spatial perspective uniting human posture with monumental geometry.",
+        "recCameraId": "argon-camera-9",
+        "recScale": "WIDE SHOT (WS/LS)",
+        "promptDirective": "architectural editorial photography emphasizing rectilinear perspective lines and monumental spatial depth"
+      },
+      {
+        "id": "aerial-birdseye",
+        "group": "Architecture & Aerial",
+        "label": "Aerial & Bird’s-Eye Photography",
+        "whatItDoes": "Elevated overhead zenith perspective looking straight down onto the subject and floor plane.",
+        "expect": "Graphic 2D/3D spatial symmetry and dramatic foreshortening from above.",
+        "recCameraId": "argon-camera-8",
+        "recScale": "BIRDS EYE (BE)",
+        "promptDirective": "overhead bird’s-eye aerial photography looking steeply downward onto the subject and surface plane"
+      },
+      {
+        "id": "probe-wormseye",
+        "group": "Architecture & Aerial",
+        "label": "Probe & Worm’s-Eye Perspective",
+        "whatItDoes": "Ground-level 24mm probe lens tilted steeply upward from floor level (Y=0.22u) with deep DOF.",
+        "expect": "Heroic towering stature, dramatic foreground foreshortening, and wide environmental context.",
+        "recCameraId": "4ndr0-camera-1",
+        "recScale": "WORM EYE LOW ANGLE (WELA)",
+        "promptDirective": "extreme low-angle worm’s-eye probe lens photography looking steeply upward from ground level"
+      },
+      {
+        "id": "real-estate-loft",
+        "group": "Architecture & Aerial",
+        "label": "Interior & Loft Daylight",
+        "whatItDoes": "Balances natural window daylight with progressive off-camera flash fill across interior volumes.",
+        "expect": "Airy 6000K architectural room tone with crisp subject separation.",
+        "recCameraId": "argon-camera-5",
+        "recScale": "FULL SHOT (FS)",
+        "promptDirective": "architectural interior loft photography balancing natural window daylight with calibrated studio strobe"
+      },
+      {
+        "id": "street-candid",
+        "group": "Nature, Street & Night",
+        "label": "Street & Urban Lifestyle",
+        "whatItDoes": "Agile 35mm reportage framing capturing authentic human presence amidst urban alleys and neon streets.",
+        "expect": "Immediate environmental storytelling, wet pavement reflections, and natural grain.",
+        "recCameraId": "4ndr0-camera-4",
+        "recScale": "MEDIUM SHOT (MS)",
+        "promptDirective": "candid 35mm urban street photography with authentic environmental atmosphere"
+      },
+      {
+        "id": "night-noir",
+        "group": "Nature, Street & Night",
+        "label": "Night & Clandestine Noir",
+        "whatItDoes": "Low-key chiaroscuro lighting with hard venetian-blind slits, neon rim accents, and deep shadows.",
+        "expect": "Cinematic mystery, high-contrast specular highlights, and zero muddy midtones.",
+        "recCameraId": "argon-camera-10",
+        "recScale": "MEDIUM CLOSE-UP (MCU)",
+        "promptDirective": "clandestine nocturnal noir photography with hard chiaroscuro shadow geometry and specular rim highlights"
+      },
+      {
+        "id": "nature-elements",
+        "group": "Nature, Street & Night",
+        "label": "Nature & Aquatic Elements",
+        "whatItDoes": "Harnesses golden-hour sun, coastal water caustics, or atmospheric rain/mist on skin and fabric.",
+        "expect": "Organic hydro-adhesion, glistening water droplets, and natural atmospheric depth.",
+        "recCameraId": "argon-camera-8",
+        "recScale": "FULL SHOT (FS)",
+        "promptDirective": "natural environmental photography featuring organic water caustics, atmospheric moisture, and golden-hour light"
+      },
+      {
+        "id": "astro-longexp",
+        "group": "Nature, Street & Night",
+        "label": "Astrophotography & Light Trail",
+        "whatItDoes": "Long-exposure low-light capture blending rear-curtain flash freeze with ambient light trails.",
+        "expect": "Razor-sharp subject core surrounded by kinetic streak luminescence.",
+        "recCameraId": "argon-camera-14",
+        "recScale": "WIDE SHOT (WS/LS)",
+        "promptDirective": "long-exposure nocturnal photography combining crisp rear-curtain flash freeze with ambient light trails"
+      },
+      {
+        "id": "bw-monochrome",
+        "group": "Artistic & Cinema",
+        "label": "Black-and-White Fine Art",
+        "whatItDoes": "Strips away color distraction to focus purely on silver-gelatin tonal contrast, form, and texture.",
+        "expect": "Deep obsidian blacks, luminous platinum highlights, and sculptural micro-contrast.",
+        "recCameraId": "4ndr0-camera-3",
+        "recScale": "MEDIUM CLOSE-UP (MCU)",
+        "promptDirective": "high-contrast monochrome black-and-white fine-art photography with silver-gelatin tonal depth"
+      },
+      {
+        "id": "surreal-subunity",
+        "group": "Artistic & Cinema",
+        "label": "Surreal & Sub-Unity f/0.4",
+        "whatItDoes": "Experimental ultra-fast f/0.4 optical simulation with dreamlike focal falloff and ethereal halation.",
+        "expect": "Hyper-selective focus on eyes/clavicle dissolving into painterly bokeh.",
+        "recCameraId": "argon-camera-15",
+        "recScale": "CLOSE-UP (CU)",
+        "promptDirective": "avant-garde surreal fine-art photography with experimental f/0.4 ultra-shallow focal plane falloff"
+      },
+      {
+        "id": "cinema-anamorphic",
+        "group": "Artistic & Cinema",
+        "label": "Cinema Scope & Google Flow Veo",
+        "whatItDoes": "2.39:1 / 16:9 widescreen cinema optics engineered for 24fps camera motion and @Ingredient continuity.",
+        "expect": "Horizontal lens flare character, oval bokeh, and seamless Veo 3.1 motion readiness.",
+        "recCameraId": "argon-camera-10",
+        "recScale": "MEDIUM SHOT (MS)",
+        "promptDirective": "widescreen anamorphic cinema photography engineered for 24fps parallax depth and theatrical framing"
+      }
+    ],
+    "UNIFIED_LAYOUT_REGISTRY": [
+      {
+        "key": "LAYOUT: SINGLE_FRAME",
+        "count": 1,
+        "title": "Single Frame (1 Panel)",
+        "desc": "Default 1-panel single frame",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)"
+        ]
+      },
+      {
+        "key": "LAYOUT: DIPTYCH_HORIZONTAL",
+        "count": 2,
+        "title": "Diptych Horizontal (2P)",
+        "desc": "Left & Right side-by-side comparison",
+        "views": [
+          "FULL SHOT (FS)",
+          "REAR MEDIUM SHOT (RMS)"
+        ]
+      },
+      {
+        "key": "LAYOUT: DIPTYCH_VERTICAL",
+        "count": 2,
+        "title": "Diptych Vertical (2P)",
+        "desc": "Top & Bottom stacked vertical split",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)",
+          "EXTREME CLOSE-UP (ECU/XCU)"
+        ]
+      },
+      {
+        "key": "LAYOUT: BEFORE_AFTER",
+        "count": 2,
+        "title": "Before / After Duotych (2P)",
+        "desc": "Sequential two-state kinematic progression",
+        "views": [
+          "MEDIUM SHOT (MS)",
+          "CLOSE-UP (CU)"
+        ]
+      },
+      {
+        "key": "TWO_PANEL_DUOTYCH",
+        "count": 2,
+        "title": "Forward & Rear Duotych (2P)",
+        "desc": "Full forward pose + full 180° rear pose",
+        "views": [
+          "FULL SHOT (FS)",
+          "REVERSE ANGLE (RA)"
+        ]
+      },
+      {
+        "key": "LAYOUT: TRIPTYCH",
+        "count": 3,
+        "title": "Orthographic Triptych (3P)",
+        "desc": "Front Facing · 3/4 Side View · 180° Back View",
+        "views": [
+          "FULL SHOT (FS)",
+          "SIDE CLOSE-UP (SCU)",
+          "REVERSE ANGLE (RA)"
+        ]
+      },
+      {
+        "key": "LAYOUT: TRIPTYCH_NARRATIVE",
+        "count": 3,
+        "title": "Narrative Triptych (3P)",
+        "desc": "Act One (Wide) · Act Two (Medium) · Act Three (ECU)",
+        "views": [
+          "WIDE SHOT (WS/LS)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "EXTREME CLOSE-UP (ECU/XCU)"
+        ]
+      },
+      {
+        "key": "LAYOUT: FOUR_PANEL_CINEMATIC",
+        "count": 4,
+        "title": "Four-Panel Cinematic (4P)",
+        "desc": "Establishing Wide · MCU · ECU · Reaction Shot",
+        "views": [
+          "WIDE SHOT (WS/LS)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "EXTREME CLOSE-UP (ECU/XCU)",
+          "REACTION SHOT (RS)"
+        ]
+      },
+      {
+        "key": "LAYOUT: FOUR_PANEL_2x2",
+        "count": 4,
+        "title": "Four-Panel 2×2 Grid (4P)",
+        "desc": "Top-Left · Top-Right · Bottom-Left · Bottom-Right",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)",
+          "BIRDS EYE (BE)",
+          "SIDE CLOSE-UP (SCU)",
+          "WORM EYE LOW ANGLE (WELA)"
+        ]
+      },
+      {
+        "key": "FOUR_PANEL_POSTERIOR_LOCK",
+        "count": 4,
+        "title": "Four-Panel Posterior Lock (4P)",
+        "desc": "Prone Linens · Standing Mirror 180° · Worm’s-Eye · Rear Tilt",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)",
+          "FULL SHOT (FS)",
+          "WORM EYE LOW ANGLE (WELA)",
+          "SIDE CLOSE-UP (SCU)"
+        ]
+      },
+      {
+        "key": "FOUR_PANEL_LIGHT_STUDY",
+        "count": 4,
+        "title": "Four-Panel Light Study (4P)",
+        "desc": "Frontal Key · Backlit Silhouette · 3/4 Raking · Overhead",
+        "views": [
+          "MEDIUM SHOT (MS)",
+          "SILHOUETTE CONTRE-JOUR (SCJ)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "BIRDS EYE (BE)"
+        ]
+      },
+      {
+        "key": "FIVE_PANEL_POSTERIOR_LOCK",
+        "count": 5,
+        "title": "Five-Panel Posterior Lock (5P)",
+        "desc": "Prone · Window Turn · Extreme Macro Rear · Lateral Curl · Kneeling",
+        "views": [
+          "MEDIUM SHOT (MS)",
+          "MEDIUM SHOT (MS)",
+          "EXTREME MACRO DETAIL (XMD)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "SILHOUETTE CONTRE-JOUR (SCJ)"
+        ]
+      },
+      {
+        "key": "LAYOUT: SIX_PANEL_COMPOSITE",
+        "count": 6,
+        "title": "Six-Panel Composite (6P)",
+        "desc": "MCU · Bird’s-Eye · ECU · Side CU · 3/4 High Angle · Fisheye/Macro",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)",
+          "BIRDS EYE (BE)",
+          "EXTREME CLOSE-UP (ECU/XCU)",
+          "SIDE CLOSE-UP (SCU)",
+          "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)",
+          "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)"
+        ]
+      },
+      {
+        "key": "LAYOUT: SIX_PANEL_2x3",
+        "count": 6,
+        "title": "Six-Panel 2×3 Grid (6P)",
+        "desc": "2×3 orthographic & detail study matrix",
+        "views": [
+          "FULL SHOT (FS)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "CLOSE-UP (CU)",
+          "WORM EYE LOW ANGLE (WELA)",
+          "BIRDS EYE (BE)",
+          "HAND DETAIL MACRO (HDM)"
+        ]
+      },
+      {
+        "key": "SIX_PANEL_WORMSEYE_360",
+        "count": 6,
+        "title": "360° Worm’s-Eye Nadir (6P)",
+        "desc": "Rear MCU · Straight-Up Nadir · 45° Low · Underneath · Rear WE · Core",
+        "views": [
+          "REVERSE ANGLE (RA)",
+          "WORM EYE LOW ANGLE (WELA)",
+          "LOW ANGLE DUTCH (LAD)",
+          "PERISCOPE LOW FLOOR (PLF)",
+          "WORM EYE LOW ANGLE (WELA)",
+          "FRONT FISH EYE (FE)"
+        ]
+      },
+      {
+        "key": "EIGHT_PANEL_ISO_GRID",
+        "count": 8,
+        "title": "Eight-Panel 2×4 ISO Grid (8P)",
+        "desc": "Front · Contrapposto · Crouch · Seated · Rear · 90° Profile · Arm Shift · Macro",
+        "views": [
+          "FULL SHOT (FS)",
+          "MEDIUM SHOT (MS)",
+          "MEDIUM SHOT (MS)",
+          "MEDIUM SHOT (MS)",
+          "REVERSE ANGLE (RA)",
+          "PROFILE STRICT (PS)",
+          "FULL SHOT (FS)",
+          "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)"
+        ]
+      },
+      {
+        "key": "LAYOUT: NINE_PANEL_COMPOSITE",
+        "count": 9,
+        "title": "Nine-Panel Composite (9P)",
+        "desc": "MCU · BE · ECU · SCU · TQDH · FE · Rear MS · Overhead Macro · Dutch Worm-Eye",
+        "views": [
+          "MEDIUM CLOSE-UP (MCU)",
+          "BIRDS EYE (BE)",
+          "EXTREME CLOSE-UP (ECU/XCU)",
+          "SIDE CLOSE-UP (SCU)",
+          "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)",
+          "FRONT FISH EYE (FE)",
+          "REVERSE ANGLE (RA)",
+          "EXTREME MACRO DETAIL (XMD)",
+          "LOW ANGLE DUTCH (LAD)"
+        ]
+      },
+      {
+        "key": "LAYOUT: NINE_PANEL_3x3",
+        "count": 9,
+        "title": "Nine-Panel 3×3 Storyboard (9P)",
+        "desc": "3×3 chronological intimate narrative sequence",
+        "views": [
+          "MEDIUM SHOT (MS)",
+          "MEDIUM SHOT (MS)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "MEDIUM SHOT (MS)",
+          "NAPE OF NECK (NON)",
+          "MEDIUM SHOT (MS)",
+          "MEDIUM CLOSE-UP (MCU)",
+          "MEDIUM SHOT (MS)",
+          "SILHOUETTE CONTRE-JOUR (SCJ)"
+        ]
+      }
+    ],
+    "S9_STAGES": [
+      {
+        "id": "camera",
+        "num": "01",
+        "title": "Camera, Lens & Visual Style",
+        "hdlTag": "!EXEC_OPTICAL_ENGINE_PARAMS",
+        "short": "Camera"
+      },
+      {
+        "id": "outfit",
+        "num": "02",
+        "title": "Outfit, Material & Dermal Physics",
+        "hdlTag": "!EXEC_MATERIAL_PHYSICS",
+        "short": "Outfit"
+      },
+      {
+        "id": "environment",
+        "num": "03",
+        "title": "Environment, Glass & 3-Plane DOF",
+        "hdlTag": "!ENV_ATMOSPHERICS",
+        "short": "Environment"
+      },
+      {
+        "id": "layout",
+        "num": "04",
+        "title": "Layout (1P Single vs. 2P–9P Matrix)",
+        "hdlTag": "!EXEC_COMPOSITION_MATRIX",
+        "short": "Layout"
+      },
+      {
+        "id": "panels",
+        "num": "05",
+        "title": "Panels (11-Axis Kinematics & Poses)",
+        "hdlTag": "!EXEC_KINETIC_MATRIX",
+        "short": "Panels"
+      },
+      {
+        "id": "perspective",
+        "num": "06",
+        "title": "Perspective & Camera Views (36)",
+        "hdlTag": "!INIT_GEOMETRIC_SEED",
+        "short": "Perspective"
+      },
+      {
+        "id": "lighting",
+        "num": "07",
+        "title": "Lighting, Photonic Energy & Finalize",
+        "hdlTag": "!ENV_PHOTOMETRY",
+        "short": "Lighting"
+      }
+    ],
+    "S94_MASTER_GOALS": [
+      {
+        "id": "close-portrait",
+        "cat": "faces",
+        "icon": "◐",
+        "label": "Close Portrait",
+        "detail": "85mm f/1.4 · creamy bokeh · sculpted key light · natural skin subsurface scattering",
+        "domain": "camera",
+        "photoStyleId": "portrait-intimate",
+        "cameraId": "argon-camera-1",
+        "apertureId": "f/1.4",
+        "outfitDefault": true,
+        "environmentDefault": true,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "4:5",
+        "kinematicAxis": "facial_and_cephalic_orientation",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "CLOSE-UP (CU)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "beauty-closeup",
+        "cat": "faces",
+        "icon": "✦",
+        "label": "Beauty Macro Close-Up",
+        "detail": "100mm macro · clamshell specular catchlights · pore-level micro-texture",
+        "domain": "camera",
+        "photoStyleId": "headshot-pro",
+        "cameraId": "4ndr0-camera-2",
+        "apertureId": "f/2.8",
+        "outfitDefault": true,
+        "environmentDefault": true,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "4:5",
+        "kinematicAxis": "intimate_and_expressive",
+        "poseIdx": 1,
+        "perspectiveDefault": false,
+        "perspectiveCode": "EXTREME CLOSE-UP (ECU/XCU)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "product-macro",
+        "cat": "faces",
+        "icon": "◈",
+        "label": "Extreme 1:1 Macro Detail",
+        "detail": "100mm 1:1 macro · sub-micron weave & droplet meniscus · controlled specular sweep",
+        "domain": "camera",
+        "photoStyleId": "macro-extreme",
+        "cameraId": "argon-camera-3",
+        "apertureId": "f/5.6",
+        "outfitDefault": true,
+        "environmentDefault": true,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "4:5",
+        "kinematicAxis": "micro_hand_articulation",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "full-look-editorial",
+        "cat": "places",
+        "icon": "▮",
+        "label": "Full-Look Couture",
+        "detail": "50mm prime · head-to-toe garment silhouette · architectural floor & ambient bounce",
+        "domain": "outfit",
+        "photoStyleId": "fashion-editorial",
+        "cameraId": "4ndr0-camera-2",
+        "apertureId": "f/2.8",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "9:16",
+        "kinematicAxis": "postural_dynamics",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "FULL SHOT (FS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "street-candid",
+        "cat": "places",
+        "icon": "⌖",
+        "label": "35mm Street Documentary",
+        "detail": "35mm reportage · environmental context · natural available light & kinetic stride",
+        "domain": "environment",
+        "photoStyleId": "street-candid",
+        "cameraId": "4ndr0-camera-4",
+        "apertureId": "f/2.0",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "16:9",
+        "kinematicAxis": "gait_and_locomotion",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "MEDIUM SHOT (MS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "architecture-set",
+        "cat": "places",
+        "icon": "⌂",
+        "label": "Architectural Scale",
+        "detail": "24mm rectilinear wide · monumental geometry · deep focus f/8 · subject anchored in space",
+        "domain": "environment",
+        "photoStyleId": "architecture-glam",
+        "cameraId": "argon-camera-9",
+        "apertureId": "f/8.0",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "16:9",
+        "kinematicAxis": "structural_alignment",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "WIDE SHOT (WS/LS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "golden-landscape",
+        "cat": "places",
+        "icon": "☀",
+        "label": "Natural Elements & Golden Hour",
+        "detail": "Coastal caustics & golden-hour solar backlight · warm amber rim & atmospheric depth",
+        "domain": "environment",
+        "photoStyleId": "nature-elements",
+        "cameraId": "argon-camera-8",
+        "apertureId": "f/4.0",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "16:9",
+        "kinematicAxis": "postural_dynamics",
+        "poseIdx": 2,
+        "perspectiveDefault": false,
+        "perspectiveCode": "FULL SHOT (FS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "cinema-anamorphic",
+        "cat": "motion",
+        "icon": "▭",
+        "label": "Cinema Scope & Veo 3.1",
+        "detail": "2x Anamorphic · oval bokeh & horizontal streak flare · 16:9 widescreen motion frame",
+        "domain": "perspective",
+        "photoStyleId": "cinema-anamorphic",
+        "cameraId": "argon-camera-10",
+        "apertureId": "f/2.0",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "16:9",
+        "kinematicAxis": "gait_and_locomotion",
+        "poseIdx": 1,
+        "perspectiveDefault": false,
+        "perspectiveCode": "MEDIUM SHOT (MS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "noir-chiaroscuro",
+        "cat": "motion",
+        "icon": "◑",
+        "label": "Noir Chiaroscuro",
+        "detail": "50mm prime · hard Venetian/fresnel key · 8:1 shadow ratio · nocturnal atmosphere",
+        "domain": "lighting",
+        "photoStyleId": "night-noir",
+        "cameraId": "argon-camera-10",
+        "apertureId": "f/1.4",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "16:9",
+        "kinematicAxis": "crouching_hiding_actions",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "LOW ANGLE DUTCH (LAD)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "action-freeze",
+        "cat": "motion",
+        "icon": "⚡",
+        "label": "High-Velocity Kinetic Freeze",
+        "detail": "High-speed shutter sync · mid-air athletic & fabric suspension · crisp telephoto tracking",
+        "domain": "panels",
+        "photoStyleId": "sports-kinetic",
+        "cameraId": "argon-camera-4",
+        "apertureId": "f/2.8",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "4:5",
+        "kinematicAxis": "kinetic_combat_and_athletic",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "WORM EYE LOW ANGLE (WELA)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "probe-wormseye",
+        "cat": "motion",
+        "icon": "⏫",
+        "label": "24mm Ground Probe Nadir",
+        "detail": "Floor-level Y=0.22u probe lens · towering low-angle foreshortening & deep DOF",
+        "domain": "perspective",
+        "photoStyleId": "probe-wormseye",
+        "cameraId": "4ndr0-camera-1",
+        "apertureId": "f/5.6",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SINGLE_FRAME",
+        "ratio": "9:16",
+        "kinematicAxis": "postural_dynamics",
+        "poseIdx": 3,
+        "perspectiveDefault": false,
+        "perspectiveCode": "WORM EYE LOW ANGLE (WELA)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "editorial-diptych",
+        "cat": "campaign",
+        "icon": "▥",
+        "label": "Editorial Story Diptych (2P)",
+        "detail": "2-panel side-by-side spread · Full Forward Stance + Rear Medium Detail · unified lighting",
+        "domain": "layout",
+        "photoStyleId": "fashion-editorial",
+        "cameraId": "4ndr0-camera-2",
+        "apertureId": "f/2.8",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: DIPTYCH_HORIZONTAL",
+        "ratio": "16:9",
+        "kinematicAxis": "postural_dynamics",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "FULL SHOT (FS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "kinetic-triptych",
+        "cat": "campaign",
+        "icon": "▦",
+        "label": "Orthographic Triptych (3P)",
+        "detail": "3-panel study · Front Full Shot → 3/4 Side Close-Up → 180° Reverse Angle",
+        "domain": "layout",
+        "photoStyleId": "fashion-editorial",
+        "cameraId": "4ndr0-camera-2",
+        "apertureId": "f/4.0",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: TRIPTYCH",
+        "ratio": "16:9",
+        "kinematicAxis": "structural_alignment",
+        "poseIdx": 1,
+        "perspectiveDefault": false,
+        "perspectiveCode": "FULL SHOT (FS)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      },
+      {
+        "id": "campaign-six-panel",
+        "cat": "campaign",
+        "icon": "⊞",
+        "label": "Six-Panel Composite Matrix (6P)",
+        "detail": "6-panel campaign lookbook · MCU + Bird’s-Eye + ECU + Side CU + High Angle + Macro",
+        "domain": "layout",
+        "photoStyleId": "fashion-editorial",
+        "cameraId": "4ndr0-camera-2",
+        "apertureId": "f/2.8",
+        "outfitDefault": true,
+        "environmentDefault": false,
+        "layoutKey": "LAYOUT: SIX_PANEL_COMPOSITE",
+        "ratio": "16:9",
+        "kinematicAxis": "postural_dynamics",
+        "poseIdx": 0,
+        "perspectiveDefault": false,
+        "perspectiveCode": "MEDIUM CLOSE-UP (MCU)",
+        "lightingDefault": false,
+        "lightingId": "rig-clamshell"
+      }
+    ],
+    "S94_BLOCK_ORCHESTRATORS": {
+      "camera": {
+        "eyebrow": "01 CAMERA SYSTEMS ORCHESTRATOR",
+        "title": "Start with the optical behavior & sensor look you want",
+        "sub": "Selecting an optical blueprint coordinates Photography Genre, Studio Camera Rig, Aperture, and downstream Perspective framing.",
+        "goals": [
+          {
+            "id": "cam-85-portrait",
+            "icon": "◐",
+            "label": "85mm Portrait Compression",
+            "desc": "Flattering facial proportions + creamy f/1.4 background isolation",
+            "cascadeLabel": "Portrait Genre → f/1.4 → CU View",
+            "patch": {
+              "photoStyleId": "portrait-intimate",
+              "cameraId": "argon-camera-1",
+              "apertureId": "f/1.4",
+              "perspectiveCode": "CLOSE-UP (CU)"
+            }
+          },
+          {
+            "id": "cam-50-couture",
+            "icon": "▮",
+            "label": "50mm Medium-Format Couture",
+            "desc": "Zero-distortion 16-bit medium-format clarity for editorial lookbooks",
+            "cascadeLabel": "Fashion Editorial → f/2.8 → MCU/FS",
+            "patch": {
+              "photoStyleId": "fashion-editorial",
+              "cameraId": "4ndr0-camera-2",
+              "apertureId": "f/2.8",
+              "perspectiveCode": "MEDIUM CLOSE-UP (MCU)"
+            }
+          },
+          {
+            "id": "cam-35-reportage",
+            "icon": "⌖",
+            "label": "35mm Street Reportage",
+            "desc": "Subject anchored inside tactile urban architecture or candid motion",
+            "cascadeLabel": "Street Genre → 35mm f/2.0 → MS View",
+            "patch": {
+              "photoStyleId": "street-candid",
+              "cameraId": "4ndr0-camera-4",
+              "apertureId": "f/2.0",
+              "perspectiveCode": "MEDIUM SHOT (MS)"
+            }
+          },
+          {
+            "id": "cam-100-macro",
+            "icon": "✦",
+            "label": "100mm 1:1 Extreme Macro",
+            "desc": "Sub-micron textile weave, water droplet meniscus, and pore acuity",
+            "cascadeLabel": "Macro Genre → 1:1 Optic → ECUM View",
+            "patch": {
+              "photoStyleId": "macro-extreme",
+              "cameraId": "argon-camera-3",
+              "apertureId": "f/5.6",
+              "perspectiveCode": "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)"
+            }
+          },
+          {
+            "id": "cam-40-anamorphic",
+            "icon": "▭",
+            "label": "2x Cinema Anamorphic Scope",
+            "desc": "Widescreen theatrical 16:9 framing with oval bokeh & horizontal flare",
+            "cascadeLabel": "Cinema Scope → T2.0 → 16:9 Widescreen",
+            "patch": {
+              "photoStyleId": "cinema-anamorphic",
+              "cameraId": "argon-camera-10",
+              "apertureId": "f/2.0",
+              "ratio": "16:9",
+              "perspectiveCode": "MEDIUM SHOT (MS)"
+            }
+          },
+          {
+            "id": "cam-24-probe",
+            "icon": "⏫",
+            "label": "24mm Ground Probe Nadir",
+            "desc": "Floor-level worm’s-eye perspective looking steeply upward with deep DOF",
+            "cascadeLabel": "Probe Genre → 24mm Probe → WELA View",
+            "patch": {
+              "photoStyleId": "probe-wormseye",
+              "cameraId": "4ndr0-camera-1",
+              "apertureId": "f/5.6",
+              "perspectiveCode": "WORM EYE LOW ANGLE (WELA)"
+            }
+          }
+        ]
+      },
+      "outfit": {
+        "eyebrow": "02 OUTFIT & DERMAL SYSTEMS ORCHESTRATOR",
+        "title": "Start with the wardrobe continuity & surface physics you want",
+        "sub": "Coordinate Subject Lock (\"same ingredient\"), Wardrobe Lock (\"same exact outfit\" vs bespoke couture), textile sheen, and dermal reflectance.",
+        "goals": [
+          {
+            "id": "out-strict-lock",
+            "icon": "🔒",
+            "label": "Strict Reference Continuity Lock",
+            "desc": "Locks \"same ingredient\" + \"same exact outfit\" for zero-drift multi-shot synthesis",
+            "cascadeLabel": "same ingredient + same exact outfit ✓",
+            "patch": {
+              "ingredientDefault": true,
+              "outfitDefault": true
+            }
+          },
+          {
+            "id": "out-liquid-satin",
+            "icon": "✨",
+            "label": "Anisotropic Silk & Bias Satin",
+            "desc": "High-specular fold highlights with gradient tension opacity mapping",
+            "cascadeLabel": "Custom Outfit → Anisotropic Silk Sheen",
+            "patch": {
+              "outfitDefault": false,
+              "outfitSubTab": "material_physics",
+              "opacityModelId": "gradient_tension_mapping",
+              "textileSheenId": "anisotropic_silk_flash_folds"
+            }
+          },
+          {
+            "id": "out-hydro-sheer",
+            "icon": "💧",
+            "label": "Hydro-Adhesive Wet Translucency",
+            "desc": "Moisture-coupled fabric adhesion with glistening epidermal micro-droplets",
+            "cascadeLabel": "Custom Outfit → Moisture TRUE + High Adhesion",
+            "patch": {
+              "outfitDefault": false,
+              "outfitSubTab": "material_physics",
+              "moisture": "TRUE",
+              "adhesionCoeff": "ULTRA"
+            }
+          },
+          {
+            "id": "out-ultra-weave",
+            "icon": "🧵",
+            "label": "Ultra-Denier Couture Weave",
+            "desc": "Maximum micro-fiber thread resolve with subsurface scattering pass enabled",
+            "cascadeLabel": "Custom Outfit → Micro-Fiber ULTRA + SSS ON",
+            "patch": {
+              "outfitDefault": false,
+              "outfitSubTab": "material_physics",
+              "microFiber": "ULTRA",
+              "sssPass": "ON"
+            }
+          },
+          {
+            "id": "out-dewy-dermal",
+            "icon": "✦",
+            "label": "Luminous Dewy Skin Topography",
+            "desc": "Preserves exact outfit while activating unretouched pore & specular dermal sheen",
+            "cascadeLabel": "Same Outfit + Unretouched Dermal Specular",
+            "patch": {
+              "outfitDefault": true,
+              "outfitSubTab": "skin_hair",
+              "skinMicroFirst": true
+            }
+          },
+          {
+            "id": "out-wardrobe-shift",
+            "icon": "👗",
+            "label": "Bespoke Archive Garment Swap",
+            "desc": "Opens the 31-garment archive manifest while keeping subject bone structure locked",
+            "cascadeLabel": "Custom Wardrobe Archive Selection",
+            "patch": {
+              "outfitDefault": false,
+              "outfitSubTab": "wardrobe",
+              "pickFirstWardrobe": true
+            }
+          }
+        ]
+      },
+      "environment": {
+        "eyebrow": "03 ENVIRONMENT & DOF SYSTEMS ORCHESTRATOR",
+        "title": "Start with the spatial world, glass plane & 3-plane depth you want",
+        "sub": "Coordinate neutral studio cycloramas, architectural sets, refractive glass/mirror surfaces, and 3-plane depth of field.",
+        "goals": [
+          {
+            "id": "env-studio-default",
+            "icon": "⬜",
+            "label": "Clean Reference / Studio Cyclorama",
+            "desc": "Zero environmental distraction so lighting and posture carry 100% of the frame",
+            "cascadeLabel": "Default Clean Studio Reference",
+            "patch": {
+              "environmentDefault": true,
+              "glassSurfaceId": "",
+              "meteorologyParticulateId": ""
+            }
+          },
+          {
+            "id": "env-wet-interior",
+            "icon": "🛁",
+            "label": "Marble & Hydro-Wet Interior",
+            "desc": "Polished wet stone, steam condensation, and specular floor reflections",
+            "cascadeLabel": "Locations → Interior Wet Archetype",
+            "patch": {
+              "environmentDefault": false,
+              "envSubTab": "locations",
+              "promptlibLocCat": "interior_wet",
+              "pickFirstLoc": true
+            }
+          },
+          {
+            "id": "env-architectural-monolith",
+            "icon": "🏛",
+            "label": "Monumental Architectural Set",
+            "desc": "Soaring Brutalist concrete, museum galleries, or luxury penthouse volumes",
+            "cascadeLabel": "Locations → Architectural Set Catalog",
+            "patch": {
+              "environmentDefault": false,
+              "envSubTab": "locations",
+              "promptlibLocCat": "architectural_monumental",
+              "pickFirstLoc": true
+            }
+          },
+          {
+            "id": "env-refractive-glass",
+            "icon": "🪟",
+            "label": "Rain-Streaked / Frosted Glass Plane",
+            "desc": "Interposes a refractive foreground glass or mirror plane with condensation",
+            "cascadeLabel": "Glass Surface → Refractive Foreground Plane",
+            "patch": {
+              "environmentDefault": false,
+              "envSubTab": "glass_weather",
+              "pickFirstGlass": true
+            }
+          },
+          {
+            "id": "env-volumetric-weather",
+            "icon": "🌧",
+            "label": "Atmospheric Mist & Wind Vector",
+            "desc": "Adds Tyndall volumetric particulate scattering and dynamic hair/fabric wind",
+            "cascadeLabel": "Meteorology → Particulate Mist + Wind Vector",
+            "patch": {
+              "environmentDefault": false,
+              "envSubTab": "glass_weather",
+              "pickFirstWeather": true
+            }
+          },
+          {
+            "id": "env-three-plane-dof",
+            "icon": "🎯",
+            "label": "3-Plane Foreground/Background Bokeh",
+            "desc": "Out-of-focus foreground framing element + razor-sharp subject + creamy background",
+            "cascadeLabel": "3-Plane DOF → FG Blur + MG Sharp + BG Bokeh",
+            "patch": {
+              "environmentDefault": false,
+              "envSubTab": "dof_planes",
+              "pickThreePlaneDof": true
+            }
+          }
+        ]
+      },
+      "layout": {
+        "eyebrow": "04 LAYOUT & ASPECT SYSTEMS ORCHESTRATOR",
+        "title": "Start with the panel architecture & platform delivery format you want",
+        "sub": "Synchronizes panel count (1P to 9P), default panel perspectives, and target aspect ratio across the entire pipeline.",
+        "goals": [
+          {
+            "id": "lay-1p-hero",
+            "icon": "▯",
+            "label": "Single Hero Frame (1P · 4:5)",
+            "desc": "Flagship single-image vertical editorial frame for Nano Banana & Instagram",
+            "cascadeLabel": "1 Panel · LAYOUT: SINGLE_FRAME · 4:5",
+            "patch": {
+              "layoutKey": "LAYOUT: SINGLE_FRAME",
+              "ratio": "4:5"
+            }
+          },
+          {
+            "id": "lay-1p-cinema",
+            "icon": "▭",
+            "label": "Single Widescreen (1P · 16:9)",
+            "desc": "Horizontal cinema frame ready for Google Flow Veo 3.1 motion generation",
+            "cascadeLabel": "1 Panel · LAYOUT: SINGLE_FRAME · 16:9",
+            "patch": {
+              "layoutKey": "LAYOUT: SINGLE_FRAME",
+              "ratio": "16:9"
+            }
+          },
+          {
+            "id": "lay-2p-diptych",
+            "icon": "▥",
+            "label": "Forward + Rear Diptych (2P)",
+            "desc": "Side-by-side Full Forward Shot + Rear Medium Shot preserving exact identity",
+            "cascadeLabel": "2 Panels · LAYOUT: DIPTYCH_HORIZONTAL",
+            "patch": {
+              "layoutKey": "LAYOUT: DIPTYCH_HORIZONTAL",
+              "ratio": "16:9"
+            }
+          },
+          {
+            "id": "lay-3p-triptych",
+            "icon": "▦",
+            "label": "Orthographic Triptych (3P)",
+            "desc": "Three-column study: Front Full Shot · 3/4 Side Close-Up · 180° Reverse Angle",
+            "cascadeLabel": "3 Panels · LAYOUT: TRIPTYCH (FS/SCU/RA)",
+            "patch": {
+              "layoutKey": "LAYOUT: TRIPTYCH",
+              "ratio": "16:9"
+            }
+          },
+          {
+            "id": "lay-4p-cinematic",
+            "icon": "⊞",
+            "label": "Four-Panel Cinematic Story (4P)",
+            "desc": "Establishing Wide · Medium Close-Up · Extreme Close-Up · Reaction Shot",
+            "cascadeLabel": "4 Panels · LAYOUT: FOUR_PANEL_CINEMATIC",
+            "patch": {
+              "layoutKey": "LAYOUT: FOUR_PANEL_CINEMATIC",
+              "ratio": "16:9"
+            }
+          },
+          {
+            "id": "lay-6p-composite",
+            "icon": "❖",
+            "label": "Six-Panel Campaign Matrix (6P)",
+            "desc": "MCU · Bird’s-Eye · ECU · Side CU · 3/4 High Angle · Extreme Macro",
+            "cascadeLabel": "6 Panels · LAYOUT: SIX_PANEL_COMPOSITE",
+            "patch": {
+              "layoutKey": "LAYOUT: SIX_PANEL_COMPOSITE",
+              "ratio": "16:9"
+            }
+          }
+        ]
+      },
+      "panels": {
+        "eyebrow": "05 KINEMATICS & POSE SYSTEMS ORCHESTRATOR",
+        "title": "Start with the biomechanical directorial intent you want",
+        "sub": "Selects from the 11 anatomical kinematic axes (184 poses) and layers non-contradictory pose vectors into the active panel(s).",
+        "goals": [
+          {
+            "id": "kin-contrapposto",
+            "icon": "💃",
+            "label": "Postural Contrapposto & Stance",
+            "desc": "Asymmetric hip-shoulder tilt, weight anchored on one leg, sculptural balance",
+            "cascadeLabel": "Axis 02: Postural Dynamics → Layer P1",
+            "patch": {
+              "kinematicAxis": "postural_dynamics",
+              "poseIdx": 0
+            }
+          },
+          {
+            "id": "kin-spinal-arch",
+            "icon": "〰",
+            "label": "Structural & Spinal Alignment",
+            "desc": "Cervical extension, thoracic arch, and precision anatomical axial posture",
+            "cascadeLabel": "Axis 01: Structural Alignment → Layer P1",
+            "patch": {
+              "kinematicAxis": "structural_alignment",
+              "poseIdx": 0
+            }
+          },
+          {
+            "id": "kin-gait-stride",
+            "icon": "🚶",
+            "label": "Runway Gait & Locomotion",
+            "desc": "Mid-stride kinetic momentum with trailing garment drape and heel lift",
+            "cascadeLabel": "Axis 05: Gait & Locomotion → Layer P1",
+            "patch": {
+              "kinematicAxis": "gait_and_locomotion",
+              "poseIdx": 0
+            }
+          },
+          {
+            "id": "kin-athletic-combat",
+            "icon": "⚡",
+            "label": "Athletic, Yoga & Ballistic Torque",
+            "desc": "High-tension muscular extension, dynamic leaps, and coiled kinetic balance",
+            "cascadeLabel": "Axis 07: Athletic & Combat → Layer P1",
+            "patch": {
+              "kinematicAxis": "kinetic_combat_and_athletic",
+              "poseIdx": 0
+            }
+          },
+          {
+            "id": "kin-intimate-gaze",
+            "icon": "👁",
+            "label": "Intimate & Expressive Micro-Gesture",
+            "desc": "Collarbone touch, chin tilt, and magnetic over-the-shoulder eye contact",
+            "cascadeLabel": "Axis 10: Intimate & Expressive → Layer P1",
+            "patch": {
+              "kinematicAxis": "intimate_and_expressive",
+              "poseIdx": 0
+            }
+          },
+          {
+            "id": "kin-3layer-synth",
+            "icon": "🎲",
+            "label": "Synthesize 3-Layer Kinematic Stack",
+            "desc": "Auto-composes Posture + Upper Extremity + Micro-Hand/Cephalic across all active panels",
+            "cascadeLabel": "Multi-Layer Stack (Posture + Arms + Hands)",
+            "patch": {
+              "synthesizeThreeLayerStack": true
+            }
+          }
+        ]
+      },
+      "perspective": {
+        "eyebrow": "06 PERSPECTIVE & 36-VIEW SYSTEMS ORCHESTRATOR",
+        "title": "Start with the camera elevation, distance & 3D coordinate view you want",
+        "sub": "Assigns from the 36 calibrated camera views (with automatic 3D XYZ spatial offsets) globally or sequentially per panel.",
+        "goals": [
+          {
+            "id": "persp-mcu-intimate",
+            "icon": "👁",
+            "label": "Medium Close-Up (MCU)",
+            "desc": "Chest-to-head editorial framing at eye level (XYZ: 0, 1.55, 2.65u)",
+            "cascadeLabel": "View: MEDIUM CLOSE-UP (MCU)",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "MEDIUM CLOSE-UP (MCU)"
+            }
+          },
+          {
+            "id": "persp-ecum-macro",
+            "icon": "🔬",
+            "label": "Extreme Close-Up Macro (ECUM)",
+            "desc": "Sub-meter 0.95u focal distance isolating eyes, lips, clavicle, or textile weave",
+            "cascadeLabel": "View: FRONT EXTREME CLOSE-UP MACRO",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "FRONT EXTREME CLOSE-UP MACRO (ECUM/XCUM)"
+            }
+          },
+          {
+            "id": "persp-full-couture",
+            "icon": "▮",
+            "label": "Full Shot Head-to-Toe (FS)",
+            "desc": "Complete vertical silhouette at 6.2u distance showcasing full garment & footwear",
+            "cascadeLabel": "View: FULL SHOT (FS)",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "FULL SHOT (FS)"
+            }
+          },
+          {
+            "id": "persp-wormseye-nadir",
+            "icon": "⏫",
+            "label": "Worm’s-Eye Low Angle (WELA)",
+            "desc": "Floor-grazing Y=0.22u elevation looking steeply up for heroic monumentality",
+            "cascadeLabel": "View: WORM EYE LOW ANGLE (WELA)",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "WORM EYE LOW ANGLE (WELA)"
+            }
+          },
+          {
+            "id": "persp-birdseye-zenith",
+            "icon": "⏬",
+            "label": "Bird’s-Eye Overhead Zenith (BE)",
+            "desc": "Elevated Y=4.20u overhead perspective turning floor and garment into graphic art",
+            "cascadeLabel": "View: BIRDS EYE (BE)",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "BIRDS EYE (BE)"
+            }
+          },
+          {
+            "id": "persp-reverse-180",
+            "icon": "🔄",
+            "label": "180° Reverse Posterior Angle (RA)",
+            "desc": "Rear Z=-5.20u camera position highlighting back tailoring, spine, and hair",
+            "cascadeLabel": "View: REVERSE ANGLE (RA)",
+            "patch": {
+              "perspectiveDefault": false,
+              "perspectiveCode": "REVERSE ANGLE (RA)"
+            }
+          }
+        ]
+      },
+      "lighting": {
+        "eyebrow": "07 LIGHTING & PHOTONIC SYSTEMS ORCHESTRATOR",
+        "title": "Start with the photonic rig, BRDF scatter & focus lock you want",
+        "sub": "Coordinates 169 studio lighting rigs, 80 lighting physics manifests, 48 photonic energy models, and final focus lock priority.",
+        "goals": [
+          {
+            "id": "lit-clamshell-beauty",
+            "icon": "💎",
+            "label": "Clamshell Beauty Key + Bounce",
+            "desc": "Symmetrical on-axis beauty dish + lower silver reflector for luminous skin",
+            "cascadeLabel": "Clamshell Rig + Micro-Contrast Focus Lock",
+            "patch": {
+              "lightingDefault": false,
+              "lightingSubTab": "rigs",
+              "pickRigKeyword": "clamshell",
+              "focusLockId": "micro_contrast_cloth_skin_text"
+            }
+          },
+          {
+            "id": "lit-raking-texture",
+            "icon": "◑",
+            "label": "Raking Grazing Texture Key",
+            "desc": "Low-angle directional key skimming across fabric weave and dermal micro-relief",
+            "cascadeLabel": "Raking Key + Ultra Micro-Fiber Weave",
+            "patch": {
+              "lightingDefault": false,
+              "lightingSubTab": "physics_energy",
+              "pickPhysicsIdx": 0,
+              "triggerRakingRule": true
+            }
+          },
+          {
+            "id": "lit-chiaroscuro-noir",
+            "icon": "🌑",
+            "label": "Hard Fresnel Chiaroscuro 8:1",
+            "desc": "High-contrast barndoor/snoot spot carving deep shadow geometry with zero fill",
+            "cascadeLabel": "Chiaroscuro Physics + High Shadow Ratio",
+            "patch": {
+              "lightingDefault": false,
+              "lightingSubTab": "physics_energy",
+              "pickPhysicsIdx": 2,
+              "pickPhotonicIdx": 1
+            }
+          },
+          {
+            "id": "lit-subsurface-sss",
+            "icon": "☀",
+            "label": "Backlit Rim & Epidermal SSS",
+            "desc": "Contre-jour rim illumination igniting translucent ear/cheek/fabric edges",
+            "cascadeLabel": "Photonic BRDF/SSS Scatter Model Active",
+            "patch": {
+              "lightingDefault": false,
+              "lightingSubTab": "physics_energy",
+              "pickPhysicsIdx": 4,
+              "pickPhotonicIdx": 0
+            }
+          },
+          {
+            "id": "lit-neutral-gel-lock",
+            "icon": "🌈",
+            "label": "Colored Rim Gels + 5500K Skin Lock",
+            "desc": "Preserves 5500K neutral facial exposure while saturating background/rim gels",
+            "cascadeLabel": "5500K Facial Key + Chromatic Gel Rim",
+            "patch": {
+              "lightingDefault": false,
+              "lightingSubTab": "rigs",
+              "triggerNeutralSkinRule": true
+            }
+          },
+          {
+            "id": "lit-reference-5500k",
+            "icon": "✓",
+            "label": "Calibrated 5500K Reference Rig",
+            "desc": "Restores balanced 5500K key / 4100K fill studio reference illumination",
+            "cascadeLabel": "Default 5500K Studio Reference Rig",
+            "patch": {
+              "lightingDefault": true
+            }
+          }
+        ]
+      }
+    },
+    "LEGACY_TRAIT_ALIASES_95": {
+      "surreal_subunity": "experimental",
+      "portrait_compression": "portrait",
+      "macro_magnification": "macro",
+      "wide_perspective": "wide",
+      "anamorphic_cinema": "anamorphic",
+      "analog_emulsion": "film",
+      "clinical_sharpness": "deepfocus",
+      "telephoto_isolation": "tele"
+    },
+    "FORMAT_LABELS_S96": {
+      "natural": {
+        "badge": "NANO BANANA",
+        "short": "🍌 Nano",
+        "title": "Nano Banana / Natural Image Prompt"
+      },
+      "flow-veo": {
+        "badge": "FLOW VEO 3.1",
+        "short": "🎬 Flow",
+        "title": "Google Flow Veo 3.1 Video Prompt"
+      },
+      "hdl": {
+        "badge": "HDL !TAG",
+        "short": "⚡ HDL",
+        "title": "Hyper-Directive Language (!TAG Block)"
+      },
+      "hdl-json": {
+        "badge": "HDL JSON",
+        "short": "{ } JSON",
+        "title": "Structured HDL JSON AST"
+      },
+      "flow-json": {
+        "badge": "FLOW JSON",
+        "short": "{ } Flow",
+        "title": "Google Flow JSON Payload"
+      },
+      "custom": {
+        "badge": "CUSTOM",
+        "short": "✎ Custom",
+        "title": "Custom / Edited Session Prompt"
+      }
+    },
+    "ORCH_AXES": [
+      "setting",
+      "lighting",
+      "camera",
+      "shotScale",
+      "composition",
+      "direction",
+      "material",
+      "finish",
+      "gear",
+      "palette"
+    ],
+    "CMP": {
+      "active": "goal",
+      "answers": {},
+      "mode": {},
+      "q": {},
+      "pi": {},
+      "ingCustom": {},
+      "built": false,
+      "lightScope": "all",
+      "perspScope": "each",
+      "snipName": ""
+    },
+    "PERSPECTIVES": [
+      {
+        "code": "BE",
+        "label": "Bird’s-eye",
+        "panel": "BIRDS EYE (BE)",
+        "g": "Angle"
+      },
+      {
+        "code": "WE",
+        "label": "Worm’s-eye",
+        "panel": "WORMS-EYE SIDE CLOSE-UP (WE)",
+        "g": "Angle"
+      },
+      {
+        "code": "NADIR",
+        "label": "Nadir (straight up)",
+        "panel": "WORMS-EYE STRAIGHT UP (NADIR)",
+        "g": "Angle"
+      },
+      {
+        "code": "TQDH",
+        "label": "3/4 high angle",
+        "panel": "THREE_QUARTER DRAMATIC HIGH ANGLE (TQDH)",
+        "g": "Angle"
+      },
+      {
+        "code": "TQHS",
+        "label": "3/4 side view",
+        "panel": "THREE QUARTER SIDE VIEW (TQHS)",
+        "g": "Angle"
+      },
+      {
+        "code": "FE",
+        "label": "Fisheye",
+        "panel": "FRONT FISH EYE (FE)",
+        "g": "Angle"
+      },
+      {
+        "code": "SP",
+        "label": "Side profile",
+        "panel": "FRONT SIDE PROFILE (SP)",
+        "g": "Angle"
+      },
+      {
+        "code": "SCU",
+        "label": "Side close-up",
+        "panel": "SIDE CLOSE-UP (SCU)",
+        "g": "Angle"
+      },
+      {
+        "code": "FRV",
+        "label": "Full rear view",
+        "panel": "FULL REAR VIEW FACING AWAY (FRV)",
+        "g": "Angle"
+      },
+      {
+        "code": "RMCU",
+        "label": "Rear medium close-up",
+        "panel": "REAR MEDIUM CLOSE-UP (RMCU)",
+        "g": "Angle"
+      },
+      {
+        "code": "CL",
+        "label": "Chest-level",
+        "panel": "CHEST-LEVEL EYE-LINE (CL)",
+        "g": "Angle"
+      },
+      {
+        "code": "ECUM",
+        "label": "Macro (ECUM)",
+        "panel": "FRONT EXTREME CLOSE-UP MACRO(ECUM/XCUM)",
+        "g": "Distance"
+      },
+      {
+        "code": "ECU",
+        "label": "Extreme close-up",
+        "panel": "FRONT EXTREME CLOSE-UP (ECU/XCU)",
+        "g": "Distance"
+      },
+      {
+        "code": "CU",
+        "label": "Close-up",
+        "panel": "FRONT CLOSE-UP (CU)",
+        "g": "Distance"
+      },
+      {
+        "code": "MCU",
+        "label": "Medium close-up",
+        "panel": "FRONT MEDIUM CLOSE-UP (MCU)",
+        "g": "Distance"
+      },
+      {
+        "code": "MS",
+        "label": "Medium shot",
+        "panel": "FRONT MEDIUM SHOT (MS)",
+        "g": "Distance"
+      },
+      {
+        "code": "FS",
+        "label": "Full shot",
+        "panel": "FRONT FULL SHOT (FS)",
+        "g": "Distance"
+      },
+      {
+        "code": "WS",
+        "label": "Wide shot",
+        "panel": "FRONT WIDE SHOT (WS)",
+        "g": "Distance"
+      },
+      {
+        "code": "EWS",
+        "label": "Extreme wide",
+        "panel": "FRONT EXTREME WIDE SHOT (EWS)",
+        "g": "Distance"
+      },
+      {
+        "code": "PANO",
+        "label": "Panorama",
+        "panel": "PANORAMA ULTRA-WIDE (PANO)",
+        "g": "Distance"
+      }
+    ],
+    "LAYOUTS": [
+      {
+        "n": 1,
+        "label": "Single",
+        "cols": 1
+      },
+      {
+        "n": 2,
+        "label": "Duotych",
+        "cols": 2
+      },
+      {
+        "n": 3,
+        "label": "Triptych",
+        "cols": 3
+      },
+      {
+        "n": 4,
+        "label": "Quad",
+        "cols": 2
+      },
+      {
+        "n": 5,
+        "label": "5-up",
+        "cols": 3
+      },
+      {
+        "n": 6,
+        "label": "6-up",
+        "cols": 3
+      },
+      {
+        "n": 8,
+        "label": "8-up",
+        "cols": 4
+      },
+      {
+        "n": 9,
+        "label": "3×3",
+        "cols": 3
+      }
+    ],
+    "LAYOUT_KEYS": {
+      "2": [
+        "TWO_PANEL_DUOTYCH"
+      ],
+      "3": [
+        "THREE_PANEL_TRIPTYCH"
+      ],
+      "4": [
+        "FOUR_PANEL_POSTERIOR_LOCK",
+        "FOUR_PANEL_LIGHT_STUDY"
+      ],
+      "5": [
+        "FIVE_PANEL_POSTERIOR_LOCK"
+      ],
+      "6": [
+        "SIX_PANEL_COMPOSITE",
+        "SIX_PANEL_WORMSEYE_360"
+      ],
+      "8": [
+        "EIGHT_PANEL_ISO_GRID"
+      ],
+      "9": [
+        "NINE_PANEL_3X3"
+      ]
+    },
+    "ACTIONS": [
+      "looking in mirror",
+      "reading a book",
+      "tying hair",
+      "adjusting strap",
+      "gaze to window",
+      "hand on collarbone",
+      "holding ceramic mug",
+      "looking over shoulder",
+      "laughing candidly",
+      "eyes closed, breathing",
+      "checking phone",
+      "stretching arms overhead"
+    ],
+    "SNIPPET_BLOCKS": {
+      "Reference identity & wardrobe": "wardrobe",
+      "Peripheral production gear": "details",
+      "Skin and fabric response": "surface",
+      "Progressive flash construction": "lighting",
+      "Textile detail": "wardrobe",
+      "Anamorphic character": "camera",
+      "Campaign continuity": "layout",
+      "Neutral skin under gels": "lighting",
+      "Close-up framing": "perspective"
+    },
+    "DR": {
+      "microFiber": [
+        "OFF",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA"
+      ],
+      "deformity": [
+        "OFF",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA"
+      ],
+      "gravity": [
+        "OFF",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA"
+      ],
+      "weave": [
+        "OFF",
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "sssPass": [
+        "ON",
+        "OFF"
+      ],
+      "adhesionCoeff": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "ULTRA"
+      ],
+      "moisture": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    "NAMES": {
+      "microFiber": "Micro-fiber drape",
+      "deformity": "Tensile deformity",
+      "gravity": "Gravity folds",
+      "weave": "Weave density",
+      "sssPass": "Low-denier SSS",
+      "adhesionCoeff": "Surface adhesion",
+      "moisture": "Moisture"
+    },
+    "UX_PLAIN_SCALES": {
+      "AUTO": {
+        "short": "Auto Framing",
+        "full": "Auto Framing (scene composition decides distance)"
+      },
+      "ECUM": {
+        "short": "Microscopic Detail (ECUM)",
+        "full": "Microscopic Detail (ECUM — tiny texture or droplet fills the whole frame)"
+      },
+      "ECU": {
+        "short": "Extreme Close-Up (ECU)",
+        "full": "Extreme Close-Up (ECU — zooms in tightly on eyes, lips, or small detail)"
+      },
+      "CU": {
+        "short": "Close-Up (CU)",
+        "full": "Close-Up (CU — face and shoulders)"
+      },
+      "MCU": {
+        "short": "Chest & Head (MCU)",
+        "full": "Medium Close-Up (MCU — chest and head portrait)"
+      },
+      "MS": {
+        "short": "Waist-Up (MS)",
+        "full": "Medium Shot (MS — waist up, showing posture and outfit)"
+      },
+      "FS": {
+        "short": "Full Body (FS)",
+        "full": "Full Body Shot (FS — head to toe)"
+      },
+      "WS": {
+        "short": "Wide Room / Set (WS)",
+        "full": "Wide Shot (WS — full body plus the surrounding room or set)"
+      },
+      "EWS": {
+        "short": "Extreme Wide Vista (EWS)",
+        "full": "Extreme Wide Shot (EWS — sweeping architecture or landscape)"
+      },
+      "BE": {
+        "short": "Overhead Bird’s-Eye (BE)",
+        "full": "Bird’s-Eye View (BE — camera looking straight down from above)"
+      },
+      "WE": {
+        "short": "Low Worm’s-Eye (WE)",
+        "full": "Worm’s-Eye Low Angle (WE — camera near the floor looking up)"
+      },
+      "NADIR": {
+        "short": "Straight Up from Below (NADIR)",
+        "full": "Nadir View (NADIR — directly beneath looking straight up)"
+      },
+      "TQDH": {
+        "short": "High 3/4 Angle (TQDH)",
+        "full": "High 3/4 Angle (TQDH — camera slightly above, angled down)"
+      },
+      "TQHS": {
+        "short": "3/4 Side View (TQHS)",
+        "full": "3/4 Side View (TQHS — classic angled portrait perspective)"
+      },
+      "FE": {
+        "short": "Curved Fisheye (FE)",
+        "full": "Fisheye Lens (FE — ultra-wide curved lens look)"
+      },
+      "SP": {
+        "short": "Side Profile (SP)",
+        "full": "Side Profile (SP — 90° view from the side)"
+      },
+      "SCU": {
+        "short": "Angled Side Close-Up (SCU)",
+        "full": "Side Close-Up (SCU — angled close-up of face and neck)"
+      },
+      "FRV": {
+        "short": "Full Rear View (FRV)",
+        "full": "Full Rear View (FRV — facing away from camera, head to toe)"
+      },
+      "RMCU": {
+        "short": "Over-the-Shoulder / Rear (RMCU)",
+        "full": "Rear Medium Close-Up (RMCU — back of shoulders, neck, and head)"
+      },
+      "CL": {
+        "short": "Chest-Level Angle (CL)",
+        "full": "Chest-Level View (CL — steady camera at torso height)"
+      },
+      "PANO": {
+        "short": "Wide Panorama (PANO)",
+        "full": "Panorama (PANO — ultra-wide cinematic horizontal sweep)"
+      }
+    },
+    "UX_PLAIN_GOALS": {
+      "portrait": "Focuses on a flattering close-up of the face, natural skin texture, and soft studio lighting while keeping your reference model and outfit locked.",
+      "macro": "Zooms in super close on tiny details—like eyes, skin pores, water droplets, or fabric weave—using a dedicated close-up magnification lens.",
+      "analog": "Gives your photo a warm, candid 35mm film camera look with natural grain and relaxed behind-the-scenes lighting.",
+      "environment": "Steps back to show the whole room or architectural setting together with your subject and studio lighting gear.",
+      "epic": "Creates a grand, wide-angle outdoor or architectural shot where the environment feels huge and cinematic.",
+      "documentary": "Captures a natural, candid behind-the-scenes moment using available room light and visible production crew details at the edges.",
+      "cinema": "Builds a widescreen movie-style shot (ready for Google Flow / Veo 3.1 video) with smooth camera movement and synchronized sound.",
+      "prestige": "Uses warm golden-hour backlight and cinema lenses for a rich, dramatic magazine campaign look.",
+      "nocturne": "Sets up a moody night scene with neon street reflections, colored rim lights, and glossy wet surfaces.",
+      "kinetic": "Shoots from a dramatic low ground angle with high-energy motion—great for action or dynamic video clips.",
+      "commercial": "Highlights crisp clothing fabric, stitching, and luxury material details under soft, even studio lighting.",
+      "lookbook": "Creates a multi-panel grid (2, 3, 4, or 6 frames side-by-side) showing different angles of the same model and outfit.",
+      "surreal": "Uses an artistic special-effect lens with ultra-dreamy blur, mirror reflections, and projected light patterns.",
+      "product": "Switches from a human model to a close-up commercial product shot (like perfume, jewelry, watches, or botanicals)."
+    },
+    "UX_GOAL_TO_S94": {
+      "portrait": "close-portrait",
+      "macro": "beauty-closeup",
+      "product": "product-macro",
+      "analog": "street-candid",
+      "environment": "architecture-set",
+      "epic": "golden-landscape",
+      "documentary": "street-candid",
+      "cinema": "cinema-anamorphic",
+      "prestige": "golden-landscape",
+      "nocturne": "noir-chiaroscuro",
+      "kinetic": "action-freeze",
+      "commercial": "full-look-editorial",
+      "lookbook": "campaign-six-panel",
+      "surreal": "probe-wormseye"
+    },
+    "UX_S94_TO_GOAL": {
+      "close-portrait": "portrait",
+      "beauty-closeup": "macro",
+      "product-macro": "product",
+      "full-look-editorial": "commercial",
+      "street-candid": "documentary",
+      "architecture-set": "environment",
+      "golden-landscape": "prestige",
+      "cinema-anamorphic": "cinema",
+      "noir-chiaroscuro": "nocturne",
+      "action-freeze": "kinetic",
+      "probe-wormseye": "surreal",
+      "editorial-diptych": "lookbook",
+      "kinetic-triptych": "lookbook",
+      "campaign-six-panel": "lookbook"
+    }
+  },
+  "failed": {
+    "KINEMATIC_CATEGORY_LABELS": "unsupported TemplateExpression `01 · Structural & Spinal Alignment (${PROMPTLIB_DATA.kinematics.structural_alignment.length})`",
+    "STAGE_CONTEXTUAL_INTEL": "unsupported ArrowFunction () => { renderInteractiveOpticsChooser(); showDialog('cameraChooser'); }",
+    "FIELD_MANUAL_ORCHESTRATIONS": "method/accessor",
+    "CHROMATIC_DOMAINS": "unsupported ArrowFunction r => (r.tags || []).includes('+') || r.category === '4ndr0666 // 4K Upscale & Dermal'",
+    "S94_FIELD_NOTES": "unsupported ArrowFunction (snap) => /(14mm|16mm|18mm|21mm|24mm|probe|wide)/i.test(snap.cameraLabel || '') && /(CLOSE-UP|CU|ECU",
+    "GOALS": "unsupported RegularExpressionLiteral /Golden-hour/i",
+    "VAULT_BLOCKS": "unsupported ArrowFunction r=>r.compositionMatrix?.enabled",
+    "BLOCK_SHARE": "unsupported ArrowFunction (r)=>r.parts.setting===draft.parts.setting",
+    "ONT": "unsupported ArrowFunction ()=>{const o=library.opticsOntology||BASE_DATA.opticsOntology;return o.composer||BASE_DATA.opticsOnt",
+    "FIELD_NOTES": "unsupported ArrowFunction r=>r.subjectType!=='product'&&!phraseOf(r)",
+    "GOTCHAS": "unsupported NewExpression new Set(['Conflicting shot instructions','Macro and full-scene expectations','Vertical anamorphic fr",
+    "BLOCKS": "unsupported ArrowFunction ()=>orch.goalId?GOAL_BY_ID[orch.goalId].label:'Not set'"
+  }
+}

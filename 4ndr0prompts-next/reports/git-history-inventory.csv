@@ -1,0 +1,8 @@
+sha,parents,author_date,subject,reachable
+d4775291f636997fe3de50436fb2dcc97ce56c76,04136292e64a78683174c7f00ce12bc3412460f8,2026-12-06T08:51:02Z,"fix(v12.7): 4ndr0neering v8.3.0 gap mitigation, runtime/persistence harness, and schema-valid contract",YES
+04136292e64a78683174c7f00ce12bc3412460f8,fe567adf724c79c261aef8dd11e3797345fda6f9,2026-12-06T01:30:01-07:00,removed unified 13,YES
+fe567adf724c79c261aef8dd11e3797345fda6f9,77f9252aab42a1b40b80d4bda7198b1562eff377,2026-12-06T08:18:17Z,"feat(v12.7): add 4ndr0neering-certified unified 4ndr0prompts_12.7_UNIFIED.html, convergence contract, and test harness",YES
+77f9252aab42a1b40b80d4bda7198b1562eff377,21f3a1c7a9ecb3e28201aaf41068ba1a2938076d,2026-12-06T08:00:39Z,feat(v13.0): add unified 4ndr0neering superset revision (4ndr0prompts_v13.0_UNIFIED.html),YES
+21f3a1c7a9ecb3e28201aaf41068ba1a2938076d,e155a504df3d80bb304f099778b658b89e9eaa7e,2026-12-06T00:55:00-07:00,removed hailuo,YES
+e155a504df3d80bb304f099778b658b89e9eaa7e,,2026-12-06T00:54:21-07:00,Initial commit,YES
+22a14bf4517793279474d4e417d0b969b7686935,21f3a1c7a9ecb3e28201aaf41068ba1a2938076d,2026-12-06T08:18:17Z,"feat(v12.7): add 4ndr0neering-certified unified 4ndr0prompts_12.7_UNIFIED.html, convergence contract, and test harness",NO (UNREACHABLE)

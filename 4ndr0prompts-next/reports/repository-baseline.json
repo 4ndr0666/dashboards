@@ -1,0 +1,23 @@
+{
+  "repository": "4ndr0666/dashboards",
+  "source_archive": "4ndr0prompts.zip",
+  "branch": "main",
+  "head": "d4775291f636997fe3de50436fb2dcc97ce56c76",
+  "origin_main": "04136292e64a78683174c7f00ce12bc3412460f8",
+  "reachable_commit_count": 6,
+  "unreachable_commit_count": 1,
+  "tags": [],
+  "html_source_files_current_worktree": 42,
+  "html_source_files_across_worktree_and_git_only_history": 44,
+  "git_history_rows": 7,
+  "resource_inventory_rows": 46,
+  "zip_contains_git_directory": true,
+  "unreachable_commits": [
+    {
+      "sha": "22a14bf4517793279474d4e417d0b969b7686935",
+      "subject": "feat(v12.7): add 4ndr0neering-certified unified 4ndr0prompts_12.7_UNIFIED.html, convergence contract, and test harness",
+      "parent": "21f3a1c7a9ecb3e28201aaf41068ba1a2938076d"
+    }
+  ],
+  "authority_decision": "Composite baseline. The common 12.6 ARGON / 12.6 CLAUDE / 12.7 data and schema are strong validated information sources; v13 untracked architecture is a candidate but not a complete functional baseline; REFRACT is an independent creative source."
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A local-first creative composition and production workbench.">
+  <title>4ndr0prompts — Instrument Workbench</title>
+  <link rel="stylesheet" href="./styles/threeglass.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="psi-well" aria-hidden="true">
+          <svg viewBox="0 0 128 128" role="img" aria-label="4ndr0prompts glyph">
+            <circle cx="64" cy="64" r="52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="21.78 21.78"/>
+            <circle cx="64" cy="64" r="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="10 10" opacity=".7"/>
+            <path d="M64 30 91.3 47v34L64 98 36.7 81V47Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="64" y="83" text-anchor="middle" font-size="57" fill="currentColor" font-family="serif">Ψ</text>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow">LOCAL-FIRST CREATIVE OPERATIONS</div>
+          <h1>4ndr0prompts <span>INSTRUMENT</span></h1>
+          <div class="brand-sub">Composition · Continuity · Production</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="system-state" id="storage-status" aria-live="polite">LOCAL WORKSPACE</span>
+        <button class="tool-button" data-action="undo" id="undo-button" disabled>UNDO</button>
+        <button class="tool-button" data-action="redo" id="redo-button" disabled>REDO</button>
+        <button class="primary-button" data-action="export">EXPORT PACKAGE</button>
+      </div>
+    </header>
+
+    <div class="workspace-frame">
+      <aside class="rail" aria-label="Primary navigation">
+        <div class="rail-label">WORKSPACE</div>
+        <nav class="nav-stack">
+          <button class="nav-button active" data-view="compose" aria-current="page"><span class="nav-index">01</span><span>Compose</span></button>
+          <button class="nav-button" data-view="discover"><span class="nav-index">02</span><span>Discover</span></button>
+          <button class="nav-button" data-view="variation"><span class="nav-index">03</span><span>Variations</span></button>
+          <button class="nav-button" data-view="production"><span class="nav-index">04</span><span>Production</span></button>
+          <button class="nav-button" data-view="vault"><span class="nav-index">05</span><span>Vault & Data</span></button>
+        </nav>
+        <div class="rail-divider"></div>
+        <div class="rail-label">PROJECT</div>
+        <div class="project-chip">
+          <div class="project-mark">P</div>
+          <div class="project-chip-copy"><strong id="rail-project-name">Untitled Project</strong><small id="rail-profile-name">Default Production</small></div>
+        </div>
+        <div class="rail-footer"><span class="state-dot"></span><span>OFFLINE CAPABLE</span></div>
+      </aside>
+
+      <main class="main-area">
+        <section class="view active" id="view-compose" aria-labelledby="compose-title">
+          <div class="view-heading">
+            <div><div class="eyebrow">01 / ACTIVE WORKSPACE</div><h2 id="compose-title">Composition desk</h2><p>Assemble a coherent production brief from canonical components and project invariants.</p></div>
+            <div class="heading-meta"><span class="meta-label">REVISION</span><strong id="revision-value">000</strong></div>
+          </div>
+          <div class="compose-grid">
+            <section class="panel context-panel">
+              <div class="panel-heading"><div><div class="section-code">PROJECT CONTEXT</div><h3>Continuity anchors</h3></div><span class="micro-state">PERSISTENT</span></div>
+              <div class="field"><label for="project-name">Project name</label><input id="project-name" data-project="name" autocomplete="off"></div>
+              <div class="field"><label for="subject-anchor">Reference / subject anchor</label><textarea id="subject-anchor" rows="2" data-project="subjectAnchor" placeholder="Stable identity, product reference, or source description"></textarea><label class="checkline"><input type="checkbox" data-invariant-lock="subject"> Lock subject anchor</label></div>
+              <div class="field"><label for="subject-description">Subject description</label><textarea id="subject-description" rows="2" data-project="subjectDescription" placeholder="Describe the subject without weakening the reference anchor"></textarea><label class="checkline"><input type="checkbox" data-invariant-lock="identity"> Lock identity description</label></div>
+              <div class="two-fields">
+                <div class="field"><label for="subject-type">Subject type</label><select id="subject-type" data-project="subjectType"><option value="person">Person</option><option value="product">Product</option></select></div>
+                <div class="field"><label for="aspect-ratio">Aspect ratio</label><select id="aspect-ratio" data-project="aspectRatio"><option>1:1</option><option>4:5</option><option>3:2</option><option>16:9</option><option>9:16</option><option>2.39:1</option></select><label class="checkline"><input type="checkbox" data-invariant-lock="ratio"> Lock ratio</label></div>
+              </div>
+              <div class="field"><label for="wardrobe-anchor">Wardrobe / product continuity</label><textarea id="wardrobe-anchor" rows="2" data-project="wardrobeAnchor" placeholder="Preserve material, garment, or product details"></textarea><label class="checkline"><input type="checkbox" data-invariant-lock="wardrobe"> Lock wardrobe</label></div>
+              <div class="field"><label for="profile-select">Production profile</label><select id="profile-select"></select></div>
+              <div class="profile-create"><input id="profile-name" placeholder="Child profile name" aria-label="Child profile name"><button class="secondary-button" data-action="create-profile">CREATE CHILD</button></div>
+              <details class="profile-editor"><summary>Profile overrides / inheritance</summary><div class="field"><label for="profile-overrides">JSON overrides (project, composition, output)</label><textarea id="profile-overrides" rows="5" spellcheck="false" placeholder='{"project":{"aspectRatio":"9:16"},"output":{"target":"video"}}'></textarea></div><button class="secondary-button" data-action="save-profile-config">SAVE PROFILE OVERRIDES</button><p class="small-note">Child profiles inherit parent values. Profile overrides are applied above the workspace defaults; locks are evaluated separately.</p></details>
+            </section>
+
+            <section class="panel composition-panel">
+              <div class="panel-heading"><div><div class="section-code">COMPOSITION ELEMENTS</div><h3>Build the scene</h3></div><button class="quiet-button" data-view="discover">BROWSE LIBRARY ↗</button></div>
+              <p class="panel-intro">Domains are grouped by production intent. Expand a group to select a catalog record or enter a contextual override.</p>
+              <div id="composition-groups" class="composition-groups"></div>
+              <div class="field"><label for="modifier-text">Production notes / modifiers</label><textarea id="modifier-text" rows="3" placeholder="Additional direction, negative constraints, or production notes"></textarea></div>
+              <details class="technical-editor"><summary>Advanced technical parameters / source metadata</summary><div class="field"><label for="technical-json">Technical metadata JSON</label><textarea id="technical-json" rows="8" spellcheck="false" aria-label="Technical metadata JSON"></textarea></div><button class="secondary-button" data-action="save-technical">VALIDATE & APPLY TECHNICAL METADATA</button><p class="small-note">Photometry, spatial geometry, material physics, composition matrices and text reconstruction are separate typed domains. Preset provenance remains unchanged.</p></details>
+              <div class="panel-footnote">Canonical records remain immutable. Overrides belong to this composition only.</div>
+            </section>
+          </div>
+
+          <section class="panel output-panel">
+            <div class="panel-heading"><div><div class="section-code">LIVE COMPILATION</div><h3>Production output</h3></div><div class="output-actions"><select id="output-format" aria-label="Output format"><option value="natural">Natural language</option><option value="flow">Google Flow / Veo manifest</option><option value="hdl-json">Canonical HDL v8 JSON</option><option value="hdl-text">Canonical HDL v8 text</option><option value="refract">REFRACT prompt</option><option value="markdown">Markdown brief</option><option value="workspace-json">Workspace JSON</option></select><button class="primary-button" data-action="copy-output">COPY OUTPUT</button></div></div>
+            <pre class="output-content" id="compiled-output" tabindex="0" aria-label="Compiled output">Loading composition engine…</pre>
+            <div class="output-footer"><span id="output-status" aria-live="polite">Awaiting compiler</span><span id="output-length">0 characters</span></div>
+            <details class="technical-editor hdl-authoring"><summary>HDL authoring console / canonical parser</summary><div class="field"><label for="hdl-editor">Canonical HDL v8 source</label><textarea id="hdl-editor" rows="12" spellcheck="false" placeholder="Load compiled HDL or paste a canonical seven-block document"></textarea></div><div class="row-actions"><button class="secondary-button" data-action="load-hdl-output">LOAD COMPILED HDL</button><button class="primary-button" data-action="validate-hdl-source">PARSE & VALIDATE</button><button class="secondary-button" data-action="apply-hdl-source">APPLY TO WORKSPACE</button></div><p id="hdl-validation-status" class="small-note" aria-live="polite">Manual HDL source is separate from the active composition until explicitly validated and applied.</p></details>
+          </section>
+        </section>
+
+        <section class="view" id="view-discover" aria-labelledby="discover-title">
+          <div class="view-heading"><div><div class="eyebrow">02 / CANONICAL LIBRARY</div><h2 id="discover-title">Discover & inspect</h2><p>Search catalog records, presets, prompt libraries, creative recipes and technical references.</p></div><div class="heading-meta"><strong id="library-count">—</strong><span class="meta-label">INDEXED ENTRIES</span></div></div>
+          <section class="panel discovery-panel">
+            <div class="search-row"><label class="sr-only" for="library-search">Search canonical library</label><input id="library-search" type="search" placeholder="Search camera, optical aberration, material, scene, prompt, preset…"><select id="library-kind" aria-label="Filter result kind"><option value="all">All resources</option><option value="catalog">Catalog records</option><option value="preset">Presets</option><option value="snippet">Snippets</option><option value="promptlib">Prompt libraries</option><option value="promptlib-completion">Enriched prompt completions</option><option value="arc">Prompt arcs</option><option value="refract-recipe">REFRACT recipes</option><option value="tag">Tags</option><option value="collection">Collections</option><option value="optics-ontology">Optics ontology</option><option value="arc-layout">ARC layouts</option><option value="refract-archetype">REFRACT archetypes</option><option value="refract-master">REFRACT master prompts</option><option value="refract-movement">REFRACT movements</option><option value="refract-accent">REFRACT accent notes</option><option value="refract-layout">REFRACT layouts</option><option value="registry">Structured registries</option><option value="registry-source">Source-native registries</option></select><button class="secondary-button" data-action="clear-search">CLEAR</button></div>
+            <div class="library-columns"><div id="library-results" class="library-results" aria-live="polite"></div><aside class="inspect-pane"><div class="section-code">RECORD INSPECTOR</div><h3 id="inspect-title">Select a resource</h3><div id="inspect-detail" class="inspect-detail">Metadata, relationships, provenance and composition actions appear here.</div></aside></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-variation" aria-labelledby="variation-title">
+          <div class="view-heading"><div><div class="eyebrow">03 / CONTROLLED EXPLORATION</div><h2 id="variation-title">Variation laboratory</h2><p>Generate reproducible candidates without mutating the active project.</p></div><div class="heading-meta"><span class="meta-label">STATE</span><strong>PREVIEW ONLY</strong></div></div>
+          <div class="variation-grid">
+            <section class="panel variation-controls"><div class="panel-heading"><div><div class="section-code">GENERATION PARAMETERS</div><h3>Candidate boundaries</h3></div></div>
+              <div class="field"><label for="variation-seed">Seed</label><input id="variation-seed" value="4ndr0-seed-001"></div>
+              <div class="field"><label for="variation-count">Candidate count</label><input id="variation-count" type="number" min="1" max="50" value="6"></div>
+              <div class="field"><label for="variation-scope">Variation scope</label><select id="variation-scope"><option value="all">All unlocked domains</option><option value="environment">Environment & staging</option><option value="optics">Optics & framing</option><option value="illumination">Illumination & palette</option><option value="surface">Surface & equipment</option></select></div>
+              <div class="field"><label>Locked domains / groups</label><div id="variation-locks" class="lock-grid"></div></div>
+              <div class="field"><label for="variation-include">Required record IDs (axis:id; one per line)</label><textarea id="variation-include" rows="2" placeholder="camera:record-id"></textarea></div>
+              <div class="field"><label for="variation-exclude">Excluded record IDs (axis:id; one per line)</label><textarea id="variation-exclude" rows="3" placeholder="camera:record-id"></textarea></div>
+              <div class="field"><label for="variation-weights">Optional weights JSON</label><textarea id="variation-weights" rows="3" spellcheck="false" placeholder='{"camera":{"record-id":3}}'></textarea></div>
+              <div class="field"><label for="variation-constraints">Additional compatibility rules JSON</label><textarea id="variation-constraints" rows="3" spellcheck="false" placeholder='[{"kind":"excludes-pair","axisA":"camera","idA":"...","axisB":"lighting","idB":"..."}]'></textarea></div>
+              <button class="primary-button full-width" data-action="generate-variations">GENERATE CANDIDATES</button>
+              <p class="small-note">An empty eligible pool blocks generation. Locks, anchors and incompatible constraints are never bypassed.</p>
+            </section>
+            <section class="panel variation-results"><div class="panel-heading"><div><div class="section-code">NON-MUTATING CANDIDATES</div><h3>Preview & apply</h3></div><span id="candidate-state" class="micro-state">NO CANDIDATES</span></div><div id="candidate-list" class="candidate-list"><div class="empty-state">Set a seed and generate candidates to inspect alternative compositions.</div></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-production" aria-labelledby="production-title">
+          <div class="view-heading"><div><div class="eyebrow">04 / PRODUCTION PLANNING</div><h2 id="production-title">Campaign & shot desk</h2><p>Campaign sequencing and multi-panel composites are separate production objects.</p></div><div class="heading-meta"><span class="meta-label">QUEUE</span><strong id="queue-count">0 SHOTS</strong></div></div>
+          <div class="production-grid">
+            <section class="panel campaign-panel"><div class="panel-heading"><div><div class="section-code">CAMPAIGNS</div><h3>Production arcs</h3></div><button class="secondary-button" data-action="create-campaign">NEW CAMPAIGN</button></div><div class="field"><label for="campaign-title">Campaign title</label><input id="campaign-title" placeholder="Campaign / sequence title"></div><div class="field"><label for="campaign-arc">Narrative arc</label><select id="campaign-arc"><option value="confidence">Confidence</option><option value="discovery">Discovery</option><option value="tension-release">Tension / release</option><option value="product-reveal">Product reveal</option><option value="editorial">Editorial progression</option></select></div><div id="campaign-list" class="stack-list"></div></section>
+            <section class="panel queue-panel"><div class="panel-heading"><div><div class="section-code">SHOT QUEUE</div><h3>Editable sequence</h3></div><button class="secondary-button" data-action="add-shot">ADD SHOT</button></div><div id="shot-queue" class="stack-list"></div></section>
+          </div>
+          <section class="panel composite-panel"><div class="panel-heading"><div><div class="section-code">COMPOSITE LAYOUTS</div><h3>Panel-specific composition</h3></div><div class="inline-controls"><select id="composite-layout" aria-label="Composite layout"><option value="single">Single panel</option><option value="diptych">Diptych</option><option value="triptych">Triptych</option><option value="quad">Quad</option><option value="six">Six panel</option><option value="nine">Nine panel</option></select><button class="secondary-button" data-action="create-composite">CREATE LAYOUT</button></div></div><div id="composite-list" class="composite-list"></div></section>
+        </section>
+
+        <section class="view" id="view-vault" aria-labelledby="vault-title">
+          <div class="view-heading"><div><div class="eyebrow">05 / PORTABLE WORKSPACE</div><h2 id="vault-title">Vault & data integrity</h2><p>Save compositions, inspect source lineage, and import or export portable workspace packages.</p></div><div class="heading-meta"><span class="meta-label">CANONICAL DATA</span><strong>READ-ONLY</strong></div></div>
+          <div class="vault-grid"><section class="panel vault-save"><div class="panel-heading"><div><div class="section-code">SAVED COMPOSITIONS</div><h3>Workspace vault</h3></div><button class="secondary-button" data-action="save-composition">SAVE CURRENT</button></div><div id="saved-list" class="stack-list"></div></section><section class="panel data-summary"><div class="panel-heading"><div><div class="section-code">SOURCE OF TRUTH</div><h3>Canonical inventory</h3></div></div><div id="data-stats" class="stats-grid"></div><div class="lineage-note"><strong>Lineage is not hierarchy.</strong> Historical collection IDs remain provenance. No parent-child relationships are inferred from legacy labels.</div></section></div>
+          <section class="panel import-export-panel"><div class="panel-heading"><div><div class="section-code">PORTABLE RESTORE</div><h3>Import / export package</h3></div></div><div class="import-grid"><div><p>Exports include the workspace state, provenance and an integrity checksum. Imports validate current packages or preserve legacy source payloads during migration.</p><button class="primary-button" data-action="export">EXPORT WORKSPACE PACKAGE</button></div><div class="field"><label for="workspace-import">Import a workspace JSON package</label><input type="file" id="workspace-import" accept="application/json,.json"><button class="secondary-button" data-action="import">VALIDATE & IMPORT</button></div></div></section>
+          <section class="panel legacy-restore-panel"><div class="panel-heading"><div><div class="section-code">LEGACY STORAGE DISCOVERY</div><h3>Detected historical workspaces</h3></div><button class="secondary-button" data-action="scan-legacy-storage">RESCAN STORAGE</button></div><div class="import-grid"><div><label for="legacy-storage-select">Detected source</label><select id="legacy-storage-select"><option value="">No source selected</option></select><button class="secondary-button" data-action="migrate-legacy-storage">MIGRATE SELECTED SOURCE</button></div><p id="legacy-storage-status" class="small-note">Historical browser storage is never overwritten during discovery. Migration preserves the original payload and provenance.</p></div></section>
+          <section class="panel legacy-archive-panel"><div class="panel-heading"><div><div class="section-code">LEGACY REMIX ARCHIVE</div><h3>Retained user-generated entries</h3></div></div><div id="legacy-vault" class="stack-list"></div></section>
+          <section class="panel audit-panel"><div class="panel-heading"><div><div class="section-code">REPOSITORY RECONCILIATION</div><h3>Source lineage & status</h3></div></div><div id="lineage-summary" class="lineage-summary"></div></section>
+        </section>
+      </main>
+    </div>
+    <footer class="app-footer"><span>4ndr0PROMPTS / INSTRUMENT WORKBENCH</span><span>3LG DARK METAL INTERFACE · OFFLINE FIRST</span><span id="footer-version">WORKSPACE SCHEMA 1</span></footer>
+  </div>
+  <dialog id="message-dialog" class="message-dialog"><div class="dialog-inner"><div class="section-code" id="dialog-kicker">SYSTEM MESSAGE</div><h3 id="dialog-title">Notice</h3><p id="dialog-message"></p><button class="primary-button" data-action="close-dialog">CLOSE</button></div></dialog>
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

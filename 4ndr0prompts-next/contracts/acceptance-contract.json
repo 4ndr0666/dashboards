@@ -1,0 +1,124 @@
+{
+  "version": "1.0",
+  "project": "4ndr0prompts — repository-wide architectural reinvention",
+  "acceptance_policy": "T2 cross-cutting baseline and architecture acceptance. Mandatory criteria are immutable for this candidate. Source data, canonical schema, legacy compatibility, user state, and validated behavior must be preserved or explicitly dispositioned. No single release or candidate file is presumed authoritative. UNVERIFIED and BLOCKED checks cannot be promoted to VERIFIED. A CERTIFIED release requires all mandatory gates to pass.",
+  "criteria": [
+    {
+      "id": "canonical_bundle_provenance",
+      "description": "Canonical data bundle contains source fingerprints, exact BASE_DATA, distinct PROMPTLIB_DATA, PROMPT_ARC_REGISTRY, REFRACT source data including all six original layouts, and 32 statically extracted historical registries; dynamic source-native declarations remain explicitly referenced without being silently discarded.",
+      "mandatory": true,
+      "gate": "provenance",
+      "owner": "engineer",
+      "command": ["python3", "-B", "tests/verify_data_schema.py"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "canonical_catalog_and_preset_integrity",
+      "description": "All 1,467 catalog records, 335 preset IDs, five modifiers, nine snippets, 29 tags, six collections, optics ontology, enriched promptlib, global 34-pool registry, and 43 ARC completions are loaded without ID loss; all 3,350 preset part references resolve. Source collection lineage is preserved without inventing parent-child relationships.",
+      "mandatory": true,
+      "gate": "regression",
+      "owner": "engineer",
+      "command": ["python3", "-B", "tests/verify_data_schema.py"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "canonical_hdl_v8_schema_conformance",
+      "description": "Compiler emits schema-conformant seven-block HDL v8 documents with complete nested required fields; canonical default and compiled variants pass the embedded Draft 2020-12 schema. Legacy authoring is kept separate and round-trippable.",
+      "mandatory": true,
+      "gate": "functional",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/compiler.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "composition_output_parity",
+      "description": "A single structured composition representation compiles to natural-language, Google Flow/Veo, canonical HDL JSON/text, REFRACT, Markdown, and portable workspace JSON outputs without disconnected sources of truth.",
+      "mandatory": true,
+      "gate": "functional",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/compiler.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "deterministic_constraint_aware_variation",
+      "description": "Seeded candidate generation is reproducible and non-mutating; include/exclude, weights, group locks, individual pins, project anchors, wardrobe, aspect ratio, frozen shots and empty candidate pools are enforced fail-closed; applying and undoing candidates preserves state.",
+      "mandatory": true,
+      "gate": "decision",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/variation.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "preset_profile_inheritance_and_metadata",
+      "description": "Applying a preset transfers its catalog selections and all meaningful anchor, ratio, subject, composition, photometry, spatial, material-physics, and text-reconstruction metadata. Parent configuration inheritance uses explicit parent identifiers, deterministic precedence and cycle rejection; no historical hierarchy is fabricated.",
+      "mandatory": true,
+      "gate": "functional",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/model.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "lossless_legacy_migration",
+      "description": "Recognized localStorage, IndexedDB, REFRACT, HDL and JSON workspace formats are migrated reversibly. Unrecognized source fields and raw payloads remain preserved with provenance; unsupported transformations fail closed rather than dropping fields.",
+      "mandatory": true,
+      "gate": "persistence",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/migration.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "portable_persistence_and_recovery",
+      "description": "Workspace persistence supports IndexedDB with a safe fallback, transactional writes, versioned backups, import/export round trips and restore without depending on the original browser storage environment.",
+      "mandatory": true,
+      "gate": "persistence",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/persistence.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "campaign_queue_and_composite_preservation",
+      "description": "Campaigns, editable shots, immutable frozen queue snapshots, restoration and panel-specific composite layouts are distinct and preserved. The six original REFRACT layouts remain available alongside the broader composition matrix presets.",
+      "mandatory": true,
+      "gate": "functional",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/production.test.mjs"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "threeglass_visual_and_accessibility_conformance",
+      "description": "The interface conforms to the 3lectric 6lass palette, flush debossed geometry, chamfered controls, singular recessed cyan active state, typography roles, keyboard focus, non-color state semantics, reduced motion and responsive behavior.",
+      "mandatory": true,
+      "gate": "integration",
+      "owner": "engineer",
+      "command": ["python3", "-B", "tests/verify_3lg.py"],
+      "timeout_seconds": 90
+    },
+    {
+      "id": "application_runtime_and_browser_interaction",
+      "description": "Application initializes from local bundled data, all advertised actions are wired, major views render, browser runtime tests exercise keyboard and mouse flows, and no unhandled runtime errors occur.",
+      "mandatory": true,
+      "gate": "reliability",
+      "owner": "engineer",
+      "command": ["node", "--test", "tests/runtime.test.mjs"],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "workload_specific_performance_evidence",
+      "description": "A declared representative workload fingerprints the 1,467-record catalog and 335 presets, measures store initialization, query/filter, compilation and candidate generation with correctness parity. No universal speed or O(1) data-processing claim is allowed.",
+      "mandatory": true,
+      "gate": "performance",
+      "owner": "engineer",
+      "command": ["node", "tools/benchmark.mjs"],
+      "timeout_seconds": 180
+    },
+    {
+      "id": "evidence_derived_traceability_and_delivery",
+      "description": "Iteration, source-symbol, canonical-data and functional traceability inventories accompany the deliverable; every new module has tests; package can be restored and run offline; status report derives from executed evidence.",
+      "mandatory": true,
+      "gate": "delivery",
+      "owner": "engineer",
+      "command": ["python3", "-B", "tests/verify_package.py"],
+      "timeout_seconds": 90
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "basis": "Public CISQ list, not a reproduction of the ISO document",
+  "citation_urls": [
+    "https://www.it-cisq.org/coding-rules/",
+    "https://www.it-cisq.org/standards/code-quality-standards-performance-efficiency/"
+  ],
+  "cwe_child_count": 3,
+  "cwe_parent_count": 15,
+  "iso_conformity_claim": false,
+  "rules": [
+    {
+      "candidate_directives": [
+        "PF-010",
+        "PF-018"
+      ],
+      "conditional_mitigation": "Bound resource lifetime; close deterministically, evaluate pooling only if safe",
+      "cwe": "CWE-404",
+      "family": "RESOURCE_LIFETIME",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Resource lifetime not closed/released",
+      "public_ref": "https://cwe.mitre.org/data/definitions/404.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-010"
+      ],
+      "conditional_mitigation": "Bound resource lifetime; close deterministically, evaluate pooling only if safe",
+      "cwe": "CWE-401",
+      "family": "RESOURCE_LIFETIME",
+      "kind": "child",
+      "parent": "CWE-404",
+      "plain_language_risk": "Memory retained without proper release",
+      "public_ref": "https://cwe.mitre.org/data/definitions/401.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-010",
+        "PF-018"
+      ],
+      "conditional_mitigation": "Bound resource lifetime; close deterministically, evaluate pooling only if safe",
+      "cwe": "CWE-772",
+      "family": "RESOURCE_LIFETIME",
+      "kind": "child",
+      "parent": "CWE-404",
+      "plain_language_risk": "Resource retained beyond useful lifetime",
+      "public_ref": "https://cwe.mitre.org/data/definitions/772.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-010",
+        "PF-018"
+      ],
+      "conditional_mitigation": "Bound resource lifetime; close deterministically, evaluate pooling only if safe",
+      "cwe": "CWE-775",
+      "family": "RESOURCE_LIFETIME",
+      "kind": "child",
+      "parent": "CWE-404",
+      "plain_language_risk": "Open handle not closed after use",
+      "public_ref": "https://cwe.mitre.org/data/definitions/775.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-016"
+      ],
+      "conditional_mitigation": "Identify bypassed authority/ownership boundaries and eliminate redundant paths without violating security",
+      "cwe": "CWE-424",
+      "family": "ARCHITECTURE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Unintended alternate paths",
+      "public_ref": "https://cwe.mitre.org/data/definitions/424.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "ARCHITECTURAL_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-017"
+      ],
+      "conditional_mitigation": "Clarify shared state ownership; measure and simplify lifecycle if necessary",
+      "cwe": "CWE-1042",
+      "family": "STATE_OWNERSHIP",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Static member ownership without constrained instance lifecycle",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1042.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "ARCHITECTURAL_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-009"
+      ],
+      "conditional_mitigation": "Inspect actual access pattern; test compact/batched layout against baseline",
+      "cwe": "CWE-1043",
+      "family": "DATA_LAYOUT",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Oversized nonprimitive aggregation",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1043.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "STATIC_REVIEW_PLUS_PROFILE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-010"
+      ],
+      "conditional_mitigation": "Measure allocation/GC; consider builder/buffer reuse only when justified",
+      "cwe": "CWE-1046",
+      "family": "ALLOCATION",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Repeated immutable text concatenation",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1046.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-011"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1049",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Excessive queries over large tables",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1049.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "QUERY_TRACE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-006",
+        "PF-012"
+      ],
+      "conditional_mitigation": "Hoist invariant work or batch operations after checking semantics and actual frequency",
+      "cwe": "CWE-1050",
+      "family": "HOT_LOOP",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Platform-expensive operations repeated in loops",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1050.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-016"
+      ],
+      "conditional_mitigation": "Identify bypassed authority/ownership boundaries and eliminate redundant paths without violating security",
+      "cwe": "CWE-1057",
+      "family": "ARCHITECTURE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Data access that bypasses designated manager",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1057.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "ARCHITECTURAL_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-011"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1060",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Repeated inefficient server-side access",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1060.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "QUERY_TRACE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-012"
+      ],
+      "conditional_mitigation": "Replace repeated scan with appropriate index/algorithm when measured input scaling supports it",
+      "cwe": "CWE-1067",
+      "family": "ALGORITHM",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Excessive sequential searches",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1067.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "PROFILE_AND_STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-013"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1072",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Data access connection pooling absent when indicated",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1072.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "CONNECTION_PROFILE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-011"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1073",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Invokable routine performs too many data accesses",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1073.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "QUERY_TRACE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-011"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1089",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Too many indexes on a large table",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1089.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "QUERY_PLAN_PROFILE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-010"
+      ],
+      "conditional_mitigation": "Bound resource lifetime; close deterministically, evaluate pooling only if safe",
+      "cwe": "CWE-1091",
+      "family": "RESOURCE_LIFETIME",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Object cleanup method not invoked",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1091.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "STATIC_REVIEW",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    },
+    {
+      "candidate_directives": [
+        "PF-011"
+      ],
+      "conditional_mitigation": "Profile actual query counts/plans; batch, index or pool only when cost and semantics warrant it",
+      "cwe": "CWE-1094",
+      "family": "DATABASE",
+      "kind": "parent",
+      "parent": null,
+      "plain_language_risk": "Excessive index range scanning",
+      "public_ref": "https://cwe.mitre.org/data/definitions/1094.html",
+      "scope": "public-CISQ-performance-cross-reference",
+      "suggested_investigation": "QUERY_PLAN_PROFILE",
+      "tool_detection_status": "UNVERIFIED_BY_BUNDLED_TOOL",
+      "validation": "Requires suitable language-specific static analysis and/or workload measurement; presence of a pattern alone is not certified finding."
+    }
+  ],
+  "version": "1.0"
+}

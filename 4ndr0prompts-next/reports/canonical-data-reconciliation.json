@@ -1,0 +1,149 @@
+{
+  "catalogs": {
+    "schema": "cyanlens-v4",
+    "record_count": 1467,
+    "category_counts": {
+      "setting": 217,
+      "lighting": 380,
+      "gear": 83,
+      "palette": 71,
+      "camera": 54,
+      "direction": 295,
+      "composition": 89,
+      "finish": 149,
+      "shotScale": 21,
+      "material": 108
+    },
+    "record_ids_unique": true
+  },
+  "presets": {
+    "count": 335,
+    "ids_unique": true,
+    "current_collection_ids": {
+      "4ndr0666-vault": 335
+    },
+    "legacy_collection_ids": {
+      "col_mvpz6fn5kgjuo8": 153,
+      "col_mvgdu7kkpd28gb": 55,
+      "col_mviwix7l073nq5": 34,
+      "col_mvgdtz6hpk0y3y": 49,
+      "col_mufa1xujdteflw": 44
+    },
+    "resolved_parts": 3350,
+    "parts_total": 3350
+  },
+  "other_base_data": {
+    "modifiers": 5,
+    "snippets": 9,
+    "prompt_tags": 29,
+    "prompt_tag_order": 29,
+    "prompt_collections": 6,
+    "optics_ontology_keys": 10,
+    "nested_promptlib_domains": 28,
+    "nested_promptlib_flat_indices": 25,
+    "nested_promptlib_completions": 43
+  },
+  "PROMPTLIB_DATA": {
+    "pool_count": 34,
+    "pool_names": [
+      "kinematics",
+      "layouts",
+      "views",
+      "styles",
+      "lightingPhysics",
+      "photonicEnergy",
+      "rayTracing",
+      "cameraBodies",
+      "lenses",
+      "apertures",
+      "shutterSync",
+      "wardrobe",
+      "skin",
+      "locations",
+      "glassSurfaces",
+      "dof",
+      "textManifest",
+      "materialManifest",
+      "finalizeManifest",
+      "colorScience",
+      "opticalAberrations",
+      "meteorology",
+      "unalterable",
+      "inhibit",
+      "staticMemLock",
+      "staticFinalize",
+      "canonicalHdlReference",
+      "staticValidation",
+      "paddingManifest",
+      "shotTypes",
+      "cameraPerspectives",
+      "framingOptions",
+      "highPrecisionReplication",
+      "staticMemLockLegacy"
+    ]
+  },
+  "PROMPT_ARC_REGISTRY": {
+    "root_keys": [
+      "STATIC_MEM_LOCK",
+      "STATIC_FINALIZE",
+      "MACRO_VIEWS",
+      "LIST_VIEWS",
+      "completions",
+      "skinGroups",
+      "dofGroups",
+      "layoutPresets",
+      "CANONICAL_HDL_REFERENCE"
+    ],
+    "completion_count": 43,
+    "layout_preset_count": 21
+  },
+  "REFRACT": {
+    "recipes": 10,
+    "archetypes": 6,
+    "movement_recipes": 8,
+    "master_prompts": 2,
+    "accent_notes": 7,
+    "layouts": {
+      "single": [
+        1,
+        1
+      ],
+      "diptych": [
+        2,
+        2
+      ],
+      "triptych": [
+        3,
+        3
+      ],
+      "quad": [
+        4,
+        2
+      ],
+      "six": [
+        6,
+        3
+      ],
+      "nine": [
+        9,
+        3
+      ]
+    },
+    "arcs": 3
+  },
+  "hdl_authority": {
+    "schema_uri": "urn:4ndr0prompts:hdl:v8",
+    "schema_title": "4ndr0prompts HDL v8 — Finalized 7-Block Canonical Schema",
+    "required_root_blocks": [
+      "!INIT_MEM_LOCK",
+      "!EXEC_PHOTOMETRY",
+      "!EXEC_ENVIRONMENT",
+      "!EXEC_BIO_DERMAL_MAPPING",
+      "!EXEC_MATERIAL_PHYSICS",
+      "!EXEC_COMPOSITION_MATRIX",
+      "!INIT_VALIDATION"
+    ],
+    "canonical_default_source": "BASE_DATA.hdlDefault",
+    "legacy_default_source": "BASE_DATA.hdlLegacyDefault"
+  }
+}

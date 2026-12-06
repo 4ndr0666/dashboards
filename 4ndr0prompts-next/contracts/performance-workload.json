@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "workload_id": "4ndr0prompts-canonical-store-compile-variation-v1",
+  "cwd": ".",
+  "baseline_command": [
+    "node",
+    "tools/workload.mjs",
+    "--mode",
+    "baseline"
+  ],
+  "candidate_command": [
+    "node",
+    "tools/workload.mjs",
+    "--mode",
+    "candidate"
+  ],
+  "samples": 7,
+  "warmups": 2,
+  "timeout_seconds": 90,
+  "max_regression_pct": 5,
+  "equal_stdout": true,
+  "fingerprints": {
+    "baseline": [
+      {
+        "path": "data/canonical-bundle.json",
+        "sha256": "343744ab5115b27d3e6176b24e6ec8501027947a8016c4cd0fdd8ee9308a5a07"
+      },
+      {
+        "path": "src/store.mjs",
+        "sha256": "4504aa1eaf5e63cabeaaf19049694ab273c318f6d0f449eba2075de1a0c3f72f"
+      },
+      {
+        "path": "src/hdl.mjs",
+        "sha256": "208d045a231a3dc52f4382169428b44e909d7d2795ad446aa94d3e55405364c3"
+      },
+      {
+        "path": "src/variation.mjs",
+        "sha256": "0136d8157aa56b779832c624369f838278b32e3f5ce1ac463c6048cefae53c09"
+      },
+      {
+        "path": "src/model.mjs",
+        "sha256": "3b5050cf02fa3d17a47db5cbf17d76afb8ae28df8b29c0a4bc887b6490c17ed6"
+      },
+      {
+        "path": "src/util.mjs",
+        "sha256": "a64d718a09f85c7ca370b78491d9c544b964f6c542e9818a6e40936cab76d7d4"
+      },
+      {
+        "path": "tools/workload.mjs",
+        "sha256": "91306de0075298cfc7b3bc4c13095dd7db108cadb7d64b9ef72a85ed3faa274f"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "data/canonical-bundle.json",
+        "sha256": "343744ab5115b27d3e6176b24e6ec8501027947a8016c4cd0fdd8ee9308a5a07"
+      },
+      {
+        "path": "src/store.mjs",
+        "sha256": "4504aa1eaf5e63cabeaaf19049694ab273c318f6d0f449eba2075de1a0c3f72f"
+      },
+      {
+        "path": "src/hdl.mjs",
+        "sha256": "208d045a231a3dc52f4382169428b44e909d7d2795ad446aa94d3e55405364c3"
+      },
+      {
+        "path": "src/variation.mjs",
+        "sha256": "0136d8157aa56b779832c624369f838278b32e3f5ce1ac463c6048cefae53c09"
+      },
+      {
+        "path": "src/model.mjs",
+        "sha256": "3b5050cf02fa3d17a47db5cbf17d76afb8ae28df8b29c0a4bc887b6490c17ed6"
+      },
+      {
+        "path": "src/util.mjs",
+        "sha256": "a64d718a09f85c7ca370b78491d9c544b964f6c542e9818a6e40936cab76d7d4"
+      },
+      {
+        "path": "tools/workload.mjs",
+        "sha256": "91306de0075298cfc7b3bc4c13095dd7db108cadb7d64b9ef72a85ed3faa274f"
+      }
+    ]
+  },
+  "dataset_path": "data/canonical-bundle.json",
+  "dataset_sha256": "343744ab5115b27d3e6176b24e6ec8501027947a8016c4cd0fdd8ee9308a5a07"
+}

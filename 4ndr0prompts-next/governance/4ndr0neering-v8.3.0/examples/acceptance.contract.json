@@ -1,0 +1,10 @@
+{
+  "version":"1.0",
+  "project":"example-service",
+  "acceptance_policy":"No mandatory gate may be reclassified by the engineer; partial handoff is never CERTIFIED",
+  "criteria":[
+    {"id":"correctness", "description":"Functional regression test succeeds", "mandatory":true,"gate":"functional", "owner":"engineer", "command":["python3","-m","unittest","discover","-s","tests"], "timeout_seconds":120},
+    {"id":"performance", "description":"Measured workload passes the fingerprinted benchmark contract", "mandatory":true,"gate":"performance", "owner":"engineer", "command":["python3","scripts/4ndr0_perf.py","run","--root",".","--contract","perf.contract.json","--output","perf-report.json"],"timeout_seconds":600},
+    {"id":"browser-storage", "description":"HTTP-origin navigation and native localStorage + IndexedDB state survive a complete browser reload", "mandatory":true,"gate":"persistence", "owner":"external", "command":["python3","tests/real_origin_storage_roundtrip.py","app.html","--output","real-origin-result.json"], "timeout_seconds":120}
+  ]
+}

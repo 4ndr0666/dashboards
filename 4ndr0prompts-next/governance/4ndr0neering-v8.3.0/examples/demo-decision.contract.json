@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "contract_id": "demo-support-routing",
+  "description": "Template System One decision-boundary contract; replace questions_module and rules for your application",
+  "questions_module": {
+    "path": "examples/demo_questions.py",
+    "sha256": "a0f1fb1e5c3a02009588ac3be91413736398e9b6b4663e3c5109ca077e6841d9"
+  },
+  "on_api_error": "escalate",
+  "log_request_payloads": true,
+  "state_fields": ["message", "catalog_items"],
+  "questions": [
+    {
+      "id": "is_refund_request",
+      "primitive": "noul",
+      "prompt": "Is the customer in `message` asking for a refund?",
+      "request_group": "intake_bundle",
+      "true_criterion": "The customer explicitly asks for money back or a refund on an order.",
+      "false_criterion": "The customer is asking a policy question, reporting a bug, or requesting an exchange.",
+      "low_threshold": 0.3,
+      "high_threshold": 0.7
+    },
+    {
+      "id": "names_known_product",
+      "primitive": "noul",
+      "prompt": "Does `message` refer to one of the products listed in `catalog_items`?",
+      "request_group": "intake_bundle",
+      "true_criterion": "The message identifies a specific product present in `catalog_items`.",
+      "false_criterion": "The message mentions no product or only refers to items outside `catalog_items`.",
+      "low_threshold": 0.3,
+      "high_threshold": 0.7
+    },
+    {
+      "id": "target_product",
+      "primitive": "choice",
+      "prompt": "Which product in `catalog_items` is `message` about?",
+      "request_group": "intake_bundle",
+      "speculative": true,
+      "null_guard_noul_id": "names_known_product",
+      "options": [
+        {
+          "name": "pro_router",
+          "criterion": "The message refers to the Pro Router hardware appliance."
+        },
+        {
+          "name": "mesh_node",
+          "criterion": "The message refers to the Mesh Node extender unit."
+        }
+      ]
+    }
+  ],
+  "truth_table": {
+    "default_action": "route_to_human_triage",
+    "rules": [
+      {
+        "id": "refund_pro_router",
+        "when": {
+          "is_refund_request": "yes",
+          "names_known_product": "yes",
+          "target_product": "pro_router"
+        },
+        "action": "open_pro_router_refund_flow"
+      },
+      {
+        "id": "refund_mesh_node",
+        "when": {
+          "is_refund_request": "yes",
+          "names_known_product": "yes",
+          "target_product": "mesh_node"
+        },
+        "action": "open_mesh_node_refund_flow"
+      },
+      {
+        "id": "refund_unknown_product",
+        "when": {
+          "is_refund_request": "yes",
+          "names_known_product": "no"
+        },
+        "action": "ask_customer_for_order_item"
+      },
+      {
+        "id": "uncertain_refund_band",
+        "when": {
+          "is_refund_request": "uncertain"
+        },
+        "action": "route_to_human_triage"
+      },
+      {
+        "id": "non_refund_general",
+        "when": {
+          "is_refund_request": "no"
+        },
+        "action": "route_to_standard_support"
+      }
+    ]
+  }
+}

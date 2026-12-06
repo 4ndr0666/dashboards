@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://4ndr0neering.invalid/schemas/4ndr0-decision-contract.schema.json",
+  "title": "4ndr0neering System One Decision-Boundary Contract v1.0",
+  "type": "object",
+  "required": [
+    "version",
+    "contract_id",
+    "questions_module",
+    "on_api_error",
+    "questions",
+    "truth_table"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "1.0" },
+    "contract_id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+    "description": { "type": "string", "minLength": 1 },
+    "questions_module": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "on_api_error": {
+      "enum": ["raise", "escalate", "block"]
+    },
+    "log_request_payloads": { "type": "boolean" },
+    "state_fields": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "primitive", "prompt", "request_group"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+          "primitive": { "enum": ["noul", "choice", "score", "box"] },
+          "prompt": { "type": "string", "minLength": 5 },
+          "request_group": { "type": "string", "minLength": 1 },
+          "speculative": { "type": "boolean" },
+          "true_criterion": { "type": "string", "minLength": 1 },
+          "false_criterion": { "type": "string", "minLength": 1 },
+          "low_threshold": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+          "high_threshold": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["name", "criterion"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "minLength": 2 },
+                "criterion": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "levels": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["name", "criterion"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "criterion": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "null_guard_noul_id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+          "exhaustive_domain_rationale": { "type": "string", "minLength": 12 }
+        }
+      }
+    },
+    "truth_table": {
+      "type": "object",
+      "required": ["default_action", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "default_action": { "type": "string", "minLength": 1 },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "when", "action"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "when": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              },
+              "action": { "type": "string", "minLength": 1 },
+              "rationale": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

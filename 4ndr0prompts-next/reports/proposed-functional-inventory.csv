@@ -1,0 +1,95 @@
+module,symbol,line,responsibility,dependencies,validation
+src/util.mjs,clone,1,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,assert,3,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,isRecord,7,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,stableStringify,11,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,fnv1a,32,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,stableId,42,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,deepMerge,49,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,escapeHtml,58,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,textOf,64,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/util.mjs,compactError,70,Shared deterministic utilities,All domain modules,tests/model.test.mjs; tests/compiler.test.mjs
+src/store.mjs,AXIS_GROUPS,3,"Canonical catalog, registry, taxonomy and search index",canonical-bundle.json,tests/store.test.mjs; tests/compiler.test.mjs
+src/store.mjs,CanonicalStore,12,"Canonical catalog, registry, taxonomy and search index",canonical-bundle.json,tests/store.test.mjs; tests/compiler.test.mjs
+src/store.mjs,loadCanonicalStore,191,"Canonical catalog, registry, taxonomy and search index",canonical-bundle.json,tests/store.test.mjs; tests/compiler.test.mjs
+src/model.mjs,LockedFieldConflict,4,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,ProfileCycleError,8,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,createWorkspace,12,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,getProfile,51,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,resolveProfile,57,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,inheritedLock,78,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,isAxisLocked,84,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,effectiveConfiguration,89,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,effectiveWorkspace,109,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,createChildProfile,118,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,switchProfile,130,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,resolveSelection,139,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,setSelection,146,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,setOverride,159,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,setLock,168,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,presetChanges,177,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,applyPreset,200,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,setProjectInvariant,225,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/model.mjs,validateWorkspace,238,"Workspace, profiles, inheritance, overrides, pins and presets",store.mjs; util.mjs,tests/model.test.mjs
+src/hdl.mjs,validateJsonSchema,22,"Composition IR compilation, HDL v8 schema validation, tagged authoring and format serializers",store.mjs; model.mjs; util.mjs,tests/compiler.test.mjs
+src/hdl.mjs,assertHdlV8,65,"Composition IR compilation, HDL v8 schema validation, tagged authoring and format serializers",store.mjs; model.mjs; util.mjs,tests/compiler.test.mjs
+src/hdl.mjs,serializeHdlV8,75,"Composition IR compilation, HDL v8 schema validation, tagged authoring and format serializers",store.mjs; model.mjs; util.mjs,tests/compiler.test.mjs
+src/hdl.mjs,parseHdlText,85,"Composition IR compilation, HDL v8 schema validation, tagged authoring and format serializers",store.mjs; model.mjs; util.mjs,tests/compiler.test.mjs
+src/hdl.mjs,PromptCompiler,138,"Composition IR compilation, HDL v8 schema validation, tagged authoring and format serializers",store.mjs; model.mjs; util.mjs,tests/compiler.test.mjs
+src/variation.mjs,VariationEngine,94,"Seeded variation, constraints, weighting, deterministic history and lock enforcement",store.mjs; model.mjs; util.mjs,tests/variation.test.mjs
+src/variation.mjs,HistoryStack,186,"Seeded variation, constraints, weighting, deterministic history and lock enforcement",store.mjs; model.mjs; util.mjs,tests/variation.test.mjs
+src/production.mjs,createCampaign,3,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,createShot,15,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,editShot,35,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,reorderShot,48,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,freezeShot,61,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,thawToDraft,82,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,restoreFrozenShot,96,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,removeShot,109,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,createComposite,122,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,editCompositePanel,145,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,freezeComposite,161,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/production.mjs,validateProduction,176,"Campaigns, ordered shots, frozen snapshots and multi-panel composites",store.mjs; util.mjs,tests/production.test.mjs
+src/migration.mjs,LEGACY_LOCAL_KEYS,4,Detection and reversible migration of historical user-state formats,store.mjs; model.mjs; util.mjs,tests/migration.test.mjs
+src/migration.mjs,migrateLegacyPayload,52,Detection and reversible migration of historical user-state formats,store.mjs; model.mjs; util.mjs,tests/migration.test.mjs
+src/migration.mjs,detectLegacyFormat,122,Detection and reversible migration of historical user-state formats,store.mjs; model.mjs; util.mjs,tests/migration.test.mjs
+src/persistence.mjs,PersistenceAdapter,20,"IndexedDB/localStorage persistence, backups, portable package import/export and legacy storage scan",migration.mjs; model.mjs,tests/persistence.test.mjs
+src/persistence.mjs,scanLegacyBrowserStorage,119,"IndexedDB/localStorage persistence, backups, portable package import/export and legacy storage scan",migration.mjs; model.mjs,tests/persistence.test.mjs
+src/persistence.mjs,exportWorkspacePackage,163,"IndexedDB/localStorage persistence, backups, portable package import/export and legacy storage scan",migration.mjs; model.mjs,tests/persistence.test.mjs
+src/persistence.mjs,importWorkspacePackage,177,"IndexedDB/localStorage persistence, backups, portable package import/export and legacy storage scan",migration.mjs; model.mjs,tests/persistence.test.mjs
+src/persistence.mjs,backupAll,187,"IndexedDB/localStorage persistence, backups, portable package import/export and legacy storage scan",migration.mjs; model.mjs,tests/persistence.test.mjs
+src/app.mjs,action:close-dialog,398,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:undo,399,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:redo,400,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:export,401,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:copy-output,406,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:scan-legacy-storage,407,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:migrate-legacy-storage,408,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:clear-search,409,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:create-profile,410,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:save-profile-config,417,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:save-technical,444,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:load-hdl-output,455,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:validate-hdl-source,458,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:apply-hdl-source,464,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:toggle-favorite,494,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:generate-variations,500,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:apply-candidate,506,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:compare-candidate,513,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:create-campaign,519,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:add-shot,524,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:freeze-shot,530,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:remove-shot,534,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:move-shot-up,538,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:restore-shot,542,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:duplicate-shot,543,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:create-composite,544,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:freeze-composite,548,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:set-active-composite,549,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:save-composition,552,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:load-saved,558,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:delete-saved,568,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:import,571,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:apply-preset,572,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:select-record,580,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)
+src/app.mjs,action:append-snippet,585,"Browser application orchestration, event wiring, views, active workspace, worker and cross-tab conflict signaling",All domain modules,tests/runtime.test.mjs; browser_smoke.py (browser execution not completed)

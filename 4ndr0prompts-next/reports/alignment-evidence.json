@@ -1,0 +1,414 @@
+{
+  "declaration_count": 10,
+  "defect_count": 0,
+  "defects": [],
+  "gate": "bidirectional-alignment",
+  "observation_count": 10,
+  "protocol": "4NDR0-GUP-8.0",
+  "schema_version": 2,
+  "status": "VERIFIED",
+  "unverified": [],
+  "unverified_count": 0,
+  "verified_anchors": [
+    {
+      "detail": "data/canonical-bundle.json (sha256:343744ab5115)",
+      "edge_id": "bundle-to-store",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "edge_id": "bundle-to-store",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:CanonicalStore)",
+      "edge_id": "bundle-to-store",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "data/canonical-bundle.json (sha256:343744ab5115, matched:BASE_DATA)",
+      "edge_id": "bundle-to-store",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "edge_id": "bundle-to-store",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "edge_id": "store-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "store-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Resource explorer)",
+      "edge_id": "store-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "edge_id": "store-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:CanonicalStore)",
+      "edge_id": "store-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/model.mjs (sha256:3b5050cf02fa)",
+      "edge_id": "model-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "model-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Workspace + profile model)",
+      "edge_id": "model-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/model.mjs (sha256:3b5050cf02fa, matched:createWorkspace)",
+      "edge_id": "model-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createWorkspace)",
+      "edge_id": "model-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:208d045a231a)",
+      "edge_id": "hdl-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "hdl-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:PromptCompiler)",
+      "edge_id": "hdl-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:208d045a231a, matched:PromptCompiler)",
+      "edge_id": "hdl-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PromptCompiler)",
+      "edge_id": "hdl-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/variation.mjs (sha256:0136d8157aa5)",
+      "edge_id": "variation-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "variation-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:VariationEngine)",
+      "edge_id": "variation-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/variation.mjs (sha256:0136d8157aa5, matched:VariationEngine)",
+      "edge_id": "variation-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:VariationEngine)",
+      "edge_id": "variation-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/production.mjs (sha256:bb76ba84c934)",
+      "edge_id": "production-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "production-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Campaign / shot / composite)",
+      "edge_id": "production-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/production.mjs (sha256:bb76ba84c934, matched:createCampaign)",
+      "edge_id": "production-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createCampaign)",
+      "edge_id": "production-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/migration.mjs (sha256:59238a25c6fd)",
+      "edge_id": "migration-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "migration-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Migration adapters)",
+      "edge_id": "migration-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/migration.mjs (sha256:59238a25c6fd, matched:migrateLegacyPayload)",
+      "edge_id": "migration-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:migrateLegacyPayload)",
+      "edge_id": "migration-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/persistence.mjs (sha256:3949805f63e5)",
+      "edge_id": "persistence-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "persistence-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Persistence adapter)",
+      "edge_id": "persistence-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/persistence.mjs (sha256:3949805f63e5, matched:PersistenceAdapter)",
+      "edge_id": "persistence-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PersistenceAdapter)",
+      "edge_id": "persistence-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "src/variation-worker.mjs (sha256:696a572e4274)",
+      "edge_id": "worker-to-app",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "worker-to-app",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Worker instance)",
+      "edge_id": "worker-to-app",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "src/variation-worker.mjs (sha256:696a572e4274, matched:VariationEngine)",
+      "edge_id": "worker-to-app",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:variation-worker)",
+      "edge_id": "worker-to-app",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "styles/threeglass.css (sha256:d9b27dbe151f)",
+      "edge_id": "style-to-entry",
+      "field": "declarations.provider"
+    },
+    {
+      "detail": "index.html (sha256:ca425abdef6f)",
+      "edge_id": "style-to-entry",
+      "field": "declarations.consumer"
+    },
+    {
+      "detail": "reports/architecture.puml (sha256:a536f982e8d4, matched:Presentation)",
+      "edge_id": "style-to-entry",
+      "field": "declarations.declaration_evidence"
+    },
+    {
+      "detail": "styles/threeglass.css (sha256:d9b27dbe151f, matched:threeglass)",
+      "edge_id": "style-to-entry",
+      "field": "declarations.provider_evidence"
+    },
+    {
+      "detail": "index.html (sha256:ca425abdef6f, matched:threeglass.css)",
+      "edge_id": "style-to-entry",
+      "field": "declarations.consumer_evidence"
+    },
+    {
+      "detail": "data/canonical-bundle.json (sha256:343744ab5115)",
+      "edge_id": "bundle-to-store",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "edge_id": "bundle-to-store",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e, matched:CanonicalStore)",
+      "edge_id": "bundle-to-store",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/store.mjs (sha256:4504aa1eaf5e)",
+      "edge_id": "store-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "store-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:CanonicalStore)",
+      "edge_id": "store-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/model.mjs (sha256:3b5050cf02fa)",
+      "edge_id": "model-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "model-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createWorkspace)",
+      "edge_id": "model-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/hdl.mjs (sha256:208d045a231a)",
+      "edge_id": "hdl-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "hdl-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PromptCompiler)",
+      "edge_id": "hdl-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/variation.mjs (sha256:0136d8157aa5)",
+      "edge_id": "variation-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "variation-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:VariationEngine)",
+      "edge_id": "variation-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/production.mjs (sha256:bb76ba84c934)",
+      "edge_id": "production-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "production-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:createCampaign)",
+      "edge_id": "production-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/migration.mjs (sha256:59238a25c6fd)",
+      "edge_id": "migration-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "migration-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:migrateLegacyPayload)",
+      "edge_id": "migration-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/persistence.mjs (sha256:3949805f63e5)",
+      "edge_id": "persistence-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "persistence-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:PersistenceAdapter)",
+      "edge_id": "persistence-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "src/variation-worker.mjs (sha256:696a572e4274)",
+      "edge_id": "worker-to-app",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088)",
+      "edge_id": "worker-to-app",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "src/app.mjs (sha256:8feef34ac088, matched:variation-worker)",
+      "edge_id": "worker-to-app",
+      "field": "observations.observation_evidence"
+    },
+    {
+      "detail": "styles/threeglass.css (sha256:d9b27dbe151f)",
+      "edge_id": "style-to-entry",
+      "field": "observations.provider"
+    },
+    {
+      "detail": "index.html (sha256:ca425abdef6f)",
+      "edge_id": "style-to-entry",
+      "field": "observations.consumer"
+    },
+    {
+      "detail": "index.html (sha256:ca425abdef6f, matched:threeglass.css)",
+      "edge_id": "style-to-entry",
+      "field": "observations.observation_evidence"
+    }
+  ]
+}

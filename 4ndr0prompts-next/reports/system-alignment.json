@@ -1,0 +1,146 @@
+{
+  "declarations": [
+    {
+      "id": "bundle-to-store",
+      "provider": "data/canonical-bundle.json",
+      "consumer": "src/store.mjs",
+      "declaration_evidence": "reports/architecture.puml:CanonicalStore",
+      "provider_evidence": "data/canonical-bundle.json:BASE_DATA",
+      "consumer_evidence": "src/store.mjs:CanonicalStore"
+    },
+    {
+      "id": "store-to-app",
+      "provider": "src/store.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Resource explorer",
+      "provider_evidence": "src/store.mjs:CanonicalStore",
+      "consumer_evidence": "src/app.mjs:CanonicalStore"
+    },
+    {
+      "id": "model-to-app",
+      "provider": "src/model.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Workspace + profile model",
+      "provider_evidence": "src/model.mjs:createWorkspace",
+      "consumer_evidence": "src/app.mjs:createWorkspace"
+    },
+    {
+      "id": "hdl-to-app",
+      "provider": "src/hdl.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:PromptCompiler",
+      "provider_evidence": "src/hdl.mjs:PromptCompiler",
+      "consumer_evidence": "src/app.mjs:PromptCompiler"
+    },
+    {
+      "id": "variation-to-app",
+      "provider": "src/variation.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:VariationEngine",
+      "provider_evidence": "src/variation.mjs:VariationEngine",
+      "consumer_evidence": "src/app.mjs:VariationEngine"
+    },
+    {
+      "id": "production-to-app",
+      "provider": "src/production.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Campaign / shot / composite",
+      "provider_evidence": "src/production.mjs:createCampaign",
+      "consumer_evidence": "src/app.mjs:createCampaign"
+    },
+    {
+      "id": "migration-to-app",
+      "provider": "src/migration.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Migration adapters",
+      "provider_evidence": "src/migration.mjs:migrateLegacyPayload",
+      "consumer_evidence": "src/app.mjs:migrateLegacyPayload"
+    },
+    {
+      "id": "persistence-to-app",
+      "provider": "src/persistence.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Persistence adapter",
+      "provider_evidence": "src/persistence.mjs:PersistenceAdapter",
+      "consumer_evidence": "src/app.mjs:PersistenceAdapter"
+    },
+    {
+      "id": "worker-to-app",
+      "provider": "src/variation-worker.mjs",
+      "consumer": "src/app.mjs",
+      "declaration_evidence": "reports/architecture.puml:Worker instance",
+      "provider_evidence": "src/variation-worker.mjs:VariationEngine",
+      "consumer_evidence": "src/app.mjs:variation-worker"
+    },
+    {
+      "id": "style-to-entry",
+      "provider": "styles/threeglass.css",
+      "consumer": "index.html",
+      "declaration_evidence": "reports/architecture.puml:Presentation",
+      "provider_evidence": "styles/threeglass.css:threeglass",
+      "consumer_evidence": "index.html:threeglass.css"
+    }
+  ],
+  "observations": [
+    {
+      "id": "bundle-to-store",
+      "provider": "data/canonical-bundle.json",
+      "consumer": "src/store.mjs",
+      "observation_evidence": "src/store.mjs:CanonicalStore"
+    },
+    {
+      "id": "store-to-app",
+      "provider": "src/store.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:CanonicalStore"
+    },
+    {
+      "id": "model-to-app",
+      "provider": "src/model.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:createWorkspace"
+    },
+    {
+      "id": "hdl-to-app",
+      "provider": "src/hdl.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:PromptCompiler"
+    },
+    {
+      "id": "variation-to-app",
+      "provider": "src/variation.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:VariationEngine"
+    },
+    {
+      "id": "production-to-app",
+      "provider": "src/production.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:createCampaign"
+    },
+    {
+      "id": "migration-to-app",
+      "provider": "src/migration.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:migrateLegacyPayload"
+    },
+    {
+      "id": "persistence-to-app",
+      "provider": "src/persistence.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:PersistenceAdapter"
+    },
+    {
+      "id": "worker-to-app",
+      "provider": "src/variation-worker.mjs",
+      "consumer": "src/app.mjs",
+      "observation_evidence": "src/app.mjs:variation-worker"
+    },
+    {
+      "id": "style-to-entry",
+      "provider": "styles/threeglass.css",
+      "consumer": "index.html",
+      "observation_evidence": "index.html:threeglass.css"
+    }
+  ]
+}

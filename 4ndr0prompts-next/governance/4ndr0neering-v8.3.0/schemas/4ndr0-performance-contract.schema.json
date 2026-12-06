@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://4ndr0neering.invalid/schemas/4ndr0-performance-contract.schema.json",
+  "title": "4ndr0neering Performance Workload Contract v1.0 (independent of ISO/IEC 5055 certification)",
+  "type": "object",
+  "required": ["version","workload_id","baseline_command","candidate_command","fingerprints"],
+  "properties": {
+    "version": {"const":"1.0"},
+    "workload_id": {"type":"string","minLength":1},
+    "cwd": {"type":"string","minLength":1},
+    "baseline_command": {"$ref":"#/$defs/argv"},
+    "candidate_command": {"$ref":"#/$defs/argv"},
+    "fingerprints": {"type":"object","required":["baseline","candidate"],"additionalProperties":false,
+      "properties":{"baseline":{"$ref":"#/$defs/fingerprints"},"candidate":{"$ref":"#/$defs/fingerprints"}}},
+    "samples":{"type":"integer","minimum":7,"maximum":1000},
+    "warmups":{"type":"integer","minimum":2,"maximum":100},
+    "timeout_seconds":{"type":"number","exclusiveMinimum":0,"maximum":3600},
+    "max_regression_pct":{"type":"number","minimum":0,"maximum":1000},
+    "max_candidate_median_ms":{"type":"number","exclusiveMinimum":0},
+    "equal_stdout":{"type":"boolean"},
+    "description":{"type":"string"},
+    "hardware_scope":{"type":"string"},
+    "dataset_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "dataset_path":{"type":"string","minLength":1}
+  },
+  "$defs":{
+    "argv":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "fingerprints":{"type":"array","minItems":1,"items":{"type":"object","required":["path","sha256"],"additionalProperties":false,"properties":{"path":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}}
+  },
+  "additionalProperties":false
+}

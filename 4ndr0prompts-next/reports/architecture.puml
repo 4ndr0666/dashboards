@@ -1,0 +1,206 @@
+@startuml 4ndr0prompts-components
+!theme plain
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam backgroundColor #0D1419
+skinparam componentBackgroundColor #111A20
+skinparam componentBorderColor #26343B
+skinparam componentFontColor #C7D1D5
+skinparam packageBorderColor #52616A
+skinparam packageFontColor #C7D1D5
+skinparam ArrowColor #15FFFF
+skinparam noteBackgroundColor #111A20
+skinparam noteBorderColor #26343B
+skinparam noteFontColor #C7D1D5
+
+package "Presentation · index.html" {
+  [Composition desk]
+  [Resource explorer]
+  [Variation bench]
+  [Production planner]
+  [Workspace vault]
+  [App controller\nsrc/app.mjs]
+}
+package "Domain model" {
+  [CanonicalStore\nsrc/store.mjs]
+  [Workspace + profile model\nsrc/model.mjs]
+  [PromptCompiler + HDL schema\nsrc/hdl.mjs]
+  [VariationEngine + history\nsrc/variation.mjs]
+  [Campaign / shot / composite\nsrc/production.mjs]
+  [Migration adapters\nsrc/migration.mjs]
+  [Persistence adapter\nsrc/persistence.mjs]
+  [Deterministic utilities\nsrc/util.mjs]
+}
+database "canonical-bundle.json\nsource snapshots + registries" as Data
+cloud "Legacy browser stores\n(localStorage / IndexedDB)" as Legacy
+collections "Workspace persistence\nIndexedDB + local fallback" as Workspace
+queue "Worker instance\nvariation-worker.mjs" as Worker
+
+[Composition desk] --> [App controller]
+[Resource explorer] --> [App controller]
+[Variation bench] --> [App controller]
+[Production planner] --> [App controller]
+[Workspace vault] --> [App controller]
+[App controller] --> [CanonicalStore]
+[App controller] --> [Workspace + profile model]
+[App controller] --> [PromptCompiler + HDL schema]
+[App controller] --> [VariationEngine + history]
+[App controller] --> [Campaign / shot / composite]
+[App controller] --> [Migration adapters]
+[App controller] --> [Persistence adapter]
+[CanonicalStore] --> Data
+[Workspace + profile model] --> [CanonicalStore]
+[PromptCompiler + HDL schema] --> [CanonicalStore]
+[VariationEngine + history] --> [CanonicalStore]
+[Campaign / shot / composite] --> [CanonicalStore]
+[Migration adapters] --> Legacy : read-only discovery / import
+[Migration adapters] --> [Workspace + profile model]
+[Persistence adapter] --> Workspace
+[App controller] --> Worker : initialize once / candidate request
+Worker --> [VariationEngine + history]
+[App controller] --> [Deterministic utilities]
+
+note bottom of Legacy
+Original storage is not overwritten during discovery.
+Imported records are staged with source key and raw payload.
+end note
+@enduml
+
+@startuml 4ndr0prompts-workflow
+!theme plain
+skinparam shadowing false
+skinparam backgroundColor #0D1419
+skinparam activityBackgroundColor #111A20
+skinparam activityBorderColor #26343B
+skinparam activityFontColor #C7D1D5
+skinparam ArrowColor #15FFFF
+skinparam noteBackgroundColor #111A20
+skinparam noteBorderColor #26343B
+skinparam noteFontColor #C7D1D5
+
+start
+:Load local canonical bundle;
+:Verify required source structures and build indexed catalog;
+:Open/create workspace and resolve active profile lineage;
+:Scan known browser storage namespaces read-only;
+if (Legacy data found?) then (yes)
+  :Show source inventory and detection status;
+  :User selects specific payloads;
+  :Migrate to staged workspace with raw source retained;
+  if (Schema / mapping valid?) then (yes)
+    :Apply migrated workspace with provenance;
+  else (no)
+    :Preserve source payload and mark blocked;
+  endif
+else (no)
+endif
+:Render project context and contextual resource explorer;
+:User chooses preset, catalog record, profile or manual override;
+:Resolve parent profiles, explicit overrides and inherited locks;
+:Update composition intermediate representation;
+:Compile previews from shared IR;
+if (HDL output selected?) then (yes)
+  :Build from canonical HDL v8 default structure;
+  :Validate all seven blocks and nested requirements;
+  if (Validation passed?) then (yes)
+    :Serialize canonical HDL JSON or tagged text;
+  else (no)
+    :Keep output invalid and report diagnostics;
+  endif
+else (no)
+  :Compile natural language / Flow / REFRACT / Markdown / workspace JSON;
+endif
+if (Variation requested?) then (yes)
+  :Capture revision, locks and invariant anchors;
+  :Generate seeded candidates without modifying active workspace;
+  :Filter includes, excludes, weights and compatibility rules;
+  if (Valid candidates?) then (yes)
+    :Preview candidate set and source seed;
+    if (User applies candidate?) then (yes)
+      :Recheck revision and all locks;
+      :Commit as one reversible history action;
+    else (no)
+      :Discard candidates; active state unchanged;
+    endif
+  else (no)
+    :Report blocked candidate pool; do not weaken constraints;
+  endif
+else (no)
+endif
+if (Campaign or composite requested?) then (yes)
+  :Create campaign and editable ordered shots;
+  :Create composite using a named layout and panel instructions;
+  :Freeze requested shot/composite snapshot;
+  :Frozen snapshots become immutable; thaw creates a draft copy;
+endif
+:Persist workspace transactionally;
+:Signal revision through BroadcastChannel;
+if (Remote revision arrives while local dirty?) then (yes)
+  :Raise conflict; preserve local edits; do not auto-merge;
+else (no)
+  :Load newer valid revision if local state clean;
+endif
+:Export portable workspace / HDL / campaign package;
+:Re-import validates version, checksum and source provenance;
+stop
+@enduml
+
+@startuml 4ndr0prompts-preset-precedence
+!theme plain
+skinparam shadowing false
+skinparam backgroundColor #0D1419
+skinparam classBackgroundColor #111A20
+skinparam classBorderColor #26343B
+skinparam classFontColor #C7D1D5
+skinparam ArrowColor #15FFFF
+
+class CanonicalPreset {
+  +id: string
+  +parts: axis -> recordId
+  +photometry: object
+  +spatial: object
+  +materialPhysics: object
+  +compositionMatrix: object
+  +textRecon: object
+  +legacyCollectionId: provenance
+}
+class Profile {
+  +id: string
+  +parentId: string|null
+  +values: object
+  +overrides: object
+  +locks: object
+}
+class Workspace {
+  +project: ProjectContext
+  +composition: CompositionIR
+  +output: OutputConfig
+  +activeProfileId: string
+  +revision: integer
+}
+class CompositionIR {
+  +selections: axis -> recordId
+  +overrides: axis -> text
+  +locks: axis -> bool
+  +groupLocks: group -> bool
+  +technical: TechnicalMetadata
+}
+class CompiledArtifact {
+  +format: enum
+  +payload: string|object
+  +sourceRevision: integer
+  +validation: ValidationResult
+}
+CanonicalPreset ..> CompositionIR : apply selections + technical metadata
+Profile "0..1" <-- "0..*" Profile : parentId
+Profile ..> Workspace : effective overlays
+Workspace *-- CompositionIR
+Workspace --> CompiledArtifact : compile from IR
+note right of Profile
+Precedence:
+base workspace -> parent values -> child values
+-> parent overrides -> child overrides
+-> inherited locks constrain mutations.
+No parent relation is inferred from legacyCollectionId.
+end note
+@enduml

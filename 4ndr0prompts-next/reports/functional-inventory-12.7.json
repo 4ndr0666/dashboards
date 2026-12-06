@@ -1,0 +1,6122 @@
+[
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "panelDirective",
+    "scope": "",
+    "line": 4,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "$",
+    "scope": "",
+    "line": 7,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "clone",
+    "scope": "",
+    "line": 8,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "textNode",
+    "scope": "",
+    "line": 18,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "button",
+    "scope": "",
+    "line": 19,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "findPart",
+    "scope": "",
+    "line": 20,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "description",
+    "scope": "",
+    "line": 21,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "materialize",
+    "scope": "",
+    "line": 22,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compile",
+    "scope": "",
+    "line": 23,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "toast",
+    "scope": "",
+    "line": 24,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "persist",
+    "scope": "",
+    "line": 25,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "validateRecipe",
+    "scope": "",
+    "line": 34,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "validateLibrary",
+    "scope": "",
+    "line": 67,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "defaultCompositionMatrix",
+    "scope": "",
+    "line": 78,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "defaultMaterialPhysics",
+    "scope": "",
+    "line": 88,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "defaultTextRecon",
+    "scope": "",
+    "line": 96,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "defaultGoogleFlow",
+    "scope": "",
+    "line": 99,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeGoogleFlow",
+    "scope": "",
+    "line": 131,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeDraft",
+    "scope": "",
+    "line": 146,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "restore",
+    "scope": "",
+    "line": 156,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "allRecipes",
+    "scope": "",
+    "line": 174,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "filtered",
+    "scope": "",
+    "line": 175,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "populateFilter",
+    "scope": "",
+    "line": 190,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "refreshFilters",
+    "scope": "",
+    "line": 191,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "render",
+    "scope": "",
+    "line": 203,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "copy",
+    "scope": "",
+    "line": 224,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "showDialog",
+    "scope": "",
+    "line": 232,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "closeDialog",
+    "scope": "",
+    "line": 233,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "inspect",
+    "scope": "",
+    "line": 234,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "setDraft",
+    "scope": "",
+    "line": 245,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openMixer",
+    "scope": "",
+    "line": 250,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "selectCatalog",
+    "scope": "",
+    "line": 251,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderMixer",
+    "scope": "",
+    "line": 258,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updateDraft",
+    "scope": "",
+    "line": 275,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updatePreview",
+    "scope": "",
+    "line": 276,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "validDraft",
+    "scope": "",
+    "line": 284,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "seededRandom",
+    "scope": "",
+    "line": 289,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "randomRecipe",
+    "scope": "",
+    "line": 293,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "shuffleDraft",
+    "scope": "",
+    "line": 300,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uniqueId",
+    "scope": "",
+    "line": 301,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "saveRecipe",
+    "scope": "",
+    "line": 302,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "saveDraft",
+    "scope": "",
+    "line": 307,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildBatchSync",
+    "scope": "",
+    "line": 308,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildBatch",
+    "scope": "",
+    "line": 317,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportText",
+    "scope": "",
+    "line": 327,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "download",
+    "scope": "",
+    "line": 328,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "backup",
+    "scope": "",
+    "line": 329,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "importFile",
+    "scope": "",
+    "line": 330,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "resetFilters",
+    "scope": "",
+    "line": 340,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "init",
+    "scope": "",
+    "line": 341,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "effective",
+    "scope": "",
+    "line": 364,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "promptSegments",
+    "scope": "",
+    "line": 365,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "defaultPhotometry",
+    "scope": "",
+    "line": 406,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "finite",
+    "scope": "",
+    "line": 407,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "vec",
+    "scope": "",
+    "line": 408,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "unit",
+    "scope": "",
+    "line": 409,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "rounded",
+    "scope": "",
+    "line": 410,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildPhotometry",
+    "scope": "",
+    "line": 411,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "source",
+    "scope": "",
+    "line": 414,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "rejectUnsafeKeys",
+    "scope": "",
+    "line": 421,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "migrateBackup",
+    "scope": "",
+    "line": 422,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "upgrade",
+    "scope": "",
+    "line": 437,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "validateBackup",
+    "scope": "",
+    "line": 441,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyBackup",
+    "scope": "",
+    "line": 458,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "candidates",
+    "scope": "",
+    "line": 466,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderProject",
+    "scope": "",
+    "line": 473,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updateProject",
+    "scope": "",
+    "line": 478,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderProjectStatus",
+    "scope": "",
+    "line": 483,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderHighlighted",
+    "scope": "",
+    "line": 484,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderSourceVersions",
+    "scope": "",
+    "line": 488,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "navigateInspector",
+    "scope": "",
+    "line": 492,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderExtras",
+    "scope": "",
+    "line": 493,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "opticalAdvice",
+    "scope": "",
+    "line": 504,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderDiagnostics",
+    "scope": "",
+    "line": 513,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "fixOptics",
+    "scope": "",
+    "line": 523,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openPhotometry",
+    "scope": "",
+    "line": 531,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "readPhotometry",
+    "scope": "",
+    "line": 540,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "read",
+    "scope": "",
+    "line": 541,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "previewPhotometry",
+    "scope": "",
+    "line": 545,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "svgNode",
+    "scope": "",
+    "line": 549,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "drawPhotometry",
+    "scope": "",
+    "line": 550,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "point",
+    "scope": "",
+    "line": 552,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyPhotometry",
+    "scope": "",
+    "line": 557,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "snapshotRecipe",
+    "scope": "",
+    "line": 558,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "addToQueue",
+    "scope": "",
+    "line": 559,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "commitQueue",
+    "scope": "",
+    "line": 563,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "queueText",
+    "scope": "",
+    "line": 564,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "moveQueue",
+    "scope": "",
+    "line": 565,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "replayShot",
+    "scope": "",
+    "line": 566,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderQueue",
+    "scope": "",
+    "line": 570,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "generateStory",
+    "scope": "",
+    "line": 581,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderCameraLibrary",
+    "scope": "",
+    "line": 595,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "chooseCamera",
+    "scope": "",
+    "line": 601,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyCameraChoice",
+    "scope": "",
+    "line": 608,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "showManualTab",
+    "scope": "",
+    "line": 609,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio",
+    "scope": "",
+    "line": 612,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "showVault",
+    "scope": "",
+    "line": 643,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openSavedRemixes",
+    "scope": "",
+    "line": 644,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "savedFiltered",
+    "scope": "",
+    "line": 645,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderSavedRemixes",
+    "scope": "",
+    "line": 646,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "requestCameraLoad",
+    "scope": "",
+    "line": 657,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cancelCameraLoad",
+    "scope": "",
+    "line": 668,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyPendingCamera",
+    "scope": "",
+    "line": 669,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "findHDLBlock",
+    "scope": "",
+    "line": 679,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "ensureHDLBlock",
+    "scope": "",
+    "line": 684,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "validateHDL",
+    "scope": "",
+    "line": 685,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "walk",
+    "scope": "",
+    "line": 687,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "makeHDL",
+    "scope": "",
+    "line": 689,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "serializeHDL",
+    "scope": "",
+    "line": 779,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "parseHDL",
+    "scope": "",
+    "line": 783,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportHDLWorkspace",
+    "scope": "",
+    "line": 786,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "parseHDLImport",
+    "scope": "",
+    "line": 787,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openHDL",
+    "scope": "",
+    "line": 791,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "loadHDLEditor",
+    "scope": "",
+    "line": 792,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "readHDLEditor",
+    "scope": "",
+    "line": 793,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "previewHDL",
+    "scope": "",
+    "line": 794,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "recipeFromHDL",
+    "scope": "",
+    "line": 811,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "put",
+    "scope": "",
+    "line": 813,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyHDL",
+    "scope": "",
+    "line": 914,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initAdjustments",
+    "scope": "",
+    "line": 923,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "topDialog",
+    "scope": "",
+    "line": 946,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncPanelState",
+    "scope": "",
+    "line": 947,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "closeReferencePanels",
+    "scope": "",
+    "line": 952,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openManual",
+    "scope": "",
+    "line": 953,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openCameraDetail",
+    "scope": "",
+    "line": 954,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openObjectiveRecommendation",
+    "scope": "",
+    "line": 961,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openReferenceDetail",
+    "scope": "",
+    "line": 962,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "resetSavedView",
+    "scope": "",
+    "line": 963,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initContextualPanels",
+    "scope": "",
+    "line": 964,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderMatrixEditor",
+    "scope": "",
+    "line": 1097,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyMatrixPreset",
+    "scope": "",
+    "line": 1127,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderMaterialAndTextUI",
+    "scope": "",
+    "line": 1180,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncMaterialAndTextFromUI",
+    "scope": "",
+    "line": 1199,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "decodeObfuscatedString",
+    "scope": "",
+    "line": 1224,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "extractPresetHDLState",
+    "scope": "",
+    "line": 1252,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "setGateBadge",
+    "scope": "",
+    "line": 1278,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "runHDLLinter",
+    "scope": "",
+    "line": 1284,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "scrubAndNormalizeHDL",
+    "scope": "",
+    "line": 1345,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio6Modules",
+    "scope": "",
+    "line": 1389,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "class",
+    "name": "Token",
+    "scope": "",
+    "line": 1435,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "tokenizeAndParseHDLAST",
+    "scope": "",
+    "line": 1450,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "posAt",
+    "scope": "",
+    "line": 1462,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "parseHDLWithAST",
+    "scope": "",
+    "line": 1617,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "jumpToHDLSpan",
+    "scope": "",
+    "line": 1623,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updateHDLCursorTelemetry",
+    "scope": "",
+    "line": 1642,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "astPruneAndClean",
+    "scope": "",
+    "line": 1657,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "astFormatStrictJSON",
+    "scope": "",
+    "line": 1681,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "findSpan",
+    "scope": "",
+    "line": 1700,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openStudioIDB",
+    "scope": "",
+    "line": 1816,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "fail",
+    "scope": "",
+    "line": 1821,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "idbPut",
+    "scope": "",
+    "line": 1840,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "idbGet",
+    "scope": "",
+    "line": 1852,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "atomicPersist",
+    "scope": "",
+    "line": 1863,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "scheduleIDBPersist",
+    "scope": "",
+    "line": 1873,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initIDBStorage",
+    "scope": "",
+    "line": 1890,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "estimateBPETokens",
+    "scope": "",
+    "line": 1918,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderBPEAndAttention",
+    "scope": "",
+    "line": 1954,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "hoistDilutedAnchors",
+    "scope": "",
+    "line": 1995,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initCompilerWorker",
+    "scope": "",
+    "line": 2013,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "recoverBatchJob",
+    "scope": "",
+    "line": 2091,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "runWorkerBatch",
+    "scope": "",
+    "line": 2096,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "project3DPoint",
+    "scope": "",
+    "line": 2108,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "drawPhotometry3D",
+    "scope": "",
+    "line": 2121,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "proj",
+    "scope": "",
+    "line": 2142,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "drawLightFrustum",
+    "scope": "",
+    "line": 2155,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "class",
+    "name": "HistoryManager",
+    "scope": "",
+    "line": 2303,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "init",
+    "scope": "HistoryManager",
+    "line": 2311,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "push",
+    "scope": "HistoryManager",
+    "line": 2319,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "undo",
+    "scope": "HistoryManager",
+    "line": 2331,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "redo",
+    "scope": "HistoryManager",
+    "line": 2339,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "scrubTo",
+    "scope": "HistoryManager",
+    "line": 2347,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "capture",
+    "scope": "HistoryManager",
+    "line": 2356,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "syncUI",
+    "scope": "HistoryManager",
+    "line": 2361,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "pushDraftHistory",
+    "scope": "",
+    "line": 2378,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "performDraftUndo",
+    "scope": "",
+    "line": 2382,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "performDraftRedo",
+    "scope": "",
+    "line": 2390,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio7Upgrades",
+    "scope": "",
+    "line": 2398,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "setOrbit",
+    "scope": "",
+    "line": 2433,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "tokenize",
+    "scope": "",
+    "line": 2477,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "renderHeatmap",
+    "scope": "",
+    "line": 2480,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "tokenize",
+    "scope": "",
+    "line": 2486,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "parse",
+    "scope": "",
+    "line": 2487,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "lint",
+    "scope": "",
+    "line": 2488,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "lexAndValidate",
+    "scope": "",
+    "line": 2498,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "dispatchWorkerTask",
+    "scope": "",
+    "line": 2512,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 2548,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "tokenizeAndExpand",
+    "scope": "",
+    "line": 2569,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "hashToken",
+    "scope": "",
+    "line": 2593,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "embed",
+    "scope": "",
+    "line": 2602,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getRecipeVector",
+    "scope": "",
+    "line": 2622,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "cosine",
+    "scope": "",
+    "line": 2638,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "rankRecipes",
+    "scope": "",
+    "line": 2644,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "compressToEncodedURIComponent",
+    "scope": "",
+    "line": 3113,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "decompressFromEncodedURIComponent",
+    "scope": "",
+    "line": 3121,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "shareRecipeViaUrlHash",
+    "scope": "",
+    "line": 3132,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "hydrateFromUrlHash",
+    "scope": "",
+    "line": 3144,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "kelvinToRGB",
+    "scope": "",
+    "line": 3166,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildSubjectMannequinTriangles",
+    "scope": "",
+    "line": 3185,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "addLatheRing",
+    "scope": "",
+    "line": 3189,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "proj",
+    "scope": "",
+    "line": 3226,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "drawFloorShadow",
+    "scope": "",
+    "line": 3231,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "evalLight",
+    "scope": "",
+    "line": 3256,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "class",
+    "name": "Photometry3DViewport",
+    "scope": "",
+    "line": 3306,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "Photometry3DViewport",
+    "line": 3308,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "broadcastCRDTState",
+    "scope": "",
+    "line": 3318,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initCRDTBroadcastSync",
+    "scope": "",
+    "line": 3331,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio8Workstation",
+    "scope": "",
+    "line": 3364,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportPortableWorkspaceLog",
+    "scope": "",
+    "line": 3386,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportPortableHDLPackageText",
+    "scope": "",
+    "line": 3409,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "selectEditorSpan",
+    "scope": "",
+    "line": 3450,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderASTBlockHierarchy",
+    "scope": "",
+    "line": 3463,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initIntentFirstRevision",
+    "scope": "",
+    "line": 3525,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildColorCodedTagPills",
+    "scope": "",
+    "line": 3567,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncDynamicParametersFromComponent",
+    "scope": "",
+    "line": 3723,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updateDynamicStageBadges",
+    "scope": "",
+    "line": 3727,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderQuickAuthoringBars",
+    "scope": "",
+    "line": 3777,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "facetCountRecipes",
+    "scope": "",
+    "line": 3937,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderVaultFacetBar",
+    "scope": "",
+    "line": 3943,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "removeHDLBlock",
+    "scope": "",
+    "line": 4048,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "selectCurrentValue",
+    "scope": "",
+    "line": 4057,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeMaterialPhysics",
+    "scope": "",
+    "line": 4061,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "matrixKeyForPart",
+    "scope": "",
+    "line": 4069,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "linkRecipeParameters",
+    "scope": "",
+    "line": 4076,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "put",
+    "scope": "",
+    "line": 4078,
+    "column": 31
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "commitRecipeChange",
+    "scope": "",
+    "line": 4119,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "recipeCapabilities",
+    "scope": "",
+    "line": 4127,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "workflowProposal",
+    "scope": "",
+    "line": 4139,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "startWorkflow",
+    "scope": "",
+    "line": 4145,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "goToWorkflowStage",
+    "scope": "",
+    "line": 4154,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderWorkflowSummary",
+    "scope": "",
+    "line": 4163,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderWorkflowLauncher",
+    "scope": "",
+    "line": 4173,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initWorkflowControls",
+    "scope": "",
+    "line": 4186,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "filterComponentChoices",
+    "scope": "",
+    "line": 4196,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderHDLQuickFields",
+    "scope": "",
+    "line": 4208,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncMatrixParent",
+    "scope": "",
+    "line": 4228,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyMaterialTemplate",
+    "scope": "",
+    "line": 4233,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "switchSubjectParameters",
+    "scope": "",
+    "line": 4241,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncGoogleFlowFromComponents",
+    "scope": "",
+    "line": 4394,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileGoogleFlowPrompt",
+    "scope": "",
+    "line": 4451,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileGoogleFlowIngredientsPrompts",
+    "scope": "",
+    "line": 4490,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileGoogleFlowManifest",
+    "scope": "",
+    "line": 4515,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileGoogleFlowStoryArc",
+    "scope": "",
+    "line": 4564,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderGoogleFlowUI",
+    "scope": "",
+    "line": 4592,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncGoogleFlowFromUI",
+    "scope": "",
+    "line": 4653,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initGoogleFlowEngine",
+    "scope": "",
+    "line": 4688,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "enrichFoundationalData",
+    "scope": "",
+    "line": 4769,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "rebuildPanelPoseFromLayers",
+    "scope": "",
+    "line": 4991,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getViewSpec",
+    "scope": "",
+    "line": 4997,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getSpatialXYZForView",
+    "scope": "",
+    "line": 5003,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "pickRandom",
+    "scope": "",
+    "line": 5026,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "randomizeSingleBlock",
+    "scope": "",
+    "line": 5031,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "generateRandomPrompt",
+    "scope": "",
+    "line": 5177,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyS9UnifiedLayout",
+    "scope": "",
+    "line": 5201,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncS9ToDraft",
+    "scope": "",
+    "line": 5229,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileS9HolisticPrompt",
+    "scope": "",
+    "line": 5358,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getAscertainedChipsForBlock",
+    "scope": "",
+    "line": 5467,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getS9StageSummary",
+    "scope": "",
+    "line": 5538,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildAscertainedStripUI",
+    "scope": "",
+    "line": 5553,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage01CameraBody",
+    "scope": "",
+    "line": 5570,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderS9OpticGridOnly",
+    "scope": "",
+    "line": 5727,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage02OutfitBody",
+    "scope": "",
+    "line": 5759,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "buildSkinSelect",
+    "scope": "",
+    "line": 5883,
+    "column": 13
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage03EnvironmentBody",
+    "scope": "",
+    "line": 5906,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage04LayoutBody",
+    "scope": "",
+    "line": 6023,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage05PanelsBody",
+    "scope": "",
+    "line": 6069,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "addTextSelect",
+    "scope": "",
+    "line": 6203,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage06PerspectiveBody",
+    "scope": "",
+    "line": 6223,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildStage07LightingBody",
+    "scope": "",
+    "line": 6286,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderS9EntryGate",
+    "scope": "",
+    "line": 6430,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "disclosureIndicator115",
+    "scope": "",
+    "line": 6472,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncDisclosure115",
+    "scope": "",
+    "line": 6475,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "sync",
+    "scope": "",
+    "line": 6477,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "syncStudioDisclosures115",
+    "scope": "",
+    "line": 6484,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyS9DefaultLayout",
+    "scope": "",
+    "line": 6487,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "bindS9BlockNavigation",
+    "scope": "",
+    "line": 6491,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "cancel",
+    "scope": "",
+    "line": 6492,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "open",
+    "scope": "",
+    "line": 6493,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "updateS9LiveOutputsOnly",
+    "scope": "",
+    "line": 6512,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderS9Workspace",
+    "scope": "",
+    "line": 6573,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "loadPresetIntoS9",
+    "scope": "",
+    "line": 6693,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderInteractiveOpticsChooser",
+    "scope": "",
+    "line": 6750,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderOpticsInteractiveMatrixList",
+    "scope": "",
+    "line": 6763,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchestrateGoalWithCascade",
+    "scope": "",
+    "line": 6786,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6802,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6817,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6829,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6843,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6855,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6868,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "execute",
+    "scope": "",
+    "line": 6881,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio92Orchestrator",
+    "scope": "",
+    "line": 6891,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "recipeMatchesDomain",
+    "scope": "",
+    "line": 7205,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getPrimaryDomainForRecipe",
+    "scope": "",
+    "line": 7216,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyChildTagToWorkflowBlock",
+    "scope": "",
+    "line": 7231,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "getPanelCount",
+    "scope": "",
+    "line": 7315,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderUnifiedTaxonomyInto",
+    "scope": "",
+    "line": 7351,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderAllTaxonomyBars",
+    "scope": "",
+    "line": 7454,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileBlueprintToWorkspace",
+    "scope": "",
+    "line": 7593,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94CaptureSnap",
+    "scope": "",
+    "line": 8481,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94DiffSnaps",
+    "scope": "",
+    "line": 8507,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94ScoreMasterGoal",
+    "scope": "",
+    "line": 8537,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94IsStagePinned",
+    "scope": "",
+    "line": 8548,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94ApplyPatch",
+    "scope": "",
+    "line": 8552,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94BuildDryRunPlan",
+    "scope": "",
+    "line": 8706,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94ComputeStageStates",
+    "scope": "",
+    "line": 8766,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94ComputeNextStep",
+    "scope": "",
+    "line": 8791,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94RenderMasterOrchestrator",
+    "scope": "",
+    "line": 8828,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94InjectBlockOrchestrators",
+    "scope": "",
+    "line": 8977,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94InjectGoalPicksStrips",
+    "scope": "",
+    "line": 9023,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s94RenderAll",
+    "scope": "",
+    "line": 9119,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initStudio94Orchestrator",
+    "scope": "",
+    "line": 9134,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "run",
+    "scope": "",
+    "line": 9228,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getOpticsOntology",
+    "scope": "",
+    "line": 9294,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getFocusTopic",
+    "scope": "",
+    "line": 9298,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "getFocusSubOption",
+    "scope": "",
+    "line": 9303,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeTraitId95",
+    "scope": "",
+    "line": 9324,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "resolveTraitAffinities",
+    "scope": "",
+    "line": 9332,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "selectOpticalTraitTopic",
+    "scope": "",
+    "line": 9427,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "applyFocusSelection",
+    "scope": "",
+    "line": 9444,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "toggleBlockStar",
+    "scope": "",
+    "line": 9471,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildTraitFocusTreeUI",
+    "scope": "",
+    "line": 9567,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "filterScenesByLocation",
+    "scope": "",
+    "line": 9920,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "filterScenesByCamera",
+    "scope": "",
+    "line": 9945,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "filterScenesByTrait",
+    "scope": "",
+    "line": 9967,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "clearSceneEntityFilter",
+    "scope": "",
+    "line": 10003,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s95EnhanceWorkspaceBlocks",
+    "scope": "",
+    "line": 10082,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "run",
+    "scope": "",
+    "line": 10187,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "check",
+    "scope": "",
+    "line": 10189,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "run",
+    "scope": "",
+    "line": 10243,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "captureS9StateSnapshot",
+    "scope": "",
+    "line": 10379,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "restoreS9StateSnapshot",
+    "scope": "",
+    "line": 10438,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "generateSmartPromptTitle",
+    "scope": "",
+    "line": 10454,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "compileAll4FormatVariants",
+    "scope": "",
+    "line": 10471,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "saveAnyFormatPrompt",
+    "scope": "",
+    "line": 10491,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "saveAll4FormatsToSession",
+    "scope": "",
+    "line": 10558,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "loadSavedItemIntoSession",
+    "scope": "",
+    "line": 10620,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "markSessionExported",
+    "scope": "",
+    "line": 10653,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportProactiveSessionPackTxt",
+    "scope": "",
+    "line": 10660,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportProactiveSessionMarkdown",
+    "scope": "",
+    "line": 10704,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "exportProactiveWorkspaceJson",
+    "scope": "",
+    "line": 10738,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "showProactiveToast",
+    "scope": "",
+    "line": 10749,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s96RenderEphemeralBar",
+    "scope": "",
+    "line": 10807,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s96MountDockSaveAndSessionVault",
+    "scope": "",
+    "line": 10854,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s96RenderEditStatusRow",
+    "scope": "",
+    "line": 10956,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s96RenderDockSessionVaultStrip",
+    "scope": "",
+    "line": 10984,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "s96RenderAllSessionUI",
+    "scope": "",
+    "line": 11222,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "run",
+    "scope": "",
+    "line": 11297,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchMatch",
+    "scope": "",
+    "line": 11431,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchSpecs",
+    "scope": "",
+    "line": 11442,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "orchFitList",
+    "scope": "",
+    "line": 11447,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchCandidates",
+    "scope": "",
+    "line": 11448,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchGoalFit",
+    "scope": "",
+    "line": 11458,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchDetectGoal",
+    "scope": "",
+    "line": 11463,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchSnap",
+    "scope": "",
+    "line": 11467,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchDiff",
+    "scope": "",
+    "line": 11472,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchPlan",
+    "scope": "",
+    "line": 11482,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchBuild",
+    "scope": "",
+    "line": 11494,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchApply",
+    "scope": "",
+    "line": 11509,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchSave",
+    "scope": "",
+    "line": 11518,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchRestore",
+    "scope": "",
+    "line": 11519,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "vaultLens",
+    "scope": "",
+    "line": 11534,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchPanels",
+    "scope": "",
+    "line": 11538,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchSceneIds",
+    "scope": "",
+    "line": 11549,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchApplySceneFilter",
+    "scope": "",
+    "line": 11558,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchSceneFilter",
+    "scope": "",
+    "line": 11565,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchBlockFilter",
+    "scope": "",
+    "line": 11566,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchShareFilter",
+    "scope": "",
+    "line": 11567,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchShareCount",
+    "scope": "",
+    "line": 11568,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpLoadScene",
+    "scope": "",
+    "line": 11590,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchGoalsForCamera",
+    "scope": "",
+    "line": 11606,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "ONT",
+    "scope": "",
+    "line": 11629,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optTrait",
+    "scope": "",
+    "line": 11630,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optTopic",
+    "scope": "",
+    "line": 11631,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optGoalProfile",
+    "scope": "",
+    "line": 11632,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optCamOf",
+    "scope": "",
+    "line": 11633,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optTraitsOf",
+    "scope": "",
+    "line": 11634,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optCode",
+    "scope": "",
+    "line": 11635,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optUniq",
+    "scope": "",
+    "line": 11636,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optScaffold",
+    "scope": "",
+    "line": 11639,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optGoalsForCamera",
+    "scope": "",
+    "line": 11656,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optCtx",
+    "scope": "",
+    "line": 11684,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "why",
+    "scope": "",
+    "line": 11686,
+    "column": 25
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "fam",
+    "scope": "",
+    "line": 11691,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "optRanked",
+    "scope": "",
+    "line": 11698,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusRank",
+    "scope": "",
+    "line": 11699,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optScaleMark",
+    "scope": "",
+    "line": 11700,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optStarSet",
+    "scope": "",
+    "line": 11705,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusParse",
+    "scope": "",
+    "line": 11714,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusCompose",
+    "scope": "",
+    "line": 11727,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusState",
+    "scope": "",
+    "line": 11735,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusLocks",
+    "scope": "",
+    "line": 11736,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusCommit",
+    "scope": "",
+    "line": 11737,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusToggleTopic",
+    "scope": "",
+    "line": 11742,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusToggleKid",
+    "scope": "",
+    "line": 11743,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusSetCustom",
+    "scope": "",
+    "line": 11744,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusClear",
+    "scope": "",
+    "line": 11745,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "el",
+    "scope": "",
+    "line": 11798,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "chip",
+    "scope": "",
+    "line": 11799,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "crow",
+    "scope": "",
+    "line": 11800,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "qline",
+    "scope": "",
+    "line": 11801,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "sect",
+    "scope": "",
+    "line": 11802,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "cmpLabel",
+    "scope": "",
+    "line": 11803,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "cmpShort",
+    "scope": "",
+    "line": 11804,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpCommit",
+    "scope": "",
+    "line": 11805,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSetPart",
+    "scope": "",
+    "line": 11806,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "lockNotice",
+    "scope": "",
+    "line": 11810,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "projectNotice",
+    "scope": "",
+    "line": 11815,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "picker",
+    "scope": "",
+    "line": 11819,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "draw",
+    "scope": "",
+    "line": 11822,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "panelDots",
+    "scope": "",
+    "line": 11837,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpPI",
+    "scope": "",
+    "line": 11842,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "anchorFor",
+    "scope": "",
+    "line": 11845,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "phraseOf",
+    "scope": "",
+    "line": 11846,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "outfitOf",
+    "scope": "",
+    "line": 11847,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpIngredientDefaults",
+    "scope": "",
+    "line": 11848,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSyncIngredients",
+    "scope": "",
+    "line": 11857,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "panelCode",
+    "scope": "",
+    "line": 11873,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "poseClean",
+    "scope": "",
+    "line": 11877,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "poseLabel",
+    "scope": "",
+    "line": 11878,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "poseGroup",
+    "scope": "",
+    "line": 11883,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpPosePool",
+    "scope": "",
+    "line": 11893,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "cmpHasText",
+    "scope": "",
+    "line": 11903,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpToggleText",
+    "scope": "",
+    "line": 11904,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpToggleModifier",
+    "scope": "",
+    "line": 11908,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpUserSnips",
+    "scope": "",
+    "line": 11909,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSaveUserSnips",
+    "scope": "",
+    "line": 11910,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "orchTxt",
+    "scope": "",
+    "line": 11934,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "orchSnippet",
+    "scope": "",
+    "line": 11935,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "notesFor",
+    "scope": "",
+    "line": 11936,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "activeNotes",
+    "scope": "",
+    "line": 11937,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openNote",
+    "scope": "",
+    "line": 11938,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "vaultRow",
+    "scope": "",
+    "line": 11939,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "tipsRow",
+    "scope": "",
+    "line": 11946,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "gate",
+    "scope": "",
+    "line": 11959,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpAnswer",
+    "scope": "",
+    "line": 11966,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpTouch",
+    "scope": "",
+    "line": 11967,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optGuide",
+    "scope": "",
+    "line": 11971,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optFocusUI",
+    "scope": "",
+    "line": 11978,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "okT",
+    "scope": "",
+    "line": 11980,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optScaffoldCard",
+    "scope": "",
+    "line": 12010,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "row",
+    "scope": "",
+    "line": 12013,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "optTraitFilter",
+    "scope": "",
+    "line": 12039,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12048,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12062,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12068,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12083,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12088,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "apply",
+    "scope": "",
+    "line": 12091,
+    "column": 13
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12110,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12115,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12127,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12131,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12142,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12149,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12159,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12177,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "group",
+    "scope": "",
+    "line": 12181,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12189,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12196,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12206,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12212,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12224,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12229,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12246,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12250,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12264,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "showChild",
+    "scope": "",
+    "line": 12268,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 12290,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "camCat",
+    "scope": "",
+    "line": 12306,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSetPanel",
+    "scope": "",
+    "line": 12315,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSetLayout",
+    "scope": "",
+    "line": 12316,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpMode",
+    "scope": "",
+    "line": 12323,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "modeName",
+    "scope": "",
+    "line": 12324,
+    "column": 7
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSetMode",
+    "scope": "",
+    "line": 12325,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpToggleJson",
+    "scope": "",
+    "line": 12326,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpFlow",
+    "scope": "",
+    "line": 12327,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpFlowChildren",
+    "scope": "",
+    "line": 12328,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpHdlChildren",
+    "scope": "",
+    "line": 12341,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpLint",
+    "scope": "",
+    "line": 12358,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpVisible",
+    "scope": "",
+    "line": 12366,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpProgress",
+    "scope": "",
+    "line": 12367,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSyncProgressUI",
+    "scope": "",
+    "line": 12372,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpCaptureState",
+    "scope": "",
+    "line": 12388,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpApplyState",
+    "scope": "",
+    "line": 12389,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpResetProgress",
+    "scope": "",
+    "line": 12396,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpGo",
+    "scope": "",
+    "line": 12399,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpNext",
+    "scope": "",
+    "line": 12400,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSaveState",
+    "scope": "",
+    "line": 12401,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpRestore",
+    "scope": "",
+    "line": 12402,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpApplyGoal",
+    "scope": "",
+    "line": 12403,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpSyncIngredientsNow",
+    "scope": "",
+    "line": 12407,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpStatus",
+    "scope": "",
+    "line": 12408,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpRenderBody",
+    "scope": "",
+    "line": 12412,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpRender",
+    "scope": "",
+    "line": 12413,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpRefresh",
+    "scope": "",
+    "line": 12427,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpPreview",
+    "scope": "",
+    "line": 12434,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpFresh",
+    "scope": "",
+    "line": 12449,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildComposer",
+    "scope": "",
+    "line": 12456,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openComposer",
+    "scope": "",
+    "line": 12478,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openPlanner",
+    "scope": "",
+    "line": 12484,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "cmpUpdateLauncher",
+    "scope": "",
+    "line": 12505,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcPickRandom",
+    "scope": "",
+    "line": 12525,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcPickRandomList",
+    "scope": "",
+    "line": 12529,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcPoolForPath",
+    "scope": "",
+    "line": 12542,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcBuildStockSection",
+    "scope": "",
+    "line": 12591,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcBuildStock",
+    "scope": "",
+    "line": 12679,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcGenerateRandom",
+    "scope": "",
+    "line": 12698,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "class",
+    "name": "HDLTUIState",
+    "scope": "",
+    "line": 12909,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "randomise",
+    "scope": "HDLTUIState",
+    "line": 12918,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "loadStock",
+    "scope": "HDLTUIState",
+    "line": 12924,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getCategories",
+    "scope": "HDLTUIState",
+    "line": 12933,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "getSectionNode",
+    "scope": "HDLTUIState",
+    "line": 12946,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "updateVal",
+    "scope": "HDLTUIState",
+    "line": 12958,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "toJson",
+    "scope": "HDLTUIState",
+    "line": 12968,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "schema",
+    "scope": "HDLTUIState",
+    "line": 12971,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcEnsureDatalist",
+    "scope": "",
+    "line": 12983,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "arcApplySchemaToWorkspace",
+    "scope": "",
+    "line": 13002,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderArcHarnessStudio",
+    "scope": "",
+    "line": 13019,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "walkLeaves",
+    "scope": "",
+    "line": 13127,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initPromptArcHarness",
+    "scope": "",
+    "line": 13167,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "run",
+    "scope": "",
+    "line": 13198,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "add",
+    "scope": "",
+    "line": 13200,
+    "column": 18
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "render",
+    "scope": "",
+    "line": 13280,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchRelevantNotes",
+    "scope": "",
+    "line": 13283,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "orchRefreshManual",
+    "scope": "",
+    "line": 13311,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "hudInit",
+    "scope": "",
+    "line": 13315,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "pops",
+    "scope": "",
+    "line": 13317,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "upd",
+    "scope": "",
+    "line": 13321,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "initComposer",
+    "scope": "",
+    "line": 13326,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxScalePlain",
+    "scope": "",
+    "line": 13461,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxFormatCascadePlain",
+    "scope": "",
+    "line": 13468,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxPlainCameraExplanation",
+    "scope": "",
+    "line": 13501,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "row",
+    "scope": "",
+    "line": 13694,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxApplyPendingCameraSeamless",
+    "scope": "",
+    "line": 13860,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxRenderReturnBanner",
+    "scope": "",
+    "line": 13942,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "uxRenderMainProgressStrip",
+    "scope": "",
+    "line": 13992,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "computeFNV1aHex",
+    "scope": "",
+    "line": 14189,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "parseLenientJSON",
+    "scope": "",
+    "line": 14201,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "detectPromptStringFormat106",
+    "scope": "",
+    "line": 14281,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeImportedRecipe106",
+    "scope": "",
+    "line": 14299,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "normalizeSavedArray106",
+    "scope": "",
+    "line": 14345,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "hydrateRecipeFromAnyHDLAST106",
+    "scope": "",
+    "line": 14380,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "parseImportPayload",
+    "scope": "",
+    "line": 14430,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "applyParsedPayload",
+    "scope": "",
+    "line": 14721,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "restoreAttachedUserSessionPack",
+    "scope": "",
+    "line": 14815,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "hydrateBlocksFromSavedItem",
+    "scope": "",
+    "line": 14822,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "ensureVaultIoModalMounted",
+    "scope": "",
+    "line": 14984,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "switchTab",
+    "scope": "",
+    "line": 15157,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "getPreflightOpts",
+    "scope": "",
+    "line": 15192,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renderPreflightInspector106",
+    "scope": "",
+    "line": 15297,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "openVaultIoModal",
+    "scope": "",
+    "line": 15351,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "mountUbiquitousVaultIoControls106",
+    "scope": "",
+    "line": 15379,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "autoSeedAttachedUserSessionPack106",
+    "scope": "",
+    "line": 15544,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "isStructuredOrNaturalPrompt",
+    "scope": "",
+    "line": 15631,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "inferPerspectiveCode",
+    "scope": "",
+    "line": 15637,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "inferLayoutFromText",
+    "scope": "",
+    "line": 15661,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "parseStructuredPrompt",
+    "scope": "",
+    "line": 15690,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "decompilePromptToWorkspace",
+    "scope": "",
+    "line": 15748,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "suggestTitleFromParsed",
+    "scope": "",
+    "line": 15977,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "method",
+    "name": "applySingleBlockCustomInput",
+    "scope": "",
+    "line": 15993,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "wireSmartOutputTabSwitching107",
+    "scope": "",
+    "line": 16268,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "renameSavedPromptById107",
+    "scope": "",
+    "line": 16370,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "commit",
+    "scope": "",
+    "line": 16467,
+    "column": 15
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "enhanceVaultIoPasteDrawer107",
+    "scope": "",
+    "line": 16525,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "buildBlockCustomOverrideBar107",
+    "scope": "",
+    "line": 16572,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "mountParentPipelineCollapseBar107",
+    "scope": "",
+    "line": 16636,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "toggleAll",
+    "scope": "",
+    "line": 16676,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "mountDockBrandingHeader107",
+    "scope": "",
+    "line": 16701,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "wireStartOverFullResetAndScrollTop107",
+    "scope": "",
+    "line": 16711,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "mountGlobalScrollButtonsAndStickySync107",
+    "scope": "",
+    "line": 16794,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function-value",
+    "name": "updateScrollState",
+    "scope": "",
+    "line": 16829,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "seedUserDuotychPromptInVault107",
+    "scope": "",
+    "line": 16862,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "semanticRankRecipes",
+    "scope": "",
+    "line": 16962,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "mountCandidateComposerEntryAndShortcuts108",
+    "scope": "",
+    "line": 16969,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "function",
+    "name": "withWorkspaceInspection1147",
+    "scope": "",
+    "line": 17047,
+    "column": 1
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 1,
+    "kind": "named-function-expression",
+    "name": "inspectStudioAudit1147",
+    "scope": "",
+    "line": 17080,
+    "column": 17
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 2,
+    "kind": "function-value",
+    "name": "repositionBuilder",
+    "scope": "",
+    "line": 3,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108Install",
+    "scope": "",
+    "line": 6,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "get",
+    "scope": "",
+    "line": 9,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "stages",
+    "scope": "",
+    "line": 10,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "ids",
+    "scope": "",
+    "line": 11,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "pinned",
+    "scope": "",
+    "line": 12,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "getStage",
+    "scope": "",
+    "line": 13,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountHeroEmblemAndHeader",
+    "scope": "",
+    "line": 22,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountCompactDockDrawer",
+    "scope": "",
+    "line": 64,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "ensureModal",
+    "scope": "",
+    "line": 166,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "s108ToggleBlockLock",
+    "scope": "",
+    "line": 209,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "s108ToggleAllLocks",
+    "scope": "",
+    "line": 215,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "s108InlineToggle",
+    "scope": "",
+    "line": 224,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "s108OpenModal",
+    "scope": "",
+    "line": 233,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountGlobalButtons",
+    "scope": "",
+    "line": 244,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountGuide",
+    "scope": "",
+    "line": 296,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108LockAwareLayout",
+    "scope": "",
+    "line": 338,
+    "column": 26
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108GenerateUnlockedOnly",
+    "scope": "",
+    "line": 354,
+    "column": 26
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108CompileCustomBlocks",
+    "scope": "",
+    "line": 376,
+    "column": 29
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108RenderCompact",
+    "scope": "",
+    "line": 390,
+    "column": 23
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s108ProgressOnly",
+    "scope": "",
+    "line": 538,
+    "column": 31
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "installCohortBridges110",
+    "scope": "",
+    "line": 563,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "get",
+    "scope": "",
+    "line": 565,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function-value",
+    "name": "validStage",
+    "scope": "",
+    "line": 567,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "navigateStage110",
+    "scope": "",
+    "line": 571,
+    "column": 29
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "switchPrimaryTab",
+    "scope": "",
+    "line": 592,
+    "column": 29
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "ephFormatLabel",
+    "scope": "",
+    "line": 615,
+    "column": 27
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "ephMarkExported",
+    "scope": "",
+    "line": 619,
+    "column": 28
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "ephExportSession",
+    "scope": "",
+    "line": 622,
+    "column": 29
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "ephSaveCustomPrompt",
+    "scope": "",
+    "line": 628,
+    "column": 32
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "ephSyncHud",
+    "scope": "",
+    "line": 638,
+    "column": 23
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountDockImport110",
+    "scope": "",
+    "line": 643,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s110RenderDock",
+    "scope": "",
+    "line": 655,
+    "column": 38
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s96RenderDockSessionVault",
+    "scope": "",
+    "line": 663,
+    "column": 38
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "updateFilterCount110",
+    "scope": "",
+    "line": 667,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s110RenderWithFilterCount",
+    "scope": "",
+    "line": 696,
+    "column": 14
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "function",
+    "name": "mountPlannerBridge110",
+    "scope": "",
+    "line": 716,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 3,
+    "kind": "named-function-expression",
+    "name": "s110RenderMaster",
+    "scope": "",
+    "line": 734,
+    "column": 35
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "named-function-expression",
+    "name": "initOfficialHDLV8Schema1132",
+    "scope": "",
+    "line": 12,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "own",
+    "scope": "",
+    "line": 15,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "kind",
+    "scope": "",
+    "line": 16,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "label",
+    "scope": "",
+    "line": 17,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "escapePtr",
+    "scope": "",
+    "line": 18,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "equal",
+    "scope": "",
+    "line": 19,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "object",
+    "scope": "",
+    "line": 20,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "fail",
+    "scope": "",
+    "line": 21,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "resolveRef",
+    "scope": "",
+    "line": 22,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "conforms",
+    "scope": "",
+    "line": 28,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "test",
+    "scope": "",
+    "line": 77,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "semantic",
+    "scope": "",
+    "line": 84,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "validate",
+    "scope": "",
+    "line": 99,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "assert",
+    "scope": "",
+    "line": 105,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "status",
+    "scope": "",
+    "line": 110,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "current",
+    "scope": "",
+    "line": 117,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "refreshCanonicalPreview",
+    "scope": "",
+    "line": 124,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "rejectDuplicateJSONMembers",
+    "scope": "",
+    "line": 134,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "validateEditor",
+    "scope": "",
+    "line": 162,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "invalidateOutputValidation",
+    "scope": "",
+    "line": 174,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "validateOutput",
+    "scope": "",
+    "line": 181,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "bind",
+    "scope": "",
+    "line": 209,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "named-function-expression",
+    "name": "installCanonicalHDLCompiler1131",
+    "scope": "",
+    "line": 224,
+    "column": 2
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "asText",
+    "scope": "",
+    "line": 229,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "defined",
+    "scope": "",
+    "line": 230,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "freezeArray",
+    "scope": "",
+    "line": 231,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "resolveObj",
+    "scope": "",
+    "line": 232,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "safeObj",
+    "scope": "",
+    "line": 233,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "sceneLocation",
+    "scope": "",
+    "line": 234,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "skinChoice",
+    "scope": "",
+    "line": 239,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "photoPiece",
+    "scope": "",
+    "line": 244,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "explicitOverride",
+    "scope": "",
+    "line": 245,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "stateFor",
+    "scope": "",
+    "line": 246,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "buildCanonical",
+    "scope": "",
+    "line": 253,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "compileFromCanonical",
+    "scope": "",
+    "line": 559,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "named-function-expression",
+    "name": "canonicalS9Compile1131",
+    "scope": "",
+    "line": 608,
+    "column": 29
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "named-function-expression",
+    "name": "canonicalCompile1131",
+    "scope": "",
+    "line": 613,
+    "column": 13
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "legacy1140",
+    "scope": "",
+    "line": 620,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "compare1140",
+    "scope": "",
+    "line": 627,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "own",
+    "scope": "",
+    "line": 639,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "pair",
+    "scope": "",
+    "line": 653,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "stripSchema",
+    "scope": "",
+    "line": 671,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "fullParity1141",
+    "scope": "",
+    "line": 686,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "mapLegacy",
+    "scope": "",
+    "line": 695,
+    "column": 5
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "scalar",
+    "scope": "",
+    "line": 741,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "at",
+    "scope": "",
+    "line": 749,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "hasEqual",
+    "scope": "",
+    "line": 750,
+    "column": 11
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "reversibleBridge1141",
+    "scope": "",
+    "line": 783,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function",
+    "name": "bindParity1140",
+    "scope": "",
+    "line": 798,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "named-function-expression",
+    "name": "loadCanonicalHDLReference",
+    "scope": "",
+    "line": 885,
+    "column": 38
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 4,
+    "kind": "function-value",
+    "name": "mkSel",
+    "scope": "",
+    "line": 941,
+    "column": 13
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function-value",
+    "name": "stable",
+    "scope": "",
+    "line": 8,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function-value",
+    "name": "pathText",
+    "scope": "",
+    "line": 9,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function",
+    "name": "getPath",
+    "scope": "",
+    "line": 10,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function",
+    "name": "compareJSON",
+    "scope": "",
+    "line": 19,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function",
+    "name": "authorityReview",
+    "scope": "",
+    "line": 20,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function",
+    "name": "bind",
+    "scope": "",
+    "line": 101,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 5,
+    "kind": "function",
+    "name": "applyPolicy",
+    "scope": "",
+    "line": 116,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 6,
+    "kind": "function",
+    "name": "finishStartup",
+    "scope": "",
+    "line": 13,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 6,
+    "kind": "function-value",
+    "name": "defer",
+    "scope": "",
+    "line": 47,
+    "column": 9
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "safeStorageGet",
+    "scope": "",
+    "line": 7,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "safeStorageSet",
+    "scope": "",
+    "line": 10,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "apply3lgTheme",
+    "scope": "",
+    "line": 14,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "probeStorage",
+    "scope": "",
+    "line": 24,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "mountUnifiedControls",
+    "scope": "",
+    "line": 38,
+    "column": 3
+  },
+  {
+    "file": "4ndr0prompts_12.7_UNIFIED.html",
+    "script": 7,
+    "kind": "function",
+    "name": "runUnifiedAudit",
+    "scope": "",
+    "line": 55,
+    "column": 3
+  }
+]

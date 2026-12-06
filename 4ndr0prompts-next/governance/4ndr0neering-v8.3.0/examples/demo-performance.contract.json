@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "workload_id": "demo-shell-process-duration",
+  "description": "Synthetic demonstration; NOT evidence for any user application",
+  "cwd": ".",
+  "baseline_command": [
+    "sh",
+    "examples/demo_baseline.sh"
+  ],
+  "candidate_command": [
+    "sh",
+    "examples/demo_candidate.sh"
+  ],
+  "samples": 9,
+  "warmups": 2,
+  "timeout_seconds": 10,
+  "max_regression_pct": 5,
+  "equal_stdout": true,
+  "fingerprints": {
+    "baseline": [
+      {
+        "path": "examples/demo_baseline.sh",
+        "sha256": "5921d6565a53b3ba3aa5a64586df2ecee5d8fcb8cab93dc275cfd52866d7fa1c"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "examples/demo_candidate.sh",
+        "sha256": "25fc676b1ee95d756d139ba7d2c888adf22ca47d05826cd92316b930944b2efc"
+      }
+    ]
+  }
+}
