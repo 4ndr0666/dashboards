@@ -19651,6 +19651,7 @@ const auditImplementation1147=StudioAudit.run;
 StudioAudit.run=function inspectStudioAudit1147(...args) {
   return withWorkspaceInspection1147(()=>auditImplementation1147.apply(this,args));
 };
+window.inspectStudioAudit1147=StudioAudit.run;
 
 window.StudioRuntime = Object.freeze({
   TokenizerEngine: typeof TokenizerEngine !== 'undefined' ? TokenizerEngine : null,
@@ -21699,7 +21700,7 @@ aside.s9-dock #s9CompiledOutput {
     state.lastActiveStage = id;
     renderS9Workspace();
     if (!dialog.open) dialog.showModal();
-    get('s108ModalContent')?.scrollTo(0, 0);
+    (() => { const _mc = get('s108ModalContent'); if (_mc) { if (typeof _mc.scrollTo === 'function') _mc.scrollTo(0, 0); else _mc.scrollTop = 0; } })();
   }
   function mountGlobalButtons() {
     const bar = get('s9RandomizeAllBtn')?.parentElement;
@@ -23406,7 +23407,7 @@ aside.s9-dock #s9CompiledOutput {
       workspaceReady = true;
       document.body.inert=previousInert;
       persist();
-      document.querySelector('meta[name="application-version"]')?.setAttribute('content','11.6.0-canonical-7block-schema');
+      document.querySelector('meta[name="application-version"]')?.setAttribute('content','12.7.0-unified-4ndr0neering');
       resolveReady();
     }
   }
@@ -23476,14 +23477,28 @@ aside.s9-dock #s9CompiledOutput {
     safeStorageSet(THEME_KEY, enabled ? 'on' : 'off');
   }
 
+  function probeStorage() {
+    const probeKey = '__4ndr0_probe__';
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(probeKey, '1');
+      const ok = window.localStorage.getItem(probeKey) === '1';
+      return ok;
+    } catch (_) {
+      return false;
+    } finally {
+      try { if (window.localStorage) window.localStorage.removeItem(probeKey); } catch (_) {}
+    }
+  }
+
   function mountUnifiedControls() {
     if (document.getElementById('studio3lgToggle127')) return;
-    const host = document.querySelector('header .hud-actions, header .topbar-actions, header');
+    const host = document.querySelector('nav.s93-top-actions') || document.querySelector('header nav.actions') || document.querySelector('header');
     if (!host) return;
     const btn = document.createElement('button');
     btn.id = 'studio3lgToggle127';
     btn.type = 'button';
-    btn.className = 'studio-3lg-btn';
+    btn.className = 'hud-btn studio-3lg-btn';
     btn.title = 'Toggle 3lectric 6lass (3LG-UI-001) dark metallic plate theme';
     btn.addEventListener('click', () => {
       const next = document.body.getAttribute('data-theme-3lg') !== 'on';
@@ -23505,6 +23520,7 @@ aside.s9-dock #s9CompiledOutput {
     const parityAvailable = Boolean(window.HDLParity1140 && typeof window.HDLParity1140.fullAudit === 'function');
     const audit1147Available = typeof window.inspectStudioAudit1147 === 'function';
     const canonicalAvailable = Boolean(window.HDLCanonical1131 && typeof window.HDLCanonical1131.build === 'function');
+    const storageAvailable = probeStorage();
     return Object.freeze({
       version: UNIFIED_VERSION,
       domElementsWithId: allIds.length,
@@ -23514,9 +23530,9 @@ aside.s9-dock #s9CompiledOutput {
       canonicalAvailable,
       parityAvailable,
       audit1147Available,
-      storageAvailable: safeStorageSet('__4ndr0_probe__', '1'),
+      storageAvailable,
       theme3lg: document.body.getAttribute('data-theme-3lg') || 'off',
-      status: dupIds.length === 0 && Boolean(schemaCheck && schemaCheck.valid) && canonicalAvailable && parityAvailable ? 'PASS' : 'DEGRADED'
+      status: dupIds.length === 0 && Boolean(schemaCheck && schemaCheck.valid) && canonicalAvailable && parityAvailable && audit1147Available ? 'PASS' : 'DEGRADED'
     });
   }
 

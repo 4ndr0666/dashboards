@@ -1,51 +1,85 @@
 {
   "version": "1.0",
-  "task_id": "dashboards-unified-4ndr0prompts-v12.7",
+  "project": "4ndr0666/dashboards — 4ndr0prompts_12.7_UNIFIED",
+  "acceptance_policy": "All mandatory engineer-owned static, superset, runtime, subsystem-isolation, and persistence gates must pass with exit 0. Live desktop Chromium HTTP-origin check is tracked as optional external verification due to sandbox Chromium URL policy.",
   "criteria": [
     {
-      "id": "d1_unified_deliverable_exists",
-      "description": "4ndr0prompts_12.7_UNIFIED.html exists, is >4MB, and closes cleanly with </html>.",
+      "id": "g1_static_structure_and_node_syntax",
+      "description": "4ndr0prompts_12.7_UNIFIED.html is >4MB, closes cleanly with </html>, has balanced <script> tags, and all 8 embedded scripts pass node --check with zero syntax errors.",
+      "mandatory": true,
       "gate": "functional",
       "owner": "engineer",
-      "mandatory": true,
       "command": [
         "python3",
-        "-c",
-        "from pathlib import Path; s=Path('4ndr0prompts_12.7_UNIFIED.html').read_text(); assert len(s)>4000000 and s.rstrip().endswith('</html>')"
-      ]
+        "tests/verify_unified_dashboard.py",
+        "--gate",
+        "static"
+      ],
+      "timeout_seconds": 60
     },
     {
-      "id": "d2_all_scripts_node_check",
-      "description": "All 8 embedded <script> blocks in 4ndr0prompts_12.7_UNIFIED.html pass node --check with zero syntax errors.",
-      "gate": "functional",
-      "owner": "engineer",
+      "id": "g2_zero_orphans_and_metadata_cohesion",
+      "description": "Zero orphaned static <button id=...> elements, zero duplicate static HTML IDs, all data-open-* and data-close attributes wired, and unified 12.7.0 application-version metadata.",
       "mandatory": true,
-      "command": [
-        "python3",
-        "tests/verify_unified_dashboard.py"
-      ]
-    },
-    {
-      "id": "d3_zero_orphaned_buttons_and_dup_ids",
-      "description": "Zero orphaned unwired <button id=...> elements and zero duplicate static HTML IDs exist.",
       "gate": "integration",
       "owner": "engineer",
-      "mandatory": true,
       "command": [
         "python3",
-        "tests/verify_unified_dashboard.py"
-      ]
+        "tests/verify_unified_dashboard.py",
+        "--gate",
+        "wiring"
+      ],
+      "timeout_seconds": 60
     },
     {
-      "id": "d4_superset_parity_over_126argon",
-      "description": "4ndr0prompts_12.7_UNIFIED.html preserves 100% of all 488 functions and canonical 7-block HDL reference from 4ndr0prompts_12.6ARGON.html.",
-      "gate": "reliability",
-      "owner": "engineer",
+      "id": "g3_superset_parity_over_126argon",
+      "description": "4ndr0prompts_12.7_UNIFIED.html preserves 100% of all 488 functions, PROMPTLIB_DATA keys, PROMPT_ARC_REGISTRY (>=43 completions), and canonical 7-block HDL V8 reference from 4ndr0prompts_12.6ARGON.html.",
       "mandatory": true,
+      "gate": "regression",
+      "owner": "engineer",
       "command": [
         "python3",
-        "tests/verify_unified_dashboard.py"
-      ]
+        "tests/verify_unified_dashboard.py",
+        "--gate",
+        "superset"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "g4_runtime_audits_and_subsystem_isolation",
+      "description": "Full DOM runtime boots with zero errors, passes StudioAudit (45/45), ComposerAudit (45/45), SceneFilterTests (4/4), StudioUnifiedAudit127 (PASS, audit1147Available=true, zero localStorage probe leak), HDLV8Schema (valid), all isolated subsystems, and 131-button interaction sweep with zero errors and zero duplicate dynamic IDs.",
+      "mandatory": true,
+      "gate": "reliability",
+      "owner": "engineer",
+      "command": [
+        "python3",
+        "tests/verify_unified_dashboard.py",
+        "--gate",
+        "runtime"
+      ],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "g5_http_origin_persistence_roundtrip",
+      "description": "Workspace draft, modifierText, saved remixes, and 3LG theme state survive a full HTTP-origin storage reload with zero errors.",
+      "mandatory": true,
+      "gate": "persistence",
+      "owner": "engineer",
+      "command": [
+        "python3",
+        "tests/verify_unified_dashboard.py",
+        "--gate",
+        "persistence"
+      ],
+      "timeout_seconds": 120
+    },
+    {
+      "id": "g6_live_desktop_chromium_smoke",
+      "description": "Optional live desktop Chromium HTTP-origin interactive smoke verification (blocked in container sandbox by Chromium enterprise URL blocklist policy).",
+      "mandatory": false,
+      "gate": "persistence",
+      "owner": "external",
+      "acceptance_boundary": "Run on operator host browser over http://127.0.0.1 after applying kit."
     }
   ]
 }
